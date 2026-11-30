@@ -31,7 +31,7 @@ Github <https://github.com/Farama-Foundation/Gymnasium-Robotics>
 release_notes/index
 ```
 
-```{project-logo} _static/img/robotics-text.png
+```{project-logo} _static/img/robotics-text-transparent.png
 :alt: Gymnasium-Robotics Logo
 :class: farama-black-logo-invert
 ```
