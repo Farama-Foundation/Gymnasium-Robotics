@@ -24,8 +24,7 @@ They can be initialized via:
 
 A binary reward variant is also provided, following the convention used by the offline-to-online
 literature (for example RLPD and Cal-QL). These environments have a reward of 0.0 for achieving the
-target goal and -1.0 otherwise. All four binary variants use a 200-step episode limit, matching
-their dense and sparse counterparts.
+target goal and -1.0 otherwise.
 They can be initialized via:
 
 * `AdroitHandDoorBinary-v2`
