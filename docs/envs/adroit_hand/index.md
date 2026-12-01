@@ -24,8 +24,8 @@ They can be initialized via:
 
 A binary reward variant is also provided, following the convention used by the offline-to-online
 literature (for example RLPD and Cal-QL). These environments have a reward of 0.0 for achieving the
-target goal and -1.0 otherwise, i.e. a per-step cost of 1 until the task is solved. Their episode
-limits follow the same convention: 100 steps for the pen task and 200 for the others.
+target goal and -1.0 otherwise. All four binary variants use a 200-step episode limit, matching
+their dense and sparse counterparts.
 They can be initialized via:
 
 * `AdroitHandDoorBinary-v2`

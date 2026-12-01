@@ -1079,8 +1079,11 @@ def register_robotics_envs():
             max_episode_steps=800,
         )
 
-    for reward_type in ["sparse", "dense"]:
-        suffix = "Sparse" if reward_type == "sparse" else ""
+    for reward_type, suffix in [
+        ("sparse", "Sparse"),
+        ("dense", ""),
+        ("binary", "Binary"),
+    ]:
         version = "v2"
         kwargs = {
             "reward_type": reward_type,
@@ -1112,32 +1115,6 @@ def register_robotics_envs():
             entry_point="gymnasium_robotics.envs.adroit_hand.adroit_relocate:AdroitHandRelocateEnv",
             max_episode_steps=200,
             kwargs=kwargs,
-        )
-
-    # binary reward variants: 0 on environment success, -1 otherwise
-    for env_name, entry_point, max_episode_steps in [
-        (
-            "Door",
-            "gymnasium_robotics.envs.adroit_hand.adroit_door:AdroitHandDoorEnv",
-            200,
-        ),
-        (
-            "Hammer",
-            "gymnasium_robotics.envs.adroit_hand.adroit_hammer:AdroitHandHammerEnv",
-            200,
-        ),
-        ("Pen", "gymnasium_robotics.envs.adroit_hand.adroit_pen:AdroitHandPenEnv", 100),
-        (
-            "Relocate",
-            "gymnasium_robotics.envs.adroit_hand.adroit_relocate:AdroitHandRelocateEnv",
-            200,
-        ),
-    ]:
-        register(
-            id=f"AdroitHand{env_name}Binary-v2",
-            entry_point=entry_point,
-            max_episode_steps=max_episode_steps,
-            kwargs={"reward_type": "binary"},
         )
 
     register(

@@ -13,13 +13,6 @@ BINARY_ENV_IDS = [
     "AdroitHandRelocateBinary-v2",
 ]
 
-EXPECTED_HORIZONS = {
-    "AdroitHandDoorBinary-v2": 200,
-    "AdroitHandHammerBinary-v2": 200,
-    "AdroitHandPenBinary-v2": 100,
-    "AdroitHandRelocateBinary-v2": 200,
-}
-
 DENSE_ENV_IDS = [
     "AdroitHandDoor-v2",
     "AdroitHandHammer-v2",
@@ -76,8 +69,12 @@ def test_binary_reward_is_zero_on_success():
 
 
 @pytest.mark.parametrize("env_id", BINARY_ENV_IDS)
-def test_binary_envs_use_the_d4rl_horizons(env_id):
-    assert gym.spec(env_id).max_episode_steps == EXPECTED_HORIZONS[env_id]
+def test_binary_envs_match_dense_and_sparse_horizons(env_id):
+    binary_horizon = gym.spec(env_id).max_episode_steps
+    assert binary_horizon == gym.spec(env_id.replace("Binary", "")).max_episode_steps
+    assert (
+        binary_horizon == gym.spec(env_id.replace("Binary", "Sparse")).max_episode_steps
+    )
 
 
 @pytest.mark.parametrize("env_id", BINARY_ENV_IDS)
