@@ -164,10 +164,10 @@ def test_pickle_env(env_spec):
     env: gym.Env = env_spec.make()
     pickled_env: gym.Env = pickle.loads(pickle.dumps(env))
 
-    data_equivalence(env.reset(), pickled_env.reset())
+    assert data_equivalence(env.reset(seed=SEED), pickled_env.reset(seed=SEED))
 
     action = env.action_space.sample()
-    data_equivalence(env.step(action), pickled_env.step(action))
+    assert data_equivalence(env.step(action), pickled_env.step(action))
     env.close()
     pickled_env.close()
 

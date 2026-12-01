@@ -286,7 +286,7 @@ class AdroitHandHammerEnv(MujocoEnv, EzPickle):
             }
         )
 
-        EzPickle.__init__(self, **kwargs)
+        EzPickle.__init__(self, reward_type, **kwargs)
 
     def step(self, a):
         a = np.clip(a, -1.0, 1.0)
