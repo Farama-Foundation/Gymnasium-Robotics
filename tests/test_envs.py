@@ -166,6 +166,7 @@ def test_pickle_env(env_spec):
 
     assert data_equivalence(env.reset(seed=SEED), pickled_env.reset(seed=SEED))
 
+    env.action_space.seed(SEED)
     action = env.action_space.sample()
     assert data_equivalence(env.step(action), pickled_env.step(action))
     env.close()
