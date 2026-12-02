@@ -151,7 +151,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
     ### Rewards
 
     The reward can be initialized as `sparse` or `dense`:
-    - *sparse*: the returned reward can have two values: `0` if the ant hasn't reached its final target position, and `1` if the ant is in the final target position (the ant is considered to have reached the goal if the Euclidean distance between both is lower than 0.5 m).
+    - *sparse*: the returned reward can have two values: `0` if the ant hasn't reached its final target position, and `1` if the ant is in the final target position (the ant is considered to have reached the goal if the Euclidean distance between both is at most 0.45 m).
     - *dense*: the returned reward is `exp(-distance)`, where `distance` is the Euclidean distance between the achieved goal and the desired goal. This keeps the reward in the (0, 1] range and makes it comparable to the "sparse" reward.
 
 
@@ -181,12 +181,12 @@ class AntMazeEnv(MazeEnv, EzPickle):
     ### Episode End
     * `truncated` - The episode will be `truncated` when the duration reaches a total of `max_episode_steps`.
     * `terminated` - The task can be set to be continuing with the `continuing_task` argument. In this case the episode will never terminate, instead the goal location is randomly selected again. If the task is set not to be continuing the
-    episode will be terminated when the Euclidean distance to the goal is less or equal to 0.5.
+    episode will be terminated when the Euclidean distance to the goal is less or equal to 0.45.
 
     ### Arguments
     * `maze_map` - Optional argument to initialize the environment with a custom maze map.
-    * `continuing_task` - If set to `True` the episode won't be terminated when reaching the goal, instead a new goal location will be generated (unless `reset_target` argument is `True`). If `False` the environment is terminated when the ant reaches the final goal.
-    * `reset_target` - If set to `True` and the argument `continuing_task` is also `True`, when the ant reaches the target goal the location of the goal will be kept the same and no new goal location will be generated. If `False` a new goal will be generated when reached.
+    * `continuing_task` - If set to `True` the episode won't be terminated when reaching the goal, instead a new goal location will be generated (unless `reset_target` argument is `False`). If `False` the environment is terminated when the ant reaches the final goal.
+    * `reset_target` - If set to `True` and the argument `continuing_task` is also `True`, a new goal location will be generated when the ant reaches the target goal, provided the maze has multiple goal locations. If `False`, the location of the goal will be kept the same.
     * `xml_file` - Optional argument to Path of robot model.
     * Optionally any other [Gymnasium/MuJoCo/Ant](https://gymnasium.farama.org/environments/mujoco/ant/#arguments/) argument such `ctrl_cost_weight`.
 
