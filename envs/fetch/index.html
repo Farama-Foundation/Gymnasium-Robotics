@@ -11,11 +11,11 @@
 <link rel="index" title="Index" href="../../genindex/" /><link rel="search" title="Search" href="../../search/" /><link rel="next" title="Pick And Place" href="pick_and_place/" /><link rel="prev" title="Multi-goal API" href="../../content/multi-goal_api/" />
         <link rel="canonical" href="https://robotics.farama.org/envs/fetch/index.html" />
 
-    <link rel="shortcut icon" href="../../_static/robotics-favicon.png"/><!-- Generated with Sphinx 7.4.7 and Furo 2023.08.19.dev1 -->
+    <link rel="shortcut icon" href="../../_static/robotics-favicon.svg"/><!-- Generated with Sphinx 7.4.7 and Celshast 0.0.3 -->
         <title>Fetch - Gymnasium-Robotics Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=3e7f4c72" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=82c8b628" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/celshast.css?v=c1bb3f29" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/celshast-extensions.css?v=229a3378" />
     
     
 
@@ -328,12 +328,12 @@
             
             <section class="tex2jax_ignore mathjax_ignore" id="fetch">
 <h1>Fetch<a class="headerlink" href="#fetch" title="Link to this heading">¶</a></h1>
-<p>The Fetch environments are based on the 7-DoF <a class="reference external" href="https://fetchrobotics.com/">Fetch Mobile Manipulator</a> arm, with a two-fingered parallel gripper attached to it. The main environment tasks are the following:</p>
+<p>The Fetch environments are based on the 7-DoF <a class="reference external" href="https://www.robotandchisel.com/assets/papers/Fetch-and-Freight-Workshop-Paper.pdf">Fetch Mobile Manipulator</a> arm, with a two-fingered parallel gripper attached to it. The main environment tasks are the following:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">FetchReach-v3</span></code>: Fetch has to move its end-effector to the desired goal position.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FetchPush-v3</span></code>: Fetch has to move a box by pushing it until it reaches a desired goal position.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FetchSlide-v3</span></code>: Fetch has to hit a puck across a long table such that it slides and comes to rest on the desired goal.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FetchPickAndPlace-v3</span></code>: Fetch has to pick up a box from a table using its gripper and move it to a desired goal above the table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FetchReach-v4</span></code>: Fetch has to move its end-effector to the desired goal position.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FetchPush-v4</span></code>: Fetch has to move a box by pushing it until it reaches a desired goal position.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FetchSlide-v4</span></code>: Fetch has to hit a puck across a long table such that it slides and comes to rest on the desired goal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FetchPickAndPlace-v4</span></code>: Fetch has to pick up a box from a table using its gripper and move it to a desired goal above the table.</p></li>
 </ul>
 
     <div class="env-grid">
@@ -341,7 +341,7 @@
                 <a href="slide">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/fetch/slide.gif">
+                            <img src="../../_static/videos/fetch/slide.gif">
                         </div>
                         <div class="cell__title">
                             <span>Slide</span>
@@ -353,7 +353,7 @@
                 <a href="pick_and_place">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/fetch/pick_and_place.gif">
+                            <img src="../../_static/videos/fetch/pick_and_place.gif">
                         </div>
                         <div class="cell__title">
                             <span>Pick And Place</span>
@@ -365,7 +365,7 @@
                 <a href="reach">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/fetch/reach.gif">
+                            <img src="../../_static/videos/fetch/reach.gif">
                         </div>
                         <div class="cell__title">
                             <span>Reach</span>
@@ -377,7 +377,7 @@
                 <a href="push">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/fetch/push.gif">
+                            <img src="../../_static/videos/fetch/push.gif">
                         </div>
                         <div class="cell__title">
                             <span>Push</span>
@@ -415,6 +415,7 @@
               <div class="copyright">
                 Copyright &#169; 2026 Farama Foundation
               </div>
+              <script defer src="../../_static/farama/copyright-year.js"></script>
               <!--
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -540,171 +541,9 @@
     <script src="../../_static/documentation_options.js?v=55133e54"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/scripts/furo.js?v=7660844c"></script>
+    <script src="../../_static/scripts/celshast.js?v=87571037"></script>
     
-    <script>
-
-      const createProjectsList = (projects, displayImages) => {
-        const ulElem = Object.assign(document.createElement('ul'),
-          {
-            className:'farama-header-menu-list',
-          }
-        )
-        for (let project of projects) {
-          const liElem = document.createElement("li");
-          const aElem = Object.assign(document.createElement("a"),
-            {
-              href: project.link
-            }
-          );
-          liElem.appendChild(aElem);
-          if (displayImages) {
-            const imgElem = Object.assign(document.createElement("img"),
-              {
-                src: project.image ? imagesBasepath + project.image : imagesBasepath + "/farama_black.svg",
-                alt: `${project.name} logo`,
-                className: "farama-black-logo-invert"
-              }
-            );
-            aElem.appendChild(imgElem);
-          }
-          aElem.appendChild(document.createTextNode(project.name));
-          ulElem.appendChild(liElem);
-        }
-        return ulElem;
-      }
-
-      // Create menu with Farama projects by using the API at farama.org/api/projects.json
-      const createCORSRequest = (method, url) => {
-        let xhr = new XMLHttpRequest();
-        xhr.responseType = 'json';
-
-        if ("withCredentials" in xhr) {
-          xhr.open(method, url, true);
-        } else if (typeof XDomainRequest != "undefined") {
-          // IE8 & IE9
-          xhr = new XDomainRequest();
-          xhr.open(method, url);
-        } else {
-          // CORS not supported.
-          xhr = null;
-        }
-        return xhr;
-      };
-
-      const url = 'https://farama.org/api/projects.json';
-      const imagesBasepath = "https://farama.org/assets/images"
-      const method = 'GET';
-      let xhr = createCORSRequest(method, url);
-
-      xhr.onload = () => {
-        const jsonResponse = xhr.response;
-        const sections = {
-          "Core Projects": [],
-          "Mature Projects": {
-            "Documentation": [],
-            "Repositories": [],
-          },
-          "Incubating Projects": {
-            "Documentation": [],
-            "Repositories": [],
-          },
-          "Foundation": [
-            {
-              name: "About",
-              link: "https://farama.org/about"
-            },
-            {
-              name: "Standards",
-              link: "https://farama.org/project_standards",
-            },
-            {
-              name: "Donate",
-              link: "https://farama.org/donations"
-            }
-          ]
-        }
-
-        // Categorize projects
-        Object.keys(jsonResponse).forEach(key => {
-          projectJson = jsonResponse[key];
-          if (projectJson.website !== null) {
-            projectJson.link = projectJson.website;
-          } else {
-            projectJson.link = projectJson.github;
-          }
-          if (projectJson.type === "core") {
-            sections["Core Projects"].push(projectJson)
-          } else if (projectJson.type == "mature") {
-            if (projectJson.website !== null) {
-              sections["Mature Projects"]["Documentation"].push(projectJson)
-            } else {
-              sections["Mature Projects"]["Repositories"].push(projectJson)
-            }
-          } else {
-            if (projectJson.website !== null) {
-              sections["Incubating Projects"]["Documentation"].push(projectJson)
-            } else {
-              sections["Incubating Projects"]["Repositories"].push(projectJson)
-            }
-          }
-        })
-
-        const menuContainer = document.querySelector(".farama-header-menu__body");
-
-        Object.keys(sections).forEach((key, i) => {
-          const sectionElem = Object.assign(
-            document.createElement('div'), {
-              className:'farama-header-menu__section',
-            }
-          )
-          sectionElem.appendChild(Object.assign(document.createElement('span'),
-            {
-              className:'farama-header-menu__section-title' ,
-              innerText: key
-            }
-          ))
-          // is not a list
-          if (sections[key].constructor !== Array) {
-            const subSections = sections[key];
-            const subSectionContainerElem = Object.assign(
-                document.createElement('div'), {
-                  className:'farama-header-menu__subsections-container',
-                  style: 'display: flex'
-                }
-            )
-            Object.keys(subSections).forEach((subKey, i) => {
-              const subSectionElem = Object.assign(
-                document.createElement('div'), {
-                  className:'farama-header-menu__subsection',
-                }
-              )
-              subSectionElem.appendChild(Object.assign(document.createElement('span'),
-                {
-                  className:'farama-header-menu__subsection-title' ,
-                  innerText: subKey
-                }
-              ))
-              const ulElem = createProjectsList(subSections[subKey], key !== 'Foundation');
-              subSectionElem.appendChild(ulElem);
-              subSectionContainerElem.appendChild(subSectionElem);
-            })
-            sectionElem.appendChild(subSectionContainerElem);
-          } else {
-            const projects = sections[key];
-            const ulElem = createProjectsList(projects, true);
-            sectionElem.appendChild(ulElem);
-          }
-          menuContainer.appendChild(sectionElem)
-        });
-      }
-
-      xhr.onerror = function() {
-        console.error("Unable to load projects");
-      };
-
-      xhr.send();
-    </script>
+    <script defer src="https://farama.org/assets/docs/shared.js"></script>
 
     
     <script>

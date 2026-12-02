@@ -11,11 +11,11 @@
 <link rel="index" title="Index" href="../../genindex/" /><link rel="search" title="Search" href="../../search/" /><link rel="next" title="Adroit Door" href="adroit_door/" /><link rel="prev" title="Point Maze" href="../maze/point_maze/" />
         <link rel="canonical" href="https://robotics.farama.org/envs/adroit_hand/index.html" />
 
-    <link rel="shortcut icon" href="../../_static/robotics-favicon.png"/><!-- Generated with Sphinx 7.4.7 and Furo 2023.08.19.dev1 -->
+    <link rel="shortcut icon" href="../../_static/robotics-favicon.svg"/><!-- Generated with Sphinx 7.4.7 and Celshast 0.0.3 -->
         <title>Adroit Hand - Gymnasium-Robotics Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=3e7f4c72" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=82c8b628" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/celshast.css?v=c1bb3f29" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/celshast-extensions.css?v=229a3378" />
     
     
 
@@ -331,19 +331,19 @@
 <p>This environments consists of a <a class="reference external" href="https://www.shadowrobot.com/">Shadow Dexterous Hand</a> attached to a free arm. The system can have up to 30 actuated degrees of freedom. There are 4 possible
 environments that can be initialized depending on the task to be solved:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandDoor-v1</span></code>: The hand has to open a door with a latch.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandHammer-v1</span></code>: The hand has to hammer a nail inside a board.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandPen-v1</span></code>: The hand has to manipulate a pen until it achieves a desired goal position and rotation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandRelocate-v1</span></code>: The hand has to pick up a ball and move it to a target location.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandDoor-v2</span></code>: The hand has to open a door with a latch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandHammer-v2</span></code>: The hand has to hammer a nail inside a board.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandPen-v2</span></code>: The hand has to manipulate a pen until it achieves a desired goal position and rotation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandRelocate-v2</span></code>: The hand has to pick up a ball and move it to a target location.</p></li>
 </ul>
 <p>A sparse reward variant of each environment is also provided.
 These environments have a reward of 10.0 for achieving the target goal, and -0.1 otherwise.
 They can be initialized via:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandDoorSparse-v1</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandHammerSparse-v1</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandPenSparse-v1</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandRelocateSparse-v1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandDoorSparse-v2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandHammerSparse-v2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandPenSparse-v2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdroitHandRelocateSparse-v2</span></code></p></li>
 </ul>
 
     <div class="env-grid">
@@ -351,7 +351,7 @@ They can be initialized via:</p>
                 <a href="adroit_door">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/adroit_hand/adroit_door.gif">
+                            <img src="../../_static/videos/adroit_hand/adroit_door.gif">
                         </div>
                         <div class="cell__title">
                             <span>Adroit Door</span>
@@ -363,7 +363,7 @@ They can be initialized via:</p>
                 <a href="adroit_hammer">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/adroit_hand/adroit_hammer.gif">
+                            <img src="../../_static/videos/adroit_hand/adroit_hammer.gif">
                         </div>
                         <div class="cell__title">
                             <span>Adroit Hammer</span>
@@ -375,7 +375,7 @@ They can be initialized via:</p>
                 <a href="adroit_pen">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/adroit_hand/adroit_pen.gif">
+                            <img src="../../_static/videos/adroit_hand/adroit_pen.gif">
                         </div>
                         <div class="cell__title">
                             <span>Adroit Pen</span>
@@ -387,7 +387,7 @@ They can be initialized via:</p>
                 <a href="adroit_relocate">
                     <div class="env-grid__cell">
                         <div class="cell__image-container">
-                            <img src="/_static/videos/adroit_hand/adroit_relocate.gif">
+                            <img src="../../_static/videos/adroit_hand/adroit_relocate.gif">
                         </div>
                         <div class="cell__title">
                             <span>Adroit Relocate</span>
@@ -425,6 +425,7 @@ They can be initialized via:</p>
               <div class="copyright">
                 Copyright &#169; 2026 Farama Foundation
               </div>
+              <script defer src="../../_static/farama/copyright-year.js"></script>
               <!--
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -550,171 +551,9 @@ They can be initialized via:</p>
     <script src="../../_static/documentation_options.js?v=55133e54"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/scripts/furo.js?v=7660844c"></script>
+    <script src="../../_static/scripts/celshast.js?v=87571037"></script>
     
-    <script>
-
-      const createProjectsList = (projects, displayImages) => {
-        const ulElem = Object.assign(document.createElement('ul'),
-          {
-            className:'farama-header-menu-list',
-          }
-        )
-        for (let project of projects) {
-          const liElem = document.createElement("li");
-          const aElem = Object.assign(document.createElement("a"),
-            {
-              href: project.link
-            }
-          );
-          liElem.appendChild(aElem);
-          if (displayImages) {
-            const imgElem = Object.assign(document.createElement("img"),
-              {
-                src: project.image ? imagesBasepath + project.image : imagesBasepath + "/farama_black.svg",
-                alt: `${project.name} logo`,
-                className: "farama-black-logo-invert"
-              }
-            );
-            aElem.appendChild(imgElem);
-          }
-          aElem.appendChild(document.createTextNode(project.name));
-          ulElem.appendChild(liElem);
-        }
-        return ulElem;
-      }
-
-      // Create menu with Farama projects by using the API at farama.org/api/projects.json
-      const createCORSRequest = (method, url) => {
-        let xhr = new XMLHttpRequest();
-        xhr.responseType = 'json';
-
-        if ("withCredentials" in xhr) {
-          xhr.open(method, url, true);
-        } else if (typeof XDomainRequest != "undefined") {
-          // IE8 & IE9
-          xhr = new XDomainRequest();
-          xhr.open(method, url);
-        } else {
-          // CORS not supported.
-          xhr = null;
-        }
-        return xhr;
-      };
-
-      const url = 'https://farama.org/api/projects.json';
-      const imagesBasepath = "https://farama.org/assets/images"
-      const method = 'GET';
-      let xhr = createCORSRequest(method, url);
-
-      xhr.onload = () => {
-        const jsonResponse = xhr.response;
-        const sections = {
-          "Core Projects": [],
-          "Mature Projects": {
-            "Documentation": [],
-            "Repositories": [],
-          },
-          "Incubating Projects": {
-            "Documentation": [],
-            "Repositories": [],
-          },
-          "Foundation": [
-            {
-              name: "About",
-              link: "https://farama.org/about"
-            },
-            {
-              name: "Standards",
-              link: "https://farama.org/project_standards",
-            },
-            {
-              name: "Donate",
-              link: "https://farama.org/donations"
-            }
-          ]
-        }
-
-        // Categorize projects
-        Object.keys(jsonResponse).forEach(key => {
-          projectJson = jsonResponse[key];
-          if (projectJson.website !== null) {
-            projectJson.link = projectJson.website;
-          } else {
-            projectJson.link = projectJson.github;
-          }
-          if (projectJson.type === "core") {
-            sections["Core Projects"].push(projectJson)
-          } else if (projectJson.type == "mature") {
-            if (projectJson.website !== null) {
-              sections["Mature Projects"]["Documentation"].push(projectJson)
-            } else {
-              sections["Mature Projects"]["Repositories"].push(projectJson)
-            }
-          } else {
-            if (projectJson.website !== null) {
-              sections["Incubating Projects"]["Documentation"].push(projectJson)
-            } else {
-              sections["Incubating Projects"]["Repositories"].push(projectJson)
-            }
-          }
-        })
-
-        const menuContainer = document.querySelector(".farama-header-menu__body");
-
-        Object.keys(sections).forEach((key, i) => {
-          const sectionElem = Object.assign(
-            document.createElement('div'), {
-              className:'farama-header-menu__section',
-            }
-          )
-          sectionElem.appendChild(Object.assign(document.createElement('span'),
-            {
-              className:'farama-header-menu__section-title' ,
-              innerText: key
-            }
-          ))
-          // is not a list
-          if (sections[key].constructor !== Array) {
-            const subSections = sections[key];
-            const subSectionContainerElem = Object.assign(
-                document.createElement('div'), {
-                  className:'farama-header-menu__subsections-container',
-                  style: 'display: flex'
-                }
-            )
-            Object.keys(subSections).forEach((subKey, i) => {
-              const subSectionElem = Object.assign(
-                document.createElement('div'), {
-                  className:'farama-header-menu__subsection',
-                }
-              )
-              subSectionElem.appendChild(Object.assign(document.createElement('span'),
-                {
-                  className:'farama-header-menu__subsection-title' ,
-                  innerText: subKey
-                }
-              ))
-              const ulElem = createProjectsList(subSections[subKey], key !== 'Foundation');
-              subSectionElem.appendChild(ulElem);
-              subSectionContainerElem.appendChild(subSectionElem);
-            })
-            sectionElem.appendChild(subSectionContainerElem);
-          } else {
-            const projects = sections[key];
-            const ulElem = createProjectsList(projects, true);
-            sectionElem.appendChild(ulElem);
-          }
-          menuContainer.appendChild(sectionElem)
-        });
-      }
-
-      xhr.onerror = function() {
-        console.error("Unable to load projects");
-      };
-
-      xhr.send();
-    </script>
+    <script defer src="https://farama.org/assets/docs/shared.js"></script>
 
     
     <script>
