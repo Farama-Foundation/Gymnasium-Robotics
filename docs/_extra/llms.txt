@@ -1,0 +1,31 @@
+# Gymnasium-Robotics
+
+> Gymnasium-Robotics is a collection of robotics reinforcement learning environments that use the Gymnasium API and the MuJoCo physics engine: Fetch arm and Shadow Dexterous Hand manipulation, Maze navigation, Adroit Hand, Franka Kitchen and multi-agent MuJoCo (MaMuJoCo).
+
+Key points for using Gymnasium-Robotics:
+
+- Install with `pip install gymnasium-robotics`. Register the environments with Gymnasium before calling `make`: `import gymnasium as gym; import gymnasium_robotics; gym.register_envs(gymnasium_robotics)`.
+- Environment IDs carry a version suffix (e.g., `FetchReach-v4`, `HandManipulateBlock-v1`, `PointMaze_UMaze-v3`, `AntMaze_UMaze-v5`, `AdroitHandDoor-v2`, `FrankaKitchen-v1`); use the latest version. Most goal-based tasks also have a `Dense` reward variant (e.g., `FetchReachDense-v4`).
+- The goal-based environments follow the multi-goal API: observations are dictionaries with `observation`, `achieved_goal` and `desired_goal` keys, and `compute_reward`, `compute_terminated` and `compute_truncated` can recompute values for substituted goals (e.g., for Hindsight Experience Replay).
+- MaMuJoCo environments use the PettingZoo Parallel API rather than Gymnasium, e.g., `from gymnasium_robotics import mamujoco_v1; env = mamujoco_v1.parallel_env("Ant", "2x4")`.
+
+Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://robotics.farama.org/content/multi-goal_api.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://robotics.farama.org/main/` and `https://robotics.farama.org/v<version>/`.
+
+## Introduction
+
+- [Installation](https://robotics.farama.org/content/installation.md): Installing `gymnasium-robotics`, MuJoCo, and the legacy `mujoco-py` environments
+- [Multi-goal API](https://robotics.farama.org/content/multi-goal_api.md): The `GoalEnv` dictionary observation space and the `compute_reward`, `compute_terminated` and `compute_truncated` functions
+
+## Environments
+
+- [Fetch](https://robotics.farama.org/envs/fetch/index.md): 7-DoF Fetch arm tasks: [Reach](https://robotics.farama.org/envs/fetch/reach.md), [Push](https://robotics.farama.org/envs/fetch/push.md), [Slide](https://robotics.farama.org/envs/fetch/slide.md) and [Pick And Place](https://robotics.farama.org/envs/fetch/pick_and_place.md)
+- [Shadow Dexterous Hand](https://robotics.farama.org/envs/shadow_dexterous_hand/index.md): 24-DoF hand tasks: [Reach](https://robotics.farama.org/envs/shadow_dexterous_hand/reach.md), in-hand manipulation of a [block](https://robotics.farama.org/envs/shadow_dexterous_hand/manipulate_block.md), [egg](https://robotics.farama.org/envs/shadow_dexterous_hand/manipulate_egg.md) or [pen](https://robotics.farama.org/envs/shadow_dexterous_hand/manipulate_pen.md), and their touch-sensor variants
+- [Maze](https://robotics.farama.org/envs/maze/index.md): Goal-reaching navigation with a 2-DoF ball ([Point Maze](https://robotics.farama.org/envs/maze/point_maze.md)) or the MuJoCo Ant ([Ant Maze](https://robotics.farama.org/envs/maze/ant_maze.md)), with fixed or custom maze maps
+- [Adroit Hand](https://robotics.farama.org/envs/adroit_hand/index.md): 30-DoF hand on an arm: [Door](https://robotics.farama.org/envs/adroit_hand/adroit_door.md), [Hammer](https://robotics.farama.org/envs/adroit_hand/adroit_hammer.md), [Pen](https://robotics.farama.org/envs/adroit_hand/adroit_pen.md) and [Relocate](https://robotics.farama.org/envs/adroit_hand/adroit_relocate.md)
+- [Franka Kitchen](https://robotics.farama.org/envs/franka_kitchen/index.md): Multitask environment with a 9-DoF Franka robot interacting with household items in a kitchen
+- [MaMuJoCo (Multi-Agent MuJoCo)](https://robotics.farama.org/envs/MaMuJoCo/index.md): Multi-agent factorizations of the Gymnasium MuJoCo tasks (e.g., [Ant](https://robotics.farama.org/envs/MaMuJoCo/ma_ant.md), [HalfCheetah](https://robotics.farama.org/envs/MaMuJoCo/ma_half_cheetah.md)) using the PettingZoo Parallel API
+
+## Optional
+
+- [Release notes](https://robotics.farama.org/release_notes/index.md)
+- [Source code](https://github.com/Farama-Foundation/Gymnasium-Robotics)
