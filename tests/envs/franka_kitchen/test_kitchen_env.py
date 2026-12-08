@@ -54,6 +54,27 @@ def test_desired_goal_is_not_reused():
         env.close()
 
 
+def test_compute_terminated_and_truncated():
+    env = gym.make("FrankaKitchen-v1", tasks_to_complete=TASKS).unwrapped
+    try:
+        obs, info = env.reset(seed=123)
+        assert env.compute_truncated(obs["achieved_goal"], obs["desired_goal"], info) is False
+        assert env.compute_terminated(obs["achieved_goal"], obs["desired_goal"], {}) is False
+        assert (
+            env.compute_terminated(obs["desired_goal"], obs["desired_goal"], {}) is True
+        )
+        assert (
+            env.compute_terminated(
+                obs["achieved_goal"],
+                obs["desired_goal"],
+                {"episode_task_completions": list(TASKS)},
+            )
+            is True
+        )
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize(
     "remove_task_when_completed, terminate_on_tasks_completed",
     [[True, True], [False, False]],

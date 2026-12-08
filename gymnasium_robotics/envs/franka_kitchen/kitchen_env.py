@@ -368,6 +368,31 @@ class KitchenEnv(GoalEnv, EzPickle):
 
         return float(len(self.step_task_completions))
 
+    def compute_terminated(
+        self,
+        achieved_goal: "dict[str, np.ndarray]",
+        desired_goal: "dict[str, np.ndarray]",
+        info: "dict[str, Any]",
+    ) -> bool:
+        if not self.terminate_on_tasks_completed:
+            return False
+        episode_completions = info.get("episode_task_completions")
+        if episode_completions is not None:
+            return len(episode_completions) == len(desired_goal)
+        return all(
+            task in achieved_goal
+            and float(np.linalg.norm(achieved_goal[task] - goal)) < BONUS_THRESH
+            for task, goal in desired_goal.items()
+        )
+
+    def compute_truncated(
+        self,
+        achieved_goal: "dict[str, np.ndarray]",
+        desired_goal: "dict[str, np.ndarray]",
+        info: "dict[str, Any]",
+    ) -> bool:
+        return False
+
     def _get_obs(self, robot_obs):
         obj_qpos = self.data.qpos[9:].copy()
         obj_qvel = self.data.qvel[9:].copy()
@@ -416,9 +441,12 @@ class KitchenEnv(GoalEnv, EzPickle):
             if task not in self.episode_task_completions:
                 self.episode_task_completions.append(task)
         info["episode_task_completions"] = self.episode_task_completions
-        if self.terminate_on_tasks_completed:
-            # terminate if there are no more tasks to complete
-            terminated = len(self.episode_task_completions) == len(self.goal.keys())
+        terminated = terminated or self.compute_terminated(
+            obs["achieved_goal"], self.goal, info
+        )
+        truncated = truncated or self.compute_truncated(
+            obs["achieved_goal"], self.goal, info
+        )
 
         return obs, reward, terminated, truncated, info
 
