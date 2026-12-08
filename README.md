@@ -5,7 +5,11 @@
 
 
 <p align="center">
-  <a href = "https://robotics.farama.org/" target = "_blank"> <img src="https://raw.githubusercontent.com/Farama-Foundation/Gymnasium-Robotics/main/readme-logo-grey.png" width="500px"/> </a>
+  <a href = "https://robotics.farama.org/" target = "_blank"> <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/robotics-text-transparent-white.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/robotics-text-transparent.png">
+      <img alt="Gymnasium-Robotics" src="https://raw.githubusercontent.com/Farama-Foundation/Gymnasium-Robotics/main/docs/_static/img/robotics-text-transparent.png" width="500px">
+    </picture> </a>
 </p>
 
 This library contains a collection of Reinforcement Learning robotic environments that use the [Gymnasium](https://gymnasium.farama.org/) API. The environments run with the [MuJoCo](https://mujoco.org/) physics engine and the maintained [mujoco python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
