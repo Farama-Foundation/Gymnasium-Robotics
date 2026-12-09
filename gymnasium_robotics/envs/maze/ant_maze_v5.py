@@ -276,6 +276,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
             reward_type,
             continuing_task,
             reset_target,
+            xml_file,
             **kwargs,
         )
 
