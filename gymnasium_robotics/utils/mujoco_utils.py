@@ -103,7 +103,9 @@ def reset_mocap2body_xpos(model, data):
             mocap_id = model.body_mocapid[obj2_id]
             body_idx = obj1_id
 
-        assert mocap_id != -1
+        if mocap_id == -1:
+            # a weld between two non-mocap bodies has no mocap to move
+            continue
         data.mocap_pos[mocap_id][:] = data.xpos[body_idx]
         data.mocap_quat[mocap_id][:] = data.xquat[body_idx]
 

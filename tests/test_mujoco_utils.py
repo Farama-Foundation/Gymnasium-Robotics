@@ -74,3 +74,34 @@ def test_reset_mocap_welds_resets_relpose_without_changing_anchor():
     np.testing.assert_array_equal(model.eq_data[connect_id], connect_data)
     # The first six constraint rows belong to the weld between the aligned bodies.
     np.testing.assert_allclose(data.efc_pos[:6], 0.0, atol=1e-12)
+
+
+def test_mocap_set_action_ignores_welds_without_mocap():
+    model = mujoco.MjModel.from_xml_string(
+        """
+        <mujoco>
+          <worldbody>
+            <body name="mocap" mocap="true"/>
+            <body name="gripper">
+              <freejoint/>
+              <geom type="sphere" size="0.01"/>
+            </body>
+            <body name="tool" pos="1 0 0">
+              <freejoint/>
+              <geom type="sphere" size="0.01"/>
+            </body>
+          </worldbody>
+          <equality>
+            <weld body1="mocap" body2="gripper"/>
+            <weld body1="gripper" body2="tool"/>
+          </equality>
+        </mujoco>
+        """
+    )
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+
+    mujoco_utils.mocap_set_action(model, data, np.array([0.1, 0.2, 0.3, 0, 0, 0, 0]))
+
+    gripper = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "gripper")
+    np.testing.assert_allclose(data.mocap_pos[0], data.xpos[gripper] + [0.1, 0.2, 0.3])
