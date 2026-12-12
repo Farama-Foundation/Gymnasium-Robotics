@@ -105,3 +105,35 @@ def test_mocap_set_action_ignores_welds_without_mocap():
 
     gripper = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "gripper")
     np.testing.assert_allclose(data.mocap_pos[0], data.xpos[gripper] + [0.1, 0.2, 0.3])
+
+
+@pytest.mark.skipif(
+    not hasattr(mujoco.MjModel, "eq_objtype"), reason="site welds need MuJoCo>=3.2.3"
+)
+def test_mocap_set_action_follows_site_welds():
+    model = mujoco.MjModel.from_xml_string(
+        """
+        <mujoco>
+          <worldbody>
+            <body name="gripper" pos="0.5 0 1">
+              <freejoint/>
+              <geom type="sphere" size="0.01"/>
+              <site name="gripper_site"/>
+            </body>
+            <body name="mocap" mocap="true" pos="0 0 1">
+              <site name="mocap_site"/>
+            </body>
+          </worldbody>
+          <equality>
+            <weld site1="mocap_site" site2="gripper_site"/>
+          </equality>
+        </mujoco>
+        """
+    )
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+
+    mujoco_utils.mocap_set_action(model, data, np.zeros(7))
+
+    gripper = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "gripper")
+    np.testing.assert_allclose(data.mocap_pos[0], data.xpos[gripper])

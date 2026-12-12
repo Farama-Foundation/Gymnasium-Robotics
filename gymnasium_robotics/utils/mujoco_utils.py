@@ -88,11 +88,16 @@ def reset_mocap2body_xpos(model, data):
 
     if model.eq_type is None or model.eq_obj1id is None or model.eq_obj2id is None:
         return
-    for eq_type, obj1_id, obj2_id in zip(
-        model.eq_type, model.eq_obj1id, model.eq_obj2id
+    # eq_objtype exists since MuJoCo 3.2.3; before that welds were body-only
+    eq_objtype = getattr(model, "eq_objtype", [mujoco.mjtObj.mjOBJ_BODY] * model.neq)
+    for eq_type, obj_type, obj1_id, obj2_id in zip(
+        model.eq_type, eq_objtype, model.eq_obj1id, model.eq_obj2id
     ):
         if eq_type != mujoco.mjtEq.mjEQ_WELD:
             continue
+        if obj_type == mujoco.mjtObj.mjOBJ_SITE:
+            obj1_id = model.site_bodyid[obj1_id]
+            obj2_id = model.site_bodyid[obj2_id]
 
         mocap_id = model.body_mocapid[obj1_id]
         if mocap_id != -1:
