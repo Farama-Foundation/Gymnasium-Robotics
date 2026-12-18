@@ -378,7 +378,7 @@ class KitchenEnv(GoalEnv, EzPickle):
             return False
         episode_completions = info.get("episode_task_completions")
         if episode_completions is not None:
-            return len(episode_completions) == len(desired_goal)
+            return set(desired_goal).issubset(episode_completions)
         return all(
             task in achieved_goal
             and float(np.linalg.norm(achieved_goal[task] - goal)) < BONUS_THRESH
