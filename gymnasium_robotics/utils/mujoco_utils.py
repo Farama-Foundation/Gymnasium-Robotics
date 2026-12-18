@@ -96,8 +96,28 @@ def reset_mocap2body_xpos(model, data):
         if eq_type != mujoco.mjtEq.mjEQ_WELD:
             continue
         if obj_type == mujoco.mjtObj.mjOBJ_SITE:
-            obj1_id = model.site_bodyid[obj1_id]
-            obj2_id = model.site_bodyid[obj2_id]
+            mocap_site, target_site = obj1_id, obj2_id
+            mocap_id = model.body_mocapid[model.site_bodyid[mocap_site]]
+            if mocap_id == -1:
+                mocap_site, target_site = target_site, mocap_site
+                mocap_id = model.body_mocapid[model.site_bodyid[mocap_site]]
+            if mocap_id == -1:
+                # a weld between two non-mocap bodies has no mocap to move
+                continue
+            # place the mocap body so that its site frame matches the target
+            # site frame: q_mocap = q_target * q_local^-1,
+            # p_mocap = p_target - R(q_mocap) * p_local
+            target_quat = np.empty(4)
+            inv_local_quat = np.empty(4)
+            offset = np.empty(3)
+            mujoco.mju_mat2Quat(target_quat, data.site_xmat[target_site])
+            mujoco.mju_negQuat(inv_local_quat, model.site_quat[mocap_site])
+            mujoco.mju_mulQuat(data.mocap_quat[mocap_id], target_quat, inv_local_quat)
+            mujoco.mju_rotVecQuat(
+                offset, model.site_pos[mocap_site], data.mocap_quat[mocap_id]
+            )
+            data.mocap_pos[mocap_id][:] = data.site_xpos[target_site] - offset
+            continue
 
         mocap_id = model.body_mocapid[obj1_id]
         if mocap_id != -1:
