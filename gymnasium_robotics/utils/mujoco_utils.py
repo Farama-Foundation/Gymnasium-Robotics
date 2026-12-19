@@ -88,10 +88,35 @@ def reset_mocap2body_xpos(model, data):
 
     if model.eq_type is None or model.eq_obj1id is None or model.eq_obj2id is None:
         return
-    for eq_type, obj1_id, obj2_id in zip(
-        model.eq_type, model.eq_obj1id, model.eq_obj2id
+    # eq_objtype exists since MuJoCo 3.2.3; before that welds were body-only
+    eq_objtype = getattr(model, "eq_objtype", [mujoco.mjtObj.mjOBJ_BODY] * model.neq)
+    for eq_type, obj_type, obj1_id, obj2_id in zip(
+        model.eq_type, eq_objtype, model.eq_obj1id, model.eq_obj2id
     ):
         if eq_type != mujoco.mjtEq.mjEQ_WELD:
+            continue
+        if obj_type == mujoco.mjtObj.mjOBJ_SITE:
+            mocap_site, target_site = obj1_id, obj2_id
+            mocap_id = model.body_mocapid[model.site_bodyid[mocap_site]]
+            if mocap_id == -1:
+                mocap_site, target_site = target_site, mocap_site
+                mocap_id = model.body_mocapid[model.site_bodyid[mocap_site]]
+            if mocap_id == -1:
+                # a weld between two non-mocap bodies has no mocap to move
+                continue
+            # place the mocap body so that its site frame matches the target
+            # site frame: q_mocap = q_target * q_local^-1,
+            # p_mocap = p_target - R(q_mocap) * p_local
+            target_quat = np.empty(4)
+            inv_local_quat = np.empty(4)
+            offset = np.empty(3)
+            mujoco.mju_mat2Quat(target_quat, data.site_xmat[target_site])
+            mujoco.mju_negQuat(inv_local_quat, model.site_quat[mocap_site])
+            mujoco.mju_mulQuat(data.mocap_quat[mocap_id], target_quat, inv_local_quat)
+            mujoco.mju_rotVecQuat(
+                offset, model.site_pos[mocap_site], data.mocap_quat[mocap_id]
+            )
+            data.mocap_pos[mocap_id][:] = data.site_xpos[target_site] - offset
             continue
 
         mocap_id = model.body_mocapid[obj1_id]
@@ -103,7 +128,9 @@ def reset_mocap2body_xpos(model, data):
             mocap_id = model.body_mocapid[obj2_id]
             body_idx = obj1_id
 
-        assert mocap_id != -1
+        if mocap_id == -1:
+            # a weld between two non-mocap bodies has no mocap to move
+            continue
         data.mocap_pos[mocap_id][:] = data.xpos[body_idx]
         data.mocap_quat[mocap_id][:] = data.xquat[body_idx]
 
