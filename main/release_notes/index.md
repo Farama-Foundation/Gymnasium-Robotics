@@ -1,5 +1,9 @@
 # Release Notes
 
+## v1.4.3-pypi: PyPI Release (tmp)
+
+*Released on 2026-12-19 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3-pypi) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.3-pypi/)*
+
 ## v1.4.3: 1.4.3
 
 *Released on 2026-12-02 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.3/)*
