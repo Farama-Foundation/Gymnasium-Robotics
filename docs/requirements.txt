@@ -1,6 +1,6 @@
-sphinx
+sphinx>=9
 myst-parser
-celshast
+celshast>=0.0.4
 tqdm
 sphinx_github_changelog
 sphinx-sitemap>=2.6
