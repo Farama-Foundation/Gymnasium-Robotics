@@ -13,6 +13,7 @@ This project is covered by the Apache 2.0 License.
 from os import path
 from typing import Optional
 
+import mujoco
 import numpy as np
 from gymnasium import spaces
 from gymnasium.envs.mujoco.mujoco_env import MujocoEnv
@@ -289,6 +290,7 @@ class AdroitHandPenEnv(MujocoEnv, EzPickle):
         a = np.clip(a, -1.0, 1.0)
         a = self.act_mean + a * self.act_rng  # mean center and scale
         self.do_simulation(a, self.frame_skip)
+        mujoco.mj_kinematics(self.model, self.data)
 
         obs = self._get_obs()
 
