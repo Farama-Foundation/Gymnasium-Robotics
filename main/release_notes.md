@@ -1,477 +1,499 @@
 # Release Notes
 
-## v1.4.3-pypi: PyPI Release (tmp)
+## 1.4.3-pypi: PyPI Release (tmp)
 
-*Released on 2026-12-19 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3-pypi) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.3-pypi/)*
+*Released on 2026-12-19 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3-pypi) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.4.3-pypi/)*
 
-## v1.4.3: 1.4.3
+## 1.4.3
 
-*Released on 2026-12-02 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.3/)*
+*Released on 2026-12-02 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.4.3/)*
 
-<p>Dropped support for Python 3.10 and added support for Python 3.14 and 3.15.</p>
-<ul>
-<li><a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/331" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/331/hovercard">#331</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li><a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/332" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/332/hovercard">#332</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li><a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/368" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/368/hovercard">#368</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a></li>
-<li><a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/354" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/354/hovercard">#354</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-</ul>
-<p>Updated MuJoco support to include <code>mujoco&gt;3.5.0</code></p>
-<ul>
-<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4465117857" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/307" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/307/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/307">#307</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-</ul>
-<p>AntMaze v4/v5 and PointMaze v3 now use separate temporary XML directories and remove them on close.</p>
-<ul>
-<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4475343085" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/308" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/308/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/308">#308</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mishmish66/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mishmish66">@mishmish66</a></li>
-</ul>
-<p>Bumped Adroit Hand Door, Hammer, Pen, and Relocate to v2 (dense and sparse). <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/306" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/306/hovercard">#306</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></p>
-<ul>
-<li>Fixed dense rewards in Door, Hammer, and Relocate to favor moving the hand closer to the object. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/220/hovercard">#220</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/7oponaut/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/7oponaut">@7oponaut</a> (validated by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Flogg0/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Flogg0">@Flogg0</a> and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a>).</li>
-<li>Fixed <code>AdroitHandRelocateEnv.set_env_state()</code> and <code>AdroitHandHammerEnv.set_env_state()</code> restoring object positions incorrectly when object translation joints are nonzero. <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4555111847" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/310" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/310/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/310">#310</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4564020319" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/313" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/313/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/313">#313</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>Fixed sparse Adroit Hand v2 environments switching to dense rewards after a pickle round trip. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/378" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/378/hovercard">#378</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/chenyangsu/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/chenyangsu">@chenyangsu</a>.</li>
-</ul>
-<p>Fixed a mocap weld initialization bug that affected environments with custom MuJoCo weld definitions.</p>
-<ul>
-<li><code>reset_mocap_welds()</code> now preserves model-defined weld anchors and resets the relative pose. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/333" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/333/hovercard">#333</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/atirna/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/atirna">@atirna</a></li>
-</ul>
-<p>Minor:</p>
-<ul>
-<li>Corrected the Shadow Hand Reach factory name to <code>get_base_hand_reach_env</code>. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/309" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/309/hovercard">#309</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Rancho-zhao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Rancho-zhao">@Rancho-zhao</a></li>
-<li>Fixed reading and writing hinge and slide joint state with MuJoCo 3.12. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/330" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/330/hovercard">#330</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>Aligned Fetch and Shadow Hand reward and truncation keyword arguments with <code>GoalEnv</code>. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/326" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/326/hovercard">#326</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a><br>
-Test fixes:</li>
-<li>Tested Adroit Hand Hammer state restoration with a modified target position. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/317" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/317/hovercard">#317</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jkterry1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jkterry1">@jkterry1</a></li>
-<li>Added regression coverage for the dense palm-to-object distance penalty in <code>AdroitHandRelocate-v2</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/tryu-ai/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/tryu-ai">@tryu-ai</a> (<a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/352" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/352/hovercard">#352</a>).<br>
-Documentation:</li>
-<li>Corrected the AntMaze v5 observation and dense reward documentation. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/291" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/291/hovercard">#291</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LukaszSawala/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LukaszSawala">@LukaszSawala</a></li>
-<li>Updated Fetch examples and documentation to v4. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/285" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/285/hovercard">#285</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/kuds/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/kuds">@kuds</a></li>
-<li>Replaced broken Fetch Robotics links with the original paper. <a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/324" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/324/hovercard">#324</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Nafyaz/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Nafyaz">@Nafyaz</a></li>
-<li>Fixed broken links in the <code>GoalEnv</code> and MaMuJoCo docstrings by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/emreyoleridev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/emreyoleridev">@emreyoleridev</a> (<a href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/372" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/372/hovercard">#372</a>).</li>
-</ul>
+Dropped support for Python 3.10 and added support for Python 3.14 and 3.15.
 
-## v1.4.2: 1.4.2
+- [#331](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/331) by @Kallinteris-Andreas
+- [#332](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/332) by @Kallinteris-Andreas
+- [#368](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/368) by @jyotirmaypaliwal
+- [#354](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/354) by @Kallinteris-Andreas
 
-*Released on 2026-01-02 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.2/)*
+Updated MuJoco support to include `mujoco>3.5.0`
 
-<p>Hot fixes for MuJoCo 3</p>
-<h2>What's Changed</h2>
-<ul>
-<li>Remove apirate by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/younik/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/younik">@younik</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3776953875" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/294" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/294/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294">#294</a></li>
-<li>bump version by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/younik/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/younik">@younik</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3777294127" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/295" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/295/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/295">#295</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/younik/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/younik">@younik</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3776953875" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/294" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/294/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294">#294</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.1...v1.4.2"><tt>v1.4.1...v1.4.2</tt></a></p>
+- [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/307](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/307) @Kallinteris-Andreas
 
-## v1.4.1: 1.4.1
+AntMaze v4/v5 and PointMaze v3 now use separate temporary XML directories and remove them on close.
 
-*Released on 2025-07-24 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.1/)*
+- [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/308](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/308) @Kallinteris-Andreas @mishmish66
 
-<ul>
-<li>
-<p>Fixes the environment overwrite warnings raised for the Mujoco v2 and v3 environments added in 1.4.0</p>
-</li>
-<li>
-<p>Fixes the website build process</p>
-</li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.0...v1.4.1"><tt>v1.4.0...v1.4.1</tt></a></p>
+Bumped Adroit Hand Door, Hammer, Pen, and Relocate to v2 (dense and sparse). [#306](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/306) by @Kallinteris-Andreas
 
-## v1.4.0: 1.4
+- Fixed dense rewards in Door, Hammer, and Relocate to favor moving the hand closer to the object. [#220](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220) by @7oponaut (validated by @Flogg0 and @Kallinteris-Andreas).
+- Fixed `AdroitHandRelocateEnv.set_env_state()` and `AdroitHandHammerEnv.set_env_state()` restoring object positions incorrectly when object translation joints are nonzero. [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/310](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/310) [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/313](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/313) @Kallinteris-Andreas
+- Fixed sparse Adroit Hand v2 environments switching to dense rewards after a pickle round trip. [#378](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/378) by @chenyangsu.
 
-*Released on 2025-06-28 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.4.0/)*
+Fixed a mocap weld initialization bug that affected environments with custom MuJoCo weld definitions.
 
-<h2>Release Notes</h2>
-<h3>Highlights</h3>
-<p>This release focuses on updating dependencies, refining Python version support, and migrating legacy <code>MuJoCo</code> environments to a new package.</p>
-<h3>What's Changed</h3>
-<ul>
-<li><strong>Dependency Update:</strong> <code>gymnasium</code> is now required to be version <code>1.2</code> or higher.</li>
-<li><strong>Python Support:</strong>
-<ul>
-<li>Added support for Python 3.13.</li>
-<li>Dropped support for Python 3.8 and 3.9.</li>
-</ul>
-</li>
-<li><strong>MuJoCo Environments v2 &amp; v3 Migration:</strong> The <code>Gymnasium/MuJoCo</code> environments (v2 and v3), which were based on the legacy <code>mujoco_py</code> library, have been moved to the <code>Gymnasium-Robotics</code> package. This move was completed in pull request <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3071467849" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/271" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/271/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/271">#271</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a></li>
-</ul>
-<h3>For Users of Legacy <code>mujoco-py</code> Environments:</h3>
-<p>To ensure compatibility, the legacy environments now rely on the <code>mujoco-py-cython3</code> package. You can install the necessary extras with:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install gymnasium-robotics[mujoco_py]"><pre>pip install gymnasium-robotics[mujoco_py]</pre></div>
-<p>If you need to use older <code>mujoco-py</code> versions for your work, you can now use the <code>mujoco-py-original</code> extra:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install gymnasium-robotics[mujoco_py_original]"><pre>pip install gymnasium-robotics[mujoco_py_original]</pre></div>
+- `reset_mocap_welds()` now preserves model-defined weld anchors and resets the relative pose. [#333](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/333) by @atirna
+
+Minor:
+
+- Corrected the Shadow Hand Reach factory name to `get_base_hand_reach_env`. [#309](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/309) by @Kallinteris-Andreas and @Rancho-zhao
+- Fixed reading and writing hinge and slide joint state with MuJoCo 3.12. [#330](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/330) by @Kallinteris-Andreas
+- Aligned Fetch and Shadow Hand reward and truncation keyword arguments with `GoalEnv`. [#326](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/326) by @DenisDrobyshev
+  Test fixes:
+- Tested Adroit Hand Hammer state restoration with a modified target position. [#317](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/317) by @jkterry1
+- Added regression coverage for the dense palm-to-object distance penalty in `AdroitHandRelocate-v2` by @tryu-ai ([#352](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/352)).
+  Documentation:
+- Corrected the AntMaze v5 observation and dense reward documentation. [#291](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/291) by @LukaszSawala
+- Updated Fetch examples and documentation to v4. [#285](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/285) by @kuds
+- Replaced broken Fetch Robotics links with the original paper. [#324](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/324) by @Nafyaz
+- Fixed broken links in the `GoalEnv` and MaMuJoCo docstrings by @emreyoleridev ([#372](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/372)).
+
+## 1.4.2
+
+*Released on 2026-01-02 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.4.2/)*
+
+Hot fixes for MuJoCo 3
+
+### What’s Changed
+
+* Remove apirate by @younik in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294)
+* bump version by @younik in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/295](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/295)
+
+### New Contributors
+
+* @younik made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.1…v1.4.2](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.1...v1.4.2)
+
+## 1.4.1
+
+*Released on 2025-07-24 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.4.1/)*
+
+* Fixes the environment overwrite warnings raised for the Mujoco v2 and v3 environments added in 1.4.0
+* Fixes the website build process
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.0…v1.4.1](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.0...v1.4.1)
+
+## 1.4.0: 1.4
+
+*Released on 2025-06-28 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.4.0/)*
+
+### Release Notes
+
+#### Highlights
+
+This release focuses on updating dependencies, refining Python version support, and migrating legacy `MuJoCo` environments to a new package.
+
+#### What’s Changed
+
+* **Dependency Update:** `gymnasium` is now required to be version `1.2` or higher.
+* **Python Support:**
+  * Added support for Python 3.13.
+  * Dropped support for Python 3.8 and 3.9.
+* **MuJoCo Environments v2 & v3 Migration:** The `Gymnasium/MuJoCo` environments (v2 and v3), which were based on the legacy `mujoco_py` library, have been moved to the `Gymnasium-Robotics` package. This move was completed in pull request [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/271](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/271) @Kallinteris-Andreas and @pseudo-rnd-thoughts
+
+#### For Users of Legacy `mujoco-py` Environments:
+
+To ensure compatibility, the legacy environments now rely on the `mujoco-py-cython3` package. You can install the necessary extras with:
+
+```default
+pip install gymnasium-robotics[mujoco_py]
+```
+
+If you need to use older `mujoco-py` versions for your work, you can now use the `mujoco-py-original` extra:
+
+```default
+pip install gymnasium-robotics[mujoco_py_original]
+```
 
 ## 1.3.2
 
 *Released on 2025-05-18 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/1.3.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.3.2/)*
 
-<h2>Release Notes:</h2>
-<p>Added <code>Fetch\*-v4</code> and <code>HandReach-v3</code> environments, fixing the state initialization bug found in the previous version</p>
-<p>And fixed a few bugs</p>
-<h2>What's Changed</h2>
-<h3>Bug Fixes:</h3>
-<ul>
-<li>Fix bugs in <code>kettle_asset.xml</code> to ensure compatibility with the latest MuJoCo versions <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2645502926" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/255" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/255/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/255">#255</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Josh00-Lu/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Josh00-Lu">@Josh00-Lu</a> (validation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a>)</li>
-<li>Fixes Fetch and Robotic environments initial state issues in 1.3.0 <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2693039814" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/256" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/256/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/256">#256</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/wjxgeorge/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/wjxgeorge">@wjxgeorge</a></li>
-<li>Fix rgba value in <code>oven_asset.xml</code> to be in <code>[0,1]</code> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2783638421" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/262" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/262/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/262">#262</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RussTedrake/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RussTedrake">@RussTedrake</a></li>
-</ul>
-<h3>Documentation Updates:</h3>
-<ul>
-<li>set copyright year in documentation page automatically <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2596706642" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/249" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/249/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/249">#249</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>typo fixes MaMuJoCo changelog <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2598959818" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/250" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/250/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/250">#250</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>Fixed reward description of <code>PointMaze</code> dense environments <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2624340926" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/253" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/253/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/253">#253</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/HridayM25/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/HridayM25">@HridayM25</a></li>
-<li>Fix Documentation toctrees menus <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2624773995" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/254" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/254/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/254">#254</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/younik/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/younik">@younik</a></li>
-<li>Make logo image in <code>README.md</code> link to documentation <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2768229179" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/261" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/261/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/261">#261</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.1...v1.3.2"><tt>v1.3.1...v1.3.2</tt></a></p>
+### Release Notes:
 
-## v1.3.1: 1.3.1
+Added `Fetch*-v4` and `HandReach-v3` environments, fixing the state initialization bug found in the previous version
 
-*Released on 2024-10-14 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.3.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.3.1/)*
+And fixed a few bugs
 
-<h2>Release Notes:</h2>
-<p>A few bug fixes and fixes the internal testing</p>
-<h3>Bug Fixes:</h3>
-<ul>
-<li>Fix rendering bug by setting frame height and width <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2579710850" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/236" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/236/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236">#236</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/violasox/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/violasox">@violasox</a></li>
-<li>Re-enable disabled  <code>test_envs.py</code> (<code>mujoco</code> only) <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2581616365" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/243" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/243/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/243">#243</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>Re-enable environment specific tests <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2584428506" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/247" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/247/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/247">#247</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>Fix MazeAnt-v5 environments having incorrect entry points <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2580310351" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/240" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/240/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/240">#240</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-</ul>
-<h3>Minor Changes:</h3>
-<ul>
-<li>Update pre-commit <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2584203177" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/246" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/246/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/246">#246</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-<li>Use <code>pipx</code> for CI <code>pre-commit</code> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2580320622" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/241" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/241/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/241">#241</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-</ul>
-<h3>Documentation Updates:</h3>
-<ul>
-<li>update MaMuJoCo doc "quadruped|arm" by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2582558141" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/244" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/244/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/244">#244</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/violasox/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/violasox">@violasox</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2579710850" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/236" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/236/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236">#236</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.0...v1.3.1"><tt>v1.3.0...v1.3.1</tt></a></p>
+### What’s Changed
 
-## v1.3.0: v1.3
+#### Bug Fixes:
 
-*Released on 2024-10-08 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.3.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.3.0/)*
+- Fix bugs in `kettle_asset.xml` to ensure compatibility with the latest MuJoCo versions [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/255](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/255) @Josh00-Lu (validation by @Kallinteris-Andreas)
+- Fixes Fetch and Robotic environments initial state issues in 1.3.0 [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/256](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/256) @wjxgeorge
+- Fix rgba value in `oven_asset.xml` to be in `[0,1]` [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/262](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/262) @RussTedrake
 
-<h1>Release Notes:</h1>
-<p>1.3 Is a Major Release, adding new versions of the environments and supporting <code>gymnasium==1.0.0</code></p>
-<h1>New Environments:</h1>
-<ul>
-<li>Add <code>MaMuJoCo-v1</code> Environments <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2044951996" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/196" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/196/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/196">#196</a>)</li>
-<li>Added Fetch-v3 and HandReach-v2 environments that fix reproducibility issues <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/amacati/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/amacati">@amacati</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2128268342" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/208" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/208/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208">#208</a>)</li>
-<li>Add <code>AntMaze_\*-v5</code> environments, featuring support for loading Third party robot models to Maze  <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2255264902" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/217" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/217/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/217">#217</a>)</li>
-</ul>
+#### Documentation Updates:
 
-<h2>MaMuJoCo-V1</h2>
-<ul>
-<li>Now based on <code>Gymnasium/MuJoCo-v5</code> instead of <code>Gymnasium/MuJoCo-v4</code> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1777621447" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium/issues/572" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium/pull/572/hovercard" href="https://github.com/Farama-Foundation/Gymnasium/pull/572">Farama-Foundation/Gymnasium#572</a>).</li>
-<li>When <code>factorizatoion=None</code>, the <code>env.gent_action_partitions.dummy_node</code> now contains <code>action_id</code> (it used to be <code>None</code>).</li>
-<li>Added <code>map_local_observations_to_global_state</code> &amp; optimized runtime performance of <code>map_global_state_to_local_observations</code>.</li>
-<li>Added <code>gym_env</code> argument, which can be used to load third-party <code>Gymansium.MujocoEnv</code> environments.</li>
-</ul>
-<h3>Ant</h3>
-<ul>
-<li>Now observes <code>local_categories</code> of <code>cfrc_ext</code> by default (same as <code>Gymnasium/MuJoCo-v5/Ant</code>).</li>
-<li>Renamed global node <code>torso</code> → <code>root</code>.</li>
-</ul>
-<h3>Humanoid(-Standup)</h3>
-<ul>
-<li>No longer observes <code>qfrc_actuator</code> of <code>root</code> &amp; <code>cinert</code>, <code>cvel</code>, <code>qfrc_actuator</code>, <code>cfrc_ext</code> of <code>worldbody</code> (same as <code>Gymnasium/MuJoCo-v5/Humanoid(-Standup)</code>).</li>
-</ul>
-<h3>Walker2d</h3>
-<ul>
-<li>Fixed bug: global nodes are now <code>[root_x, root_z, root_y]</code> (used to be <code>[root_x, root_x, root_z]</code>).</li>
-</ul>
-<h3>ManySegmentAnt</h3>
-<ul>
-<li><code>frame_skip</code> default set to <code>5</code> (same as <code>Gymnasium/Ant</code>).</li>
-<li><code>option.timestep</code> set to <code>0.01</code> (same as <code>Gymnasium/Ant</code>).</li>
-<li>Now uses the same reward function as <code>Gymnasium/Ant</code>.</li>
-<li>Now observes <code>cfrc_ext</code> by default, (same as Gymnasium/MuJoCo-v5).</li>
-</ul>
-<h3>ManySegmentSwimmer</h3>
-<ul>
-<li>Now uses the same <code>option.timestep</code> as <code>Gymansum/Swimmer</code> (0.01).</li>
-<li>Updated model to work with <code>mujoco&gt;=3.0.0</code>.</li>
-</ul>
-<h3>Breaking changes:</h3>
-<ul>
-<li>Now supports and requires <code>gymnasium&gt;=1.0</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2133495020" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/211" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/211/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/211">#211</a>)</li>
-</ul>
-<h3>Bug Fixes:</h3>
-<h3>Dependency Updates:</h3>
-<ul>
-<li>Added support for <code>python==3.12</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a>  (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2566689464" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/231" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/231/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/231">#231</a>)</li>
-</ul>
-<h3>Minor Changes:</h3>
-<ul>
-<li>[adroit environments] Minor Cleanup: assignment of <code>goal_achieved</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2069907829" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/205" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/205/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/205">#205</a>)</li>
-<li>Add asserts for <code>mj_id2name</code> calls in <code>mujoco_utils</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DavidPL1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DavidPL1">@DavidPL1</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2322789714" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/218" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/218/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218">#218</a></li>
-</ul>
-<h3>Documentation Updates:</h3>
-<ul>
-<li>minor typo fix <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2405482343" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/221" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/221/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221">#221</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/timofriedl/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/timofriedl">@timofriedl</a></li>
-<li>many Documentation updates and fixes by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/amacati/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/amacati">@amacati</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2128268342" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/208" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/208/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208">#208</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DavidPL1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DavidPL1">@DavidPL1</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2322789714" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/218" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/218/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218">#218</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/timofriedl/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/timofriedl">@timofriedl</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2405482343" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/221" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/221/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221">#221</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.4...v1.3.0"><tt>v1.2.4...v1.3.0</tt></a></p>
+- set copyright year in documentation page automatically [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/249](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/249) @Kallinteris-Andreas
+- typo fixes MaMuJoCo changelog [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/250](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/250) @Kallinteris-Andreas
+- Fixed reward description of `PointMaze` dense environments [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/253](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/253) @HridayM25
+- Fix Documentation toctrees menus [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/254](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/254) @Kallinteris-Andreas @younik
+- Make logo image in `README.md` link to documentation [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/261@Tanmay692004](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/261@Tanmay692004)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.1…v1.3.2](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.1...v1.3.2)
+
+## 1.3.1
+
+*Released on 2024-10-14 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.3.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.3.1/)*
+
+### Release Notes:
+
+A few bug fixes and fixes the internal testing
+
+#### Bug Fixes:
+
+- Fix rendering bug by setting frame height and width [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236) @violasox
+- Re-enable disabled  `test_envs.py` (`mujoco` only) [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/243](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/243) @Kallinteris-Andreas
+- Re-enable environment specific tests [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/247](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/247) @Kallinteris-Andreas
+- Fix MazeAnt-v5 environments having incorrect entry points [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/240](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/240) @Kallinteris-Andreas
+
+#### Minor Changes:
+
+- Update pre-commit [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/246](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/246) @Kallinteris-Andreas
+- Use `pipx` for CI `pre-commit` [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/241](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/241) @Kallinteris-Andreas
+
+#### Documentation Updates:
+
+- update MaMuJoCo doc “quadruped|arm” by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/244](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/244)
+
+### New Contributors
+
+* @violasox made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.0…v1.3.1](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.0...v1.3.1)
+
+## 1.3.0: v1.3
+
+*Released on 2024-10-08 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.3.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.3.0/)*
+
+### Release Notes:
+
+1.3 Is a Major Release, adding new versions of the environments and supporting `gymnasium==1.0.0`
+
+### New Environments:
+
+- Add `MaMuJoCo-v1` Environments @Kallinteris-Andreas ([https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/196](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/196))
+- Added Fetch-v3 and HandReach-v2 environments that fix reproducibility issues @amacati ([https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208/](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208/))
+- Add `AntMaze_*-v5` environments, featuring support for loading Third party robot models to Maze  @Kallinteris-Andreas ([https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/217](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/217))
+
+<!-- ## What's Changed -->
+
+#### MaMuJoCo-V1
+
+- Now based on `Gymnasium/MuJoCo-v5` instead of `Gymnasium/MuJoCo-v4` ([https://github.com/Farama-Foundation/Gymnasium/pull/572](https://github.com/Farama-Foundation/Gymnasium/pull/572)).
+- When `factorizatoion=None`, the `env.gent_action_partitions.dummy_node` now contains `action_id` (it used to be `None`).
+- Added `map_local_observations_to_global_state` & optimized runtime performance of `map_global_state_to_local_observations`.
+- Added `gym_env` argument, which can be used to load third-party `Gymansium.MujocoEnv` environments.
+
+##### Ant
+
+- Now observes `local_categories` of `cfrc_ext` by default (same as `Gymnasium/MuJoCo-v5/Ant`).
+- Renamed global node `torso` → `root`.
+
+##### Humanoid(-Standup)
+
+- No longer observes `qfrc_actuator` of `root` & `cinert`, `cvel`, `qfrc_actuator`, `cfrc_ext` of `worldbody` (same as `Gymnasium/MuJoCo-v5/Humanoid(-Standup)`).
+
+##### Walker2d
+
+- Fixed bug: global nodes are now `[root_x, root_z, root_y]` (used to be `[root_x, root_x, root_z]`).
+
+##### ManySegmentAnt
+
+- `frame_skip` default set to `5` (same as `Gymnasium/Ant`).
+- `option.timestep` set to `0.01` (same as `Gymnasium/Ant`).
+- Now uses the same reward function as `Gymnasium/Ant`.
+- Now observes `cfrc_ext` by default, (same as Gymnasium/MuJoCo-v5).
+
+##### ManySegmentSwimmer
+
+- Now uses the same `option.timestep` as `Gymansum/Swimmer` (0.01).
+- Updated model to work with `mujoco>=3.0.0`.
+
+##### Breaking changes:
+
+- Now supports and requires `gymnasium>=1.0` @Kallinteris-Andreas ([https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/211](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/211))
+
+##### Bug Fixes:
+
+##### Dependency Updates:
+
+- Added support for `python==3.12` @Kallinteris-Andreas  ([https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/231](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/231))
+
+##### Minor Changes:
+
+- [adroit environments] Minor Cleanup: assignment of `goal_achieved` @Kallinteris-Andreas ([https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/205](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/205))
+- Add asserts for `mj_id2name` calls in `mujoco_utils` @DavidPL1 [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218)
+
+##### Documentation Updates:
+
+- minor typo fix [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221) @timofriedl
+- many Documentation updates and fixes by @Kallinteris-Andreas
+
+#### New Contributors
+
+* @amacati made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208)
+* @DavidPL1 made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218)
+* @timofriedl made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.4…v1.3.0](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.4...v1.3.0)
 
 ## v1.2.4
 
-*Released on 2023-12-24 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.4) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.2.4/)*
+*Released on 2023-12-24 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.4) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.2.4/)*
 
-<h2>Release Notes:</h2>
-<p>A minor release bringing a bug fix and registering and pre-existing environment. This is the first release since <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> became the project manager.</p>
-<h2>What's Changed</h2>
+### Release Notes:
 
-<h3>New Features:</h3>
-<ul>
-<li>Register <code>PointMaze_Open_Diverse_GR</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/dtch1997/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dtch1997">@dtch1997</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2036562591" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/195" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/195/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/195">#195</a></li>
-</ul>
-<h3>Bug Fixes:</h3>
-<ul>
-<li>randomize maze environments temporary <code>xml</code> file name by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1935914335" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/185" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/185/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/185">#185</a></li>
-</ul>
-<h3>Dependency Updates:</h3>
-<ul>
-<li>limit <code>mujoco&lt;3.0</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1952152029" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/187" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/187/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/187">#187</a></li>
-</ul>
-<h3>Minor Changes:</h3>
-<ul>
-<li>Update to <code>pyright==1.1.339</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2029091152" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/191" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/191/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191">#191</a></li>
-<li>Update <code>pyproject.toml</code> python version to 3.8 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2029091152" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/191" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/191/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191">#191</a></li>
-</ul>
-<h3>Documentation Updates:</h3>
-<ul>
-<li>update observation space docstring: obs[6:8] is actually block - gripper for <code>fetch</code> <code>pick_and_place</code> <code>push</code> <code>slide</code> environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/SethPate/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/SethPate">@SethPate</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2053098757" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/197" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/197/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/197">#197</a></li>
-<li>remove py3.7 from installation.md documentation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2053679397" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/199" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/199/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/199">#199</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.3...v1.2.4"><tt>v1.2.3...v1.2.4</tt></a></p>
+A minor release bringing a bug fix and registering and pre-existing environment. This is the first release since @Kallinteris-Andreas became the project manager.
+
+### What’s Changed
+
+<!--
+### Breaking changes:
+-->
+
+#### New Features:
+
+* Register `PointMaze_Open_Diverse_GR` by @dtch1997 in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/195](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/195)
+
+#### Bug Fixes:
+
+* randomize maze environments temporary `xml` file name by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/185](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/185)
+
+#### Dependency Updates:
+
+* limit `mujoco<3.0` by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/187](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/187)
+
+#### Minor Changes:
+
+* Update to `pyright==1.1.339` by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191)
+* Update `pyproject.toml` python version to 3.8 by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191)
+
+#### Documentation Updates:
+
+* update observation space docstring: obs[6:8] is actually block - gripper for `fetch` `pick_and_place` `push` `slide` environments by @SethPate in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/197](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/197)
+* remove py3.7 from installation.md documentation by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/199](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/199)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.3…v1.2.4](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.3...v1.2.4)
 
 ## v1.2.3
 
-*Released on 2023-09-18 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.3) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.2.3/)*
+*Released on 2023-09-18 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.3) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.2.3/)*
 
-<h1>Gymnasium-Robotics v1.2.3 Release Notes:</h1>
-<h2>Breaking changes:</h2>
-<ul>
-<li>Drop support for Python 3.7 which has reached its end of life. (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1777627763" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/159" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/159/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/159">#159</a>)</li>
-<li>New <code>v4</code> version for the  <code>AntMaze</code> environments that fix the following issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1759508465" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/155" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/155/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/155">#155</a>. (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1766308464" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/156" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/156/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/156">#156</a>)</li>
-</ul>
-<h2>Bug Fixes:</h2>
-<ul>
-<li>Allow to compute rewards from batched observations in maze environments (<code>PointMaze</code>/<code>AntMaze</code>) (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1716561084" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/153" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/153/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/153">#153</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1767768931" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/158" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/158/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/158">#158</a>)</li>
-<li>Bump <code>AntMaze</code> environments version to <code>v4</code> which fix issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1759508465" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/155" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/155/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/155">#155</a>. The following new files have been added to the source code: <code>ant_maze_v4.py</code> and <code>maze_v4.py</code>. (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1766308464" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/156" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/156/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/156">#156</a>). The fixes involve:
-<ul>
-<li>When the environment is initialized with <code>continuing_task=True</code>, the reward is now calculated before resetting the goal location. Previously the reward was always zero whether the ant reached the goal or not during the full episode.</li>
-<li>Fix the ant agent being reset into a terminal state. The <code>maze_size_scaling</code> factor was missing in the distance check in <code>MazeEnv.generate_reset_pos()</code>.</li>
-<li>Add <code>success</code> item to <code>info</code> return. <code>info["success"]</code>.</li>
-</ul>
-</li>
-<li>Fix <code>goal_cell</code> and <code>reset_cell</code> assertions when reset maze environments (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1832346176" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/164" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/164/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/164">#164</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1899483040" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/179" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/179/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/179">#179</a>)</li>
-<li>Fix issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1853585618" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/166" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/166/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/166">#166</a> in <code>FrankaKitchen</code> environment. <code>info["tasks_to_complete"]</code> was not giving the correct values. (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1880579893" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/169" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/169/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/169">#169</a>)</li>
-</ul>
-<h2>New Features</h2>
-<ul>
-<li>Add <code>reset_target</code> boolean argument for initializing maze environments. If <code>reset_target=True</code> and <code>continuing_task=True</code>, the goal will be automatically placed in a new location when the agent reaches it in the same episode. If <code>reset_target=False</code> and <code>continuing_task=True</code>, the goal location won't be updated when reached by the agent and reward will be accumulated as long as the agent stays around the goal threshold.  (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1878862086" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/167" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/167/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/167">#167</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1882809436" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/170" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/170/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/170">#170</a>)</li>
-<li>For maze environments, if the goal and reset cell locations are not given in the maze map structuree, they will be chosen automatically among empty cells. (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1882809436" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/170" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/170/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/170">#170</a>)</li>
-</ul>
-<h2>Dependency Updates</h2>
-<ul>
-<li>Remove restrictions on numpy version, <code>numpy&gt;=1.21.0</code> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1727953286" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/154" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/154/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/154">#154</a>)</li>
-<li>Remove restrictions on mujoco version, <code>mujoco&gt;=2.3.3</code> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1884890798" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/171" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/171/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/171">#171</a>)</li>
-<li>Restrict cython version to <code>cython&lt;3</code> due to the following issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1808633255" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium/issues/616" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium/pull/616/hovercard" href="https://github.com/Farama-Foundation/Gymnasium/pull/616">Farama-Foundation/Gymnasium#616</a>, (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1810189388" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/162" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/162/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/162">#162</a>)</li>
-</ul>
-<h2>Documentation Updates</h2>
-<ul>
-<li>Replace main logo svg format with png (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1808065507" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/160" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/160/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/160">#160</a>)</li>
-<li>Update sphinx to latest version (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1767064205" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/157" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/157/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/157">#157</a>)</li>
-<li>Add release notes changelog (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1888794801" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/174" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/174/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/174">#174</a>)</li>
-<li>Remove versioning for included environments in documentation and update gifs for maze environments (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1886878365" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/172" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/172/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/172">#172</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1899474640" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/177" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/177/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/177">#177</a>)</li>
-<li>Fix table format for Shadow Dexterous Hand - Reach environment (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1899476725" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/178" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/178/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/178">#178</a>)</li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.2...v1.2.3"><tt>v1.2.2...v1.2.3</tt></a></p>
+### Gymnasium-Robotics v1.2.3 Release Notes:
+
+#### Breaking changes:
+
+- Drop support for Python 3.7 which has reached its end of life. (#159)
+- New `v4` version for the  `AntMaze` environments that fix the following issue #155. (#156)
+
+#### Bug Fixes:
+
+- Allow to compute rewards from batched observations in maze environments (`PointMaze`/`AntMaze`) (#153, #158)
+- Bump `AntMaze` environments version to `v4` which fix issue #155. The following new files have been added to the source code: `ant_maze_v4.py` and `maze_v4.py`. (#156). The fixes involve:
+  - When the environment is initialized with `continuing_task=True`, the reward is now calculated before resetting the goal location. Previously the reward was always zero whether the ant reached the goal or not during the full episode.
+  - Fix the ant agent being reset into a terminal state. The `maze_size_scaling` factor was missing in the distance check in `MazeEnv.generate_reset_pos()`.
+  - Add `success` item to `info` return. `info["success"]`.
+- Fix `goal_cell` and `reset_cell` assertions when reset maze environments (#164, #179)
+- Fix issue #166 in `FrankaKitchen` environment. `info["tasks_to_complete"]` was not giving the correct values. (#169)
+
+#### New Features
+
+- Add `reset_target` boolean argument for initializing maze environments. If `reset_target=True` and `continuing_task=True`, the goal will be automatically placed in a new location when the agent reaches it in the same episode. If `reset_target=False` and `continuing_task=True`, the goal location won’t be updated when reached by the agent and reward will be accumulated as long as the agent stays around the goal threshold.  (#167, #170)
+- For maze environments, if the goal and reset cell locations are not given in the maze map structuree, they will be chosen automatically among empty cells. (#170)
+
+#### Dependency Updates
+
+- Remove restrictions on numpy version, `numpy>=1.21.0` (#154)
+- Remove restrictions on mujoco version, `mujoco>=2.3.3` (#171)
+- Restrict cython version to `cython<3` due to the following issue [https://github.com/Farama-Foundation/Gymnasium/pull/616](https://github.com/Farama-Foundation/Gymnasium/pull/616), (#162)
+
+#### Documentation Updates
+
+- Replace main logo svg format with png (#160)
+- Update sphinx to latest version (#157)
+- Add release notes changelog (#174)
+- Remove versioning for included environments in documentation and update gifs for maze environments (#172, #177)
+- Fix table format for Shadow Dexterous Hand - Reach environment (#178)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.2…v1.2.3](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.2...v1.2.3)
 
 ## v1.2.2
 
-*Released on 2023-05-17 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.2.2/)*
+*Released on 2023-05-17 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.2.2/)*
 
-<h2>Release Notes</h2>
-<p>This minor release updates MaMuJoCo to follow the latest PettingZoo version <code>1.23.0</code> and some minor bug fixes in the Github PyPI publish workflow.</p>
-<h3>New Features</h3>
-<ul>
-<li>Update MaMujoco to PettingZoo <code>1.23.0</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1712495594" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/150" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/150/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/150">#150</a></li>
-</ul>
-<h3>Bug Fix</h3>
-<ul>
-<li>Include Franka mesh files in the <code>setuptools.package-data</code> parameter of <code>pyproject.toml</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/commit/9db9196a0d1a927fa61443d7c6b906a10804b1ec/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/commit/9db9196a0d1a927fa61443d7c6b906a10804b1ec"><tt>9db9196</tt></a></li>
-</ul>
-<h3>Documentation Updates</h3>
-<ul>
-<li><code>MaMuJoCo</code> documentation, remove install from source instructions by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1713212942" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/151" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/151/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/151">#151</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.1...v1.2.2"><tt>v1.2.1...v1.2.2</tt></a></p>
+### Release Notes
+
+This minor release updates MaMuJoCo to follow the latest PettingZoo version `1.23.0` and some minor bug fixes in the Github PyPI publish workflow.
+
+#### New Features
+
+* Update MaMujoco to PettingZoo `1.23.0` by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/150](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/150)
+
+#### Bug Fix
+
+* Include Franka mesh files in the `setuptools.package-data` parameter of `pyproject.toml` by @rodrigodelazcano 9db9196a0d1a927fa61443d7c6b906a10804b1ec
+
+#### Documentation Updates
+
+* `MaMuJoCo` documentation, remove install from source instructions by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/151](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/151)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.1…v1.2.2](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.1...v1.2.2)
 
 ## v1.2.1
 
-*Released on 2023-05-16 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.2.1/)*
+*Released on 2023-05-16 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.2.1/)*
 
-<h2>Gymnasium-Robotics 1.2.1 Release Notes:</h2>
-<p>This minor release adds new Multi-agent environments from the <a href="https://github.com/schroederdewitt/multiagent_mujoco">MaMuJoCo</a> project. These environments have been updated to follow the <a href="https://pettingzoo.farama.org" rel="nofollow">PettingZoo</a> API and use the latest mujoco bindings. In addition, the updates made for the first release of <a href="https://robotics.farama.org/envs/franka_kitchen/" rel="nofollow"><code>FrankaKitchen-v1</code></a> environment have been reverted in order for the environment to resemble more its original version in <a href="https://github.com/google-research/relay-policy-learning">relay-policy-learning</a> and <a href="https://github.com/Farama-Foundation/D4RL">D4RL</a>. This will solve existing confusion with the action space (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1640503884" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/135" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/135/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/135">#135</a>) and facilitate the re-creation of datasets in <a href="https://github.com/Farama-Foundation/Minari">Minari</a>.</p>
-<p>We are also pining the mujoco version to <code>v2.3.3</code> until we address the following issue (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1681228404" data-permission-text="Title is private" data-url="https://github.com/google-deepmind/mujoco/issues/833" data-hovercard-type="issue" data-hovercard-url="/google-deepmind/mujoco/issues/833/hovercard" href="https://github.com/google-deepmind/mujoco/issues/833">google-deepmind/mujoco#833</a>).</p>
-<h3>Breaking Changes</h3>
-<ul>
-<li>Revert <code>FrankaKitchen-v1</code> environment to original. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1708806934" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/145" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/145/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/145">#145</a>. These changes involve:
-<ul>
-<li><strong>robot model</strong>: use the <a href="https://github.com/vikashplus/franka_sim">Franka robot model</a> of the original environment  instead of the model provided in <a href="https://github.com/deepmind/mujoco_menagerie">mujoco_menagerie</a></li>
-<li><strong>action space</strong>: remove the Inverse Kinematic control option and maintain a single action space, the original joint velocity control.</li>
-<li><strong>goal tasks</strong>: some task have been removed which were not present in the original environment (top_right_burner and bottom_right_burner). Also the tasks name now match the original naming.</li>
-</ul>
-</li>
-</ul>
-<h3>New Features</h3>
-<ul>
-<li>Add MaMuJoCo (Multi-agent mujoco) environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1459787349" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/53" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/53/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/53">#53</a>. Documentation has been also included at <a href="https://robotics.farama.org/envs/MaMuJoCo/" rel="nofollow">https://robotics.farama.org/envs/MaMuJoCo/</a>. <strong>NOTE</strong>: we are currently in the process of validating this environments <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1686554960" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/141" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/141/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/141">#141</a></li>
-<li>Initialize <code>PointMaze</code> and <code>AntMaze</code> environments with random goal and reset position by default . <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1580668275" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/110" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/110/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110">#110</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1588336211" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/114" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/114/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/114">#114</a></li>
-<li>Add <code>success</code> key to infos return dictionary in all <code>Maze</code> environments. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1580668275" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/110" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/110/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110">#110</a></li>
-<li>Recover the <code>set_env_state(state_dict={})</code> method of the Adroit hand environments from <a href="https://github.com/vikashplus/mj_envs">https://github.com/vikashplus/mj_envs</a> . The initial state of the simulation can also be set by passing the dictionary argument <code>initial_state_dict</code> when calling <code>env.reset(options={'initial_state_dict': Dict)</code>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1599897023" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/119" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/119/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/119">#119</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1588351946" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/115" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/115/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/115">#115</a></li>
-<li>Resparsify adroit hand envs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1581363205" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/111" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/111/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/111">#111</a></li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li>Add missing underscore to fix rendering by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/frankroeder/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/frankroeder">@frankroeder</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1536105377" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/102" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/102/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/102">#102</a></li>
-<li>Correct <code>point_obs</code> slicing for <code>achieved_goal</code> in <code>PointMaze</code> environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/dohmjan/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dohmjan">@dohmjan</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1575750002" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/105" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/105/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/105">#105</a></li>
-<li>Update the position of the goal every reset in <code>AntMaze</code> environment by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/nicehiro/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/nicehiro">@nicehiro</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1578927330" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/106" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/106/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/106">#106</a></li>
-<li>Correct <code>FetchReach</code> environment versioning from <code>v3</code> to <code>v2</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/aalmuzairee/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/aalmuzairee">@aalmuzairee</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1602643691" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/121" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/121/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/121">#121</a></li>
-<li>Fix issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1629307561" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/128" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/128/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/128">#128</a> . Use <code>jnt_doafdr</code> instead of <code>nt_qposadr</code> for the <code> mujoco_utils.get_joint_qvel()</code> utility function. by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1629557056" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/129" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/129/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/129">#129</a></li>
-<li>Correct x, y scaling for Maze environments <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1580668275" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/110" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/110/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110">#110</a></li>
-<li>Fix door state space key by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1629584947" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/130" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/130/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/130">#130</a></li>
-<li>Make getter functions for qpos / qvel return copies by @hueds in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1644611993" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/136" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/136/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/136">#136</a></li>
-</ul>
-<h3>Minor Changes</h3>
-<ul>
-<li>Enable <code>pyright.reportOptionalMemberAccess</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1527625488" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/93" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/93/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/93">#93</a></li>
-<li>Add Farama Notifications by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1601535499" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/120" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/120/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/120">#120</a></li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li>Fix observation space table in <code>FetchSlide</code> docs. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1580609871" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/109" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/109/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/109">#109</a></li>
-<li>Update docs/README.md to link to a new CONTRIBUTING.md for docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1590657624" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/117" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/117/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/117">#117</a></li>
-<li>Add docs versioning and release notes by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1611133590" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/124" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/124/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/124">#124</a></li>
-<li>Fix missing edit button  by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1655449252" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/138" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/138/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/138">#138</a></li>
-<li>Add missing docs requirement by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1621539239" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/125" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/125/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/125">#125</a></li>
-<li>Add sparse reward variant for <code>AdroitHand</code> environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1606929444" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/123" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/123/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/123">#123</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.0...v1.2.1"><tt>v1.2.0...v1.2.1</tt></a></p>
+### Gymnasium-Robotics 1.2.1 Release Notes:
 
-## v1.2.0: Version 1.2.0
+This minor release adds new Multi-agent environments from the [MaMuJoCo](https://github.com/schroederdewitt/multiagent_mujoco) project. These environments have been updated to follow the [PettingZoo](https://pettingzoo.farama.org) API and use the latest mujoco bindings. In addition, the updates made for the first release of [`FrankaKitchen-v1`](https://robotics.farama.org/envs/franka_kitchen/) environment have been reverted in order for the environment to resemble more its original version in [relay-policy-learning](https://github.com/google-research/relay-policy-learning) and [D4RL](https://github.com/Farama-Foundation/D4RL). This will solve existing confusion with the action space ([https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/135](https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/135)) and facilitate the re-creation of datasets in [Minari](https://github.com/Farama-Foundation/Minari).
 
-*Released on 2023-01-09 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.2.0/)*
+We are also pining the mujoco version to `v2.3.3` until we address the following issue ([https://github.com/deepmind/mujoco/issues/833](https://github.com/deepmind/mujoco/issues/833)).
 
-<h1>Finally here! 🥳 🤖</h1>
-<p>Refactored versions of the <a href="https://github.com/Farama-Foundation/D4RL">D4RL</a> MuJoCo environments are now available in Gymnasium-Robotics (<code>PointMaze</code>, <code>AntMaze</code>, <code>AdroitHand</code>, and <code>FrankaKitchen</code>). The configuration of these environments is not identically to the originals, please read the new details in the documentation webpage at <a href="https://robotics.farama.org/" rel="nofollow">https://robotics.farama.org/</a></p>
-<p>Moving forward, we are recreating the offline datasets with <a href="https://minari.farama.org/" rel="nofollow">Minari</a> and evaluating the environments. If you have any questions or would like to contribute please don't hesitate to reach out to us through the following discord channel. <a href="https://discord.com/channels/961771112864313344/1017088934238498837" rel="nofollow">https://discord.com/channels/961771112864313344/1017088934238498837</a></p>
-<h2>What's Changed</h2>
-<ul>
-<li>Add three different refactored environment types from MuJoCo <a href="https://github.com/Farama-Foundation/D4RL">D4RL</a> and update to the Gymnasium API standards version <code>0.27.0</code>. <a href="https://robotics.farama.org/envs/maze/point_maze/" rel="nofollow">Point Maze</a>, <a href="https://robotics.farama.org/envs/maze/ant_maze/" rel="nofollow">Ant Maze</a>, <a href="https://robotics.farama.org/envs/adroit_hand/" rel="nofollow">Adroit Hand</a>, and <a href="https://robotics.farama.org/envs/franka_kitchen/" rel="nofollow">FrankaKitchen</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Add <code>sparse</code> reward option to the Adroit Hand environments <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1513884546" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/69" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/69/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/69">#69</a></li>
-<li>Standardize file tree structure to facilitate automatic documentation generation. The environment file structure should look as follows: <code>gymnasium_robotics.envs.env_type.env_name:EnvClass</code>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1525015741" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/83" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/83/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/83">#83</a></li>
-<li>Update to new Gymnasium <code>MujocoRenderer</code> class <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1435316881" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium/issues/112" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium/pull/112/hovercard" href="https://github.com/Farama-Foundation/Gymnasium/pull/112">Farama-Foundation/Gymnasium#112</a> for rendering <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Add <code>pydocstyle</code> to pre-commit <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
-<h2>Other contributions</h2>
-<ul>
-<li>Miscellaneous documentation webpage fixes <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a>, @SiddarGu, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a></li>
-<li>Pin numpy to <code>numpy&lt;1.24.0</code> due to <a href="https://github.com/Farama-Foundation/Gymnasium/pull/221" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium/pull/221/hovercard">#221</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Move dependency installs and setuptools to <code>pyproject.toml</code>. Remove <code>requirements.txt</code> and <code>test_requirements.txt</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a></li>
-<li>Add google analytics to webpage <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a></li>
-<li>Switch flake8 from gitlab to github <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RedTachyon/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RedTachyon">@RedTachyon</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1448889028" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/52" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/52/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52">#52</a></li>
-<li>Code/Documentation typo fixes <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/araffin/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/araffin">@araffin</a> , <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1411753403" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/35" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/35/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/35">#35</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/araffin/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/araffin">@araffin</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1412113316" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/39" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/39/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/39">#39</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RedTachyon/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RedTachyon">@RedTachyon</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1448889028" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/52" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/52/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52">#52</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1468214480" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/54" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/54/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/54">#54</a></li>
-</ul>
+#### Breaking Changes
+
+* Revert `FrankaKitchen-v1` environment to original. @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/145](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/145). These changes involve:
+  - **robot model**: use the [Franka robot model](https://github.com/vikashplus/franka_sim) of the original environment  instead of the model provided in [mujoco_menagerie](https://github.com/deepmind/mujoco_menagerie)
+  - **action space**: remove the Inverse Kinematic control option and maintain a single action space, the original joint velocity control.
+  - **goal tasks**: some task have been removed which were not present in the original environment (top_right_burner and bottom_right_burner). Also the tasks name now match the original naming.
+
+#### New Features
+
+* Add MaMuJoCo (Multi-agent mujoco) environments by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/53](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/53). Documentation has been also included at [https://robotics.farama.org/envs/MaMuJoCo/](https://robotics.farama.org/envs/MaMuJoCo/). **NOTE**: we are currently in the process of validating this environments [https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/141](https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/141)
+* Initialize `PointMaze` and `AntMaze` environments with random goal and reset position by default . @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110), [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/114](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/114)
+* Add `success` key to infos return dictionary in all `Maze` environments. @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110)
+* Recover the `set_env_state(state_dict={})` method of the Adroit hand environments from [https://github.com/vikashplus/mj_envs](https://github.com/vikashplus/mj_envs) . The initial state of the simulation can also be set by passing the dictionary argument `initial_state_dict` when calling `env.reset(options={'initial_state_dict': Dict)`. @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/119](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/119), @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/115](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/115)
+* Resparsify adroit hand envs by @jjshoots in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/111](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/111)
+
+#### Bug Fixes
+
+* Add missing underscore to fix rendering by @frankroeder in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/102](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/102)
+* Correct `point_obs` slicing for `achieved_goal` in `PointMaze` environments by @dohmjan in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/105](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/105)
+* Update the position of the goal every reset in `AntMaze` environment by @nicehiro in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/106](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/106)
+* Correct `FetchReach` environment versioning from `v3` to `v2` by @aalmuzairee in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/121](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/121)
+* Fix issue #128 . Use `jnt_doafdr` instead of `nt_qposadr` for the ` mujoco_utils.get_joint_qvel()` utility function. by @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/129](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/129)
+* Correct x, y scaling for Maze environments @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110)
+* Fix door state space key by @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/130](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/130)
+* Make getter functions for qpos / qvel return copies by @hueds in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/136](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/136)
+
+#### Minor Changes
+
+* Enable `pyright.reportOptionalMemberAccess` by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/93](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/93)
+* Add Farama Notifications by @jjshoots in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/120](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/120)
+
+#### Documentation
+
+* Fix observation space table in `FetchSlide` docs. @rodrigodelazcano in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/109](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/109)
+* Update docs/README.md to link to a new CONTRIBUTING.md for docs by @mgoulao in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/117](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/117)
+* Add docs versioning and release notes by @mgoulao in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/124](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/124)
+* Fix missing edit button  by @mgoulao in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/138](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/138)
+* Add missing docs requirement by @mgoulao in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/125](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/125)
+* Add sparse reward variant for `AdroitHand` environments by @jjshoots in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/123](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/123)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.0…v1.2.1](https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.0...v1.2.1)
+
+## Version 1.2.0
+
+*Released on 2023-01-09 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.2.0/)*
+
+### Finally here! :partying_face: :robot:
+
+Refactored versions of the [D4RL](https://github.com/Farama-Foundation/D4RL) MuJoCo environments are now available in Gymnasium-Robotics (`PointMaze`, `AntMaze`, `AdroitHand`, and `FrankaKitchen`). The configuration of these environments is not identically to the originals, please read the new details in the documentation webpage at [https://robotics.farama.org/](https://robotics.farama.org/)
+
+Moving forward, we are recreating the offline datasets with [Minari](https://minari.farama.org/) and evaluating the environments. If you have any questions or would like to contribute please don’t hesitate to reach out to us through the following discord channel. [https://discord.com/channels/961771112864313344/1017088934238498837](https://discord.com/channels/961771112864313344/1017088934238498837)
+
+#### What’s Changed
+
+* Add three different refactored environment types from MuJoCo [D4RL](https://github.com/Farama-Foundation/D4RL) and update to the Gymnasium API standards version `0.27.0`. [Point Maze](https://robotics.farama.org/envs/maze/point_maze/), [Ant Maze](https://robotics.farama.org/envs/maze/ant_maze/), [Adroit Hand](https://robotics.farama.org/envs/adroit_hand/), and [FrankaKitchen](https://robotics.farama.org/envs/franka_kitchen/) @rodrigodelazcano
+* Add `sparse` reward option to the Adroit Hand environments @jjshoots in #69
+* Standardize file tree structure to facilitate automatic documentation generation. The environment file structure should look as follows: `gymnasium_robotics.envs.env_type.env_name:EnvClass`. @rodrigodelazcano in #83
+* Update to new Gymnasium `MujocoRenderer` class [https://github.com/Farama-Foundation/Gymnasium/pull/112](https://github.com/Farama-Foundation/Gymnasium/pull/112) for rendering @rodrigodelazcano
+* Add `pydocstyle` to pre-commit @rodrigodelazcano
+
+#### Other contributions
+
+* Miscellaneous documentation webpage fixes @mgoulao, @SiddarGu, @jjshoots
+* Pin numpy to `numpy<1.24.0` due to [#221](https://github.com/Farama-Foundation/Gymnasium/pull/221) @rodrigodelazcano
+* Move dependency installs and setuptools to `pyproject.toml`. Remove `requirements.txt` and `test_requirements.txt` @jjshoots
+* Add google analytics to webpage @mgoulao
+* Switch flake8 from gitlab to github @RedTachyon in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52)
+* Code/Documentation typo fixes @araffin , @Kallinteris-Andreas
+
+#### New Contributors
+
+* @mgoulao made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/35](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/35)
+* @araffin made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/39](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/39)
+* @RedTachyon made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52)
+* @Kallinteris-Andreas made their first contribution in [https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/54](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/54)
 
 ## v1.0.1: Deprecate package name (\`gym_robotics\`->\`gymnasium_robotics\`)
 
-*Released on 2022-10-03 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.0.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.0.1/)*
+*Released on 2022-10-03 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.0.1) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.0.1/)*
 
-<h2>What's Changed</h2>
-<p>The PyPi package name for this repository will be changed in future releases and integration with <a href="https://github.com/Farama-Foundation/Gymnasium">Gymnasium</a>. The new name will be <code>gymnasium_robotics</code> and installation will be done with <code>pip install gymnasium_robotics</code> instead of <code>pip install gym_robotics</code>.</p>
-<p>The code for <code>gym_robotics</code> will be kept in the repository branch <code>gym-robotics-legacy</code></p>
-<h2>Bug Fix</h2>
-<ul>
-<li>Remove the warning of duplicated registration of the environment MujocoHandBlockEnv <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/leonasting/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/leonasting">@leonasting</a></li>
-</ul>
+### What’s Changed
+
+The PyPi package name for this repository will be changed in future releases and integration with [Gymnasium](https://github.com/Farama-Foundation/Gymnasium). The new name will be `gymnasium_robotics` and installation will be done with `pip install gymnasium_robotics` instead of `pip install gym_robotics`.
+
+The code for `gym_robotics` will be kept in the repository branch `gym-robotics-legacy`
+
+### Bug Fix
+
+* Remove the warning of duplicated registration of the environment MujocoHandBlockEnv @leonasting
 
 ## v1.0.0: Update to Gym v0.26 and new mujoco bindings
 
-*Released on 2022-09-15 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.0.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/v1.0.0/)*
+*Released on 2022-09-15 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.0.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/1.0.0/)*
 
-<p>This new release comes with the following changes:</p>
-<ul>
-<li>Compatibility with gym v0.26. Previous gym versions won't be compatible with this release. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Added new environment versions that depend on the new <a href="https://mujoco.readthedocs.io/en/latest/python.html" rel="nofollow">mujoco</a> python bindings. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Old environment versions that depend on <code>mujoco_py</code> are still kept but will be unmaintained moving forward. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>New utility methods for <code>GoalEnv</code> class as suggested in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1270836915" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/16" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/issues/16/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/16">#16</a> . <code>compute_terminated</code> and <code>compute_truncated</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
-<p>The new versions of the environments that depend on <code>mujoco</code> bindings were validated with respect to the old versions of <code>mujoco_py</code>. The benchmark was performed using TQC + HER (sb3 implementation) with the same hyperparameters for both environment versions. The results can be seen here: <a href="https://wandb.ai/rodrigodelazcano/gym_robotics/reports/Benchmark-Gym-Robotics-SB3--VmlldzoyMjc3Mzkw" rel="nofollow">https://wandb.ai/rodrigodelazcano/gym_robotics/reports/Benchmark-Gym-Robotics-SB3--VmlldzoyMjc3Mzkw</a></p>
+This new release comes with the following changes:
+
+- Compatibility with gym v0.26. Previous gym versions won’t be compatible with this release. @rodrigodelazcano
+- Added new environment versions that depend on the new [mujoco](https://mujoco.readthedocs.io/en/latest/python.html) python bindings. @rodrigodelazcano
+- Old environment versions that depend on `mujoco_py` are still kept but will be unmaintained moving forward. @rodrigodelazcano
+- New utility methods for `GoalEnv` class as suggested in #16 . `compute_terminated` and `compute_truncated` @rodrigodelazcano
+
+The new versions of the environments that depend on `mujoco` bindings were validated with respect to the old versions of `mujoco_py`. The benchmark was performed using TQC + HER (sb3 implementation) with the same hyperparameters for both environment versions. The results can be seen here: [https://wandb.ai/rodrigodelazcano/gym_robotics/reports/Benchmark-Gym-Robotics-SB3–VmlldzoyMjc3Mzkw](https://wandb.ai/rodrigodelazcano/gym_robotics/reports/Benchmark-Gym-Robotics-SB3--VmlldzoyMjc3Mzkw)
 
 ## v0.1.0: Gym update
 
-*Released on 2022-02-25 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v0.1.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/v0.1.0/)*
+*Released on 2022-02-25 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v0.1.0) - [PyPI](https://pypi.org/project/gymnasium-robotics/0.1.0/)*
 
-<h2>What's Changed</h2>
-<ul>
-<li>Change workflow name by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/vwxyzjn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/vwxyzjn">@vwxyzjn</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1096625118" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/4" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/4/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/4">#4</a></li>
-<li>Adopt <code>gym&gt;=0.22</code> reset signature by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/vwxyzjn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/vwxyzjn">@vwxyzjn</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1150538289" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/8" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/8/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/8">#8</a></li>
-<li>Use <code>gym&gt;=0.22</code> as the core dependency by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/vwxyzjn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/vwxyzjn">@vwxyzjn</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1150549001" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/9" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/9/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/9">#9</a></li>
-</ul>
-<h2>Installation Demo</h2>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install gym-robotics
+### What’s Changed
+
+* Change workflow name by @vwxyzjn in [https://github.com/Farama-Foundation/gym-robotics/pull/4](https://github.com/Farama-Foundation/gym-robotics/pull/4)
+* Adopt `gym>=0.22` reset signature by @vwxyzjn in [https://github.com/Farama-Foundation/gym-robotics/pull/8](https://github.com/Farama-Foundation/gym-robotics/pull/8)
+* Use `gym>=0.22` as the core dependency by @vwxyzjn in [https://github.com/Farama-Foundation/gym-robotics/pull/9](https://github.com/Farama-Foundation/gym-robotics/pull/9)
+
+### Installation Demo
+
+```default
+pip install gym-robotics
 pip install mujoco_py
 wget https://mujoco.org/download/mujoco210-linux-x86_64.tar.gz
 mkdir -p ~/.mujoco
 tar -xzf mujoco210-linux-x86_64.tar.gz -C ~/.mujoco
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/.mujoco/mujoco210/bin
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/nvidia"><pre><span class="pl-s1">pip</span> <span class="pl-s1">install</span> <span class="pl-s1">gym</span><span class="pl-c1">-</span><span class="pl-s1">robotics</span>
-<span class="pl-s1">pip</span> <span class="pl-s1">install</span> <span class="pl-s1">mujoco_py</span>
-<span class="pl-s1">wget</span> <span class="pl-s1">https</span>:<span class="pl-c1">//</span><span class="pl-s1">mujoco</span>.<span class="pl-c1">org</span><span class="pl-c1">/</span><span class="pl-s1">download</span><span class="pl-c1">/</span><span class="pl-s1">mujoco210</span><span class="pl-c1">-</span><span class="pl-s1">linux</span><span class="pl-c1">-</span><span class="pl-s1">x86_64</span>.<span class="pl-c1">tar</span>.<span class="pl-c1">gz</span>
-<span class="pl-s1">mkdir</span> <span class="pl-c1">-</span><span class="pl-s1">p</span> <span class="pl-c1">~</span><span class="pl-c1">/</span>.<span class="pl-c1">mujoco</span>
-<span class="pl-s1">tar</span> <span class="pl-c1">-</span><span class="pl-s1">xzf</span> <span class="pl-s1">mujoco210</span><span class="pl-c1">-</span><span class="pl-s1">linux</span><span class="pl-c1">-</span><span class="pl-s1">x86_64</span>.<span class="pl-c1">tar</span>.<span class="pl-c1">gz</span> <span class="pl-c1">-</span><span class="pl-c1">C</span> <span class="pl-c1">~</span><span class="pl-c1">/</span>.<span class="pl-c1">mujoco</span>
-<span class="pl-s1">export</span> <span class="pl-c1">LD_LIBRARY_PATH</span><span class="pl-c1">=</span>$<span class="pl-c1">LD_LIBRARY_PATH</span>:<span class="pl-c1">~</span><span class="pl-c1">/</span>.<span class="pl-s1">mujoco</span><span class="pl-c1">/</span><span class="pl-s1">mujoco210</span><span class="pl-c1">/</span><span class="pl-s1">bin</span>
-<span class="pl-s1">export</span> <span class="pl-c1">LD_LIBRARY_PATH</span><span class="pl-c1">=</span>$<span class="pl-c1">LD_LIBRARY_PATH</span>:<span class="pl-c1">/</span><span class="pl-s1">usr</span><span class="pl-c1">/</span><span class="pl-s1">lib</span><span class="pl-c1">/</span><span class="pl-s1">nvidia</span></pre></div>
-<p><a href="https://asciinema.org/a/471679" rel="nofollow"><img src="https://camo.githubusercontent.com/67555cebef6035b873984d8c88311edb8f448d80cf12c1ca229f1d75dac0a550/68747470733a2f2f61736369696e656d612e6f72672f612f3437313637392e737667" alt="asciicast" data-canonical-src="https://asciinema.org/a/471679.svg" style="max-width: 100%;"></a></p>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v0.0.2...v0.1.0"><tt>v0.0.2...v0.1.0</tt></a></p>
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/nvidia
+```
+
+[![asciicast](https://asciinema.org/a/471679.svg)](https://asciinema.org/a/471679)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/gym-robotics/compare/v0.0.2…v0.1.0](https://github.com/Farama-Foundation/gym-robotics/compare/v0.0.2...v0.1.0)
 
 ## v0.0.2
 
-*Released on 2022-01-07 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v0.0.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/v0.0.2/)*
+*Released on 2022-01-07 - [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v0.0.2) - [PyPI](https://pypi.org/project/gymnasium-robotics/0.0.2/)*
 
-<h2>What's Changed</h2>
-<ul>
-<li>Migrate robotics environments from OpenAI Gym by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/seungjaeryanlee/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/seungjaeryanlee">@seungjaeryanlee</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1076374215" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/1" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/1/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/1">#1</a></li>
-<li>Use Gym plugin system by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JesseFarebro/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JesseFarebro">@JesseFarebro</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1086961322" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/2" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/2/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/2">#2</a></li>
-<li>Setup github actions to publish on PyPi by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/vwxyzjn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/vwxyzjn">@vwxyzjn</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1096496928" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/3" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/3/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/3">#3</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/seungjaeryanlee/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/seungjaeryanlee">@seungjaeryanlee</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1076374215" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/1" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/1/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/1">#1</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JesseFarebro/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JesseFarebro">@JesseFarebro</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1086961322" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/2" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/2/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/2">#2</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/vwxyzjn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/vwxyzjn">@vwxyzjn</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1096496928" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/3" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Gymnasium-Robotics/pull/3/hovercard" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/3">#3</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a href="https://github.com/Farama-Foundation/gym-robotics/commits/v0.0.2">https://github.com/Farama-Foundation/gym-robotics/commits/v0.0.2</a></p>
+### What’s Changed
+
+* Migrate robotics environments from OpenAI Gym by @seungjaeryanlee in [https://github.com/Farama-Foundation/gym-robotics/pull/1](https://github.com/Farama-Foundation/gym-robotics/pull/1)
+* Use Gym plugin system by @JesseFarebro in [https://github.com/Farama-Foundation/gym-robotics/pull/2](https://github.com/Farama-Foundation/gym-robotics/pull/2)
+* Setup github actions to publish on PyPi by @vwxyzjn in [https://github.com/Farama-Foundation/gym-robotics/pull/3](https://github.com/Farama-Foundation/gym-robotics/pull/3)
+
+### New Contributors
+
+* @seungjaeryanlee made their first contribution in [https://github.com/Farama-Foundation/gym-robotics/pull/1](https://github.com/Farama-Foundation/gym-robotics/pull/1)
+* @JesseFarebro made their first contribution in [https://github.com/Farama-Foundation/gym-robotics/pull/2](https://github.com/Farama-Foundation/gym-robotics/pull/2)
+* @vwxyzjn made their first contribution in [https://github.com/Farama-Foundation/gym-robotics/pull/3](https://github.com/Farama-Foundation/gym-robotics/pull/3)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/gym-robotics/commits/v0.0.2](https://github.com/Farama-Foundation/gym-robotics/commits/v0.0.2)
