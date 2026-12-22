@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import itertools
 import typing
-from copy import deepcopy
 
 import numpy as np
 
@@ -1025,8 +1024,8 @@ def get_parts_and_edges(  # noqa: C901
             if segment:
                 edges += [HyperEdge(hip1m, hip2m, hip1n, hip2n)]
 
-            hip1m = deepcopy(hip1n)
-            hip2m = deepcopy(hip2n)
+            hip1m = hip1n
+            hip2m = hip2n
             joints.append([hip1n, ankle1n, hip2n, ankle2n])
 
         free_joint = Node(
