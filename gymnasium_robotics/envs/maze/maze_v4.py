@@ -23,6 +23,79 @@ from gymnasium_robotics.core import GoalEnv
 from gymnasium_robotics.envs.maze.maps import COMBINED, GOAL, RESET, U_MAZE
 
 
+def _find_file(file: str, *directories: str) -> str:
+    """Return the path of `file` in the first of the `directories` that contains it."""
+    file_paths = [path.join(directory, file) for directory in directories]
+    return next(filter(path.exists, file_paths), file_paths[0])
+
+
+def _expand_includes(
+    element: ET.Element,
+    model_dir: str,
+    source_dir: str,
+    source_dirs: Dict[ET.Element, str],
+) -> None:
+    """Replace every `<include>` below `element` with the content of the included file.
+
+    Args:
+        element: MJCF element to expand in place.
+        model_dir: Directory of the main MJCF file.
+        source_dir: Directory of the MJCF file that contains `element`.
+        source_dirs: Filled with the `source_dir` of every element below `element`.
+    """
+    for i, child in reversed(list(enumerate(element))):
+        if child.tag == "include":
+            file_path = _find_file(child.attrib["file"], model_dir, source_dir)
+            included = ET.parse(file_path).getroot()
+            _expand_includes(included, model_dir, path.dirname(file_path), source_dirs)
+            element[i : i + 1] = list(included)
+        else:
+            source_dirs[child] = source_dir
+            _expand_includes(child, model_dir, source_dir, source_dirs)
+
+
+def _load_agent_xml(agent_xml_path: str) -> ET.ElementTree:
+    """Parse an MJCF file so that it can be saved in, and loaded from, another directory.
+
+    MuJoCo searches includes and assets in the directory of the main MJCF file (assets in its `meshdir`,
+    `texturedir` or `assetdir`), and then in the directory of the included file that refers to them. It searches
+    sub-models only in the directory of the file that refers to them. Therefore the includes are expanded and
+    the other paths are made absolute.
+    """
+    tree = ET.parse(agent_xml_path)
+    root = tree.getroot()
+    model_dir = path.dirname(path.abspath(agent_xml_path))
+
+    source_dirs = {}
+    _expand_includes(root, model_dir, model_dir, source_dirs)
+
+    # MuJoCo merges all `<compiler>` elements, the last one that sets a directory takes precedence.
+    mesh_dir = texture_dir = model_dir
+    for compiler in root.findall("compiler"):
+        mesh_dir = path.join(
+            model_dir, compiler.get("meshdir", compiler.get("assetdir", mesh_dir))
+        )
+        texture_dir = path.join(
+            model_dir, compiler.get("texturedir", compiler.get("assetdir", texture_dir))
+        )
+    # With `strippath` only the file names are kept, and they are searched in these directories.
+    ET.SubElement(root, "compiler", meshdir=mesh_dir, texturedir=texture_dir)
+
+    # The file attributes are `file`, and `fileright`, `fileleft`, etc. for cube textures.
+    for element, source_dir in source_dirs.items():
+        if element.tag == "model":
+            directories = [source_dir]
+        elif element.tag == "texture":
+            directories = [texture_dir, source_dir, model_dir]
+        else:
+            directories = [mesh_dir, source_dir, model_dir]
+        for name, file in element.items():
+            if name.startswith("file"):
+                element.set(name, _find_file(file, *directories))
+
+    return tree
+
+
 class Maze:
     r"""This class creates and holds information about the maze in the MuJoCo simulation.
 
@@ -165,7 +238,7 @@ class Maze:
             Maze: The reward that corresponds to the provided achieved goal w.r.t. to the desired goal. Note that the following should always hold true:
             str: The xml temporal file to the new mjcf model with the included maze.
         """
-        tree = ET.parse(agent_xml_path)
+        tree = _load_agent_xml(agent_xml_path)
         worldbody = tree.find(".//worldbody")
 
         maze = cls(maze_map, maze_size_scaling, maze_height)
