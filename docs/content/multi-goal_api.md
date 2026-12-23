@@ -6,7 +6,7 @@ title: Multi-goal API
 
 ## Multi-goal API
 
-The robotic environments use an extension of the core Gymnasium API by inheriting from [GoalEnv](https://robotics.farama.org/envs/#) class. The new API forces the environments to have a dictionary observation space that contains 3 keys:
+The robotic environments use an extension of the core Gymnasium API by inheriting from [GoalEnv](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/main/gymnasium_robotics/core.py) class. The new API forces the environments to have a dictionary observation space that contains 3 keys:
 
 * `observation` - The actual observation of the environment
 * `desired_goal` - The goal that the agent has to achieved
