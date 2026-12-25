@@ -23,4 +23,4 @@ If you need to use older `mujoco-py` versions for your work (does not support `c
 pip install gymnasium-robotics[mujoco-py-original]
 ```
 
-We support and test for Python 3.11, 3.12, 3.13, 3.14 and 3.15 on Linux and macOS. We will accept PRs related to Windows, but do not officially support it.
+We support and test Gymnasium-Robotics on Linux and macOS. We will accept PRs related to Windows, but do not officially support it.
