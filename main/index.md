@@ -1,6 +1,6 @@
 ![Fetch Pick And Place](_static/videos/fetch/pick_and_place.gif)
 
-This library contains a collection of Reinforcement Learning robotic environments that use the [Gymnasium](https://gymnasium.farama.org/) API. The environments run with the [MuJoCo](https://mujoco.org/) physics engine and the maintained [mujoco python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
+This library contains a collection of Reinforcement Learning robotic environments that use the [Gymnasium](https://gymnasium.farama.org/) API. The environments run with the [MuJoCo](https://mujoco.org/) physics engine and the maintained [MuJoCo Python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
 
 The creation and interaction with the robotic environments follow the Gymnasium interface:
 
@@ -13,7 +13,7 @@ gym.register_envs(gymnasium_robotics)
 env = gym.make("FetchPickAndPlace-v4", render_mode="human")
 observation, info = env.reset(seed=42)
 for _ in range(1000):
-   action = policy(observation)  # User-defined policy function
+   action = env.action_space.sample()  # Replace with your policy.
    observation, reward, terminated, truncated, info = env.step(action)
 
    if terminated or truncated:
