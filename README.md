@@ -5,16 +5,18 @@
 
 
 <p align="center">
-  <a href = "https://robotics.farama.org/" target = "_blank"> <picture>
+  <a href="https://robotics.farama.org/">
+    <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/robotics-text-transparent-white.png">
       <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/robotics-text-transparent.png">
       <img alt="Gymnasium-Robotics" src="https://raw.githubusercontent.com/Farama-Foundation/Gymnasium-Robotics/main/docs/_static/img/robotics-text-transparent.png" width="500px">
-    </picture> </a>
+    </picture>
+  </a>
 </p>
 
-This library contains a collection of Reinforcement Learning robotic environments that use the [Gymnasium](https://gymnasium.farama.org/) API. The environments run with the [MuJoCo](https://mujoco.org/) physics engine and the maintained [MuJoCo Python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
+Gymnasium-Robotics provides [Gymnasium](https://gymnasium.farama.org/) environments for robotic manipulation, navigation, and control. The simulations use [MuJoCo](https://mujoco.org/) and its [Python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
 
-The documentation website is at [robotics.farama.org](https://robotics.farama.org/), and we have a public Discord server (which we also use to coordinate development work) that you can join here: [https://discord.gg/YymmHrvS](https://discord.gg/YymmHrvS)
+[Documentation](https://robotics.farama.org/) · [PyPI](https://pypi.org/project/gymnasium-robotics/) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/Gymnasium-Robotics/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
 
 ## Installation
 
