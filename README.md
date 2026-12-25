@@ -12,17 +12,17 @@
     </picture> </a>
 </p>
 
-This library contains a collection of Reinforcement Learning robotic environments that use the [Gymnasium](https://gymnasium.farama.org/) API. The environments run with the [MuJoCo](https://mujoco.org/) physics engine and the maintained [mujoco python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
+This library contains a collection of Reinforcement Learning robotic environments that use the [Gymnasium](https://gymnasium.farama.org/) API. The environments run with the [MuJoCo](https://mujoco.org/) physics engine and the maintained [MuJoCo Python bindings](https://mujoco.readthedocs.io/en/latest/python.html).
 
-The documentation website is at [robotics.farama.org](https://robotics.farama.org/), and we have a public discord server (which we also use to coordinate development work) that you can join here: [https://discord.gg/YymmHrvS](https://discord.gg/YymmHrvS)
+The documentation website is at [robotics.farama.org](https://robotics.farama.org/), and we have a public Discord server (which we also use to coordinate development work) that you can join here: [https://discord.gg/YymmHrvS](https://discord.gg/YymmHrvS)
 
 ## Installation
 
 To install the Gymnasium-Robotics environments use `pip install gymnasium-robotics`
 
-These environments also require the MuJoCo engine from Deepmind to be installed. Instructions to install the physics engine can be found at the [MuJoCo website](https://mujoco.org/) and the [MuJoCo Github repository](https://github.com/deepmind/mujoco).
+The `mujoco` Python package includes the MuJoCo engine, so current environments do not require a separate engine installation.
 
-Note that the latest environment versions use the latest mujoco python bindings maintained by the MuJoCo team. If you wish to use the old versions of the environments that depend on [mujoco-py](https://github.com/openai/mujoco-py), please install this library with `pip install gymnasium-robotics[mujoco-py]`
+Note that the latest environment versions use the `mujoco` Python bindings maintained by the MuJoCo team. If you wish to use the old versions of the environments that depend on [mujoco-py](https://github.com/openai/mujoco-py), please install this library with `pip install "gymnasium-robotics[mujoco-py]"`
 
 We support and test for Linux and macOS. We will accept PRs related to Windows, but do not officially support it.
 
@@ -36,7 +36,7 @@ We support and test for Linux and macOS. We will accept PRs related to Windows, 
 
 The [D4RL](https://github.com/Farama-Foundation/D4RL) environments are now available. These environments have been refactored and may not have the same action/observation spaces as the original, please read their documentation:
 
-* [Maze Environments](https://robotics.farama.org/envs/maze/) - An agent has to navigate through a maze to reach certain goal position. Two different agents can be used: a 2-DoF force-controlled ball, or the classic `Ant` agent from the [Gymnasium MuJoCo environments](https://gymnasium.farama.org/environments/mujoco/ant/). The environment can be initialized with a variety of maze shapes with increasing levels of difficulty.
+* [Maze Environments](https://robotics.farama.org/envs/maze/) - An agent has to navigate through a maze to reach a specific goal position. Two different agents can be used: a 2-DoF force-controlled ball, or the classic `Ant` agent from the [Gymnasium MuJoCo environments](https://gymnasium.farama.org/environments/mujoco/ant/). The environment can be initialized with a variety of maze shapes with increasing levels of difficulty.
 * [Adroit Arm](https://robotics.farama.org/envs/adroit_hand/) - A collection of environments that use the Shadow Dexterous Hand with additional degrees of freedom for the arm movement.
 The different tasks involve hammering a nail, opening a door, twirling a pen, or picking up and moving a ball.
 * [Franka Kitchen](https://robotics.farama.org/envs/franka_kitchen/) - Multitask environment in which a 9-DoF Franka robot is placed in a kitchen containing several common household items. The goal of each task is to interact with the items in order to reach a desired goal configuration.
@@ -45,10 +45,10 @@ The different tasks involve hammering a nail, opening a door, twirling a pen, or
 
 ## Multi-goal API
 
-The robotic environments use an extension of the core Gymnasium API by inheriting from [GoalEnv](https://robotics.farama.org/content/multi-goal_api/) class. The new API forces the environments to have a dictionary observation space that contains 3 keys:
+The goal-conditioned environments use an extension of the core Gymnasium API by inheriting from the [GoalEnv](https://robotics.farama.org/content/multi-goal_api/) class. Their dictionary observations include three keys:
 
 * `observation` - The actual observation of the environment
-* `desired_goal` - The goal that the agent has to achieved
+* `desired_goal` - The goal that the agent has to achieve
 * `achieved_goal` - The goal that the agent has currently achieved instead. The objective of the environments is for this value to be close to `desired_goal`
 
 This API also exposes the function of the reward, as well as the terminated and truncated signals to re-compute their values with different goals. This functionality is useful for algorithms that use Hindsight Experience Replay (HER).
@@ -69,15 +69,15 @@ env.reset()
 obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
 
 # The following always has to hold:
-assert reward == env.compute_reward(obs["achieved_goal"], obs["desired_goal"], info)
-assert truncated == env.compute_truncated(obs["achieved_goal"], obs["desired_goal"], info)
-assert terminated == env.compute_terminated(obs["achieved_goal"], obs["desired_goal"], info)
+assert reward == env.unwrapped.compute_reward(obs["achieved_goal"], obs["desired_goal"], info)
+assert truncated == env.unwrapped.compute_truncated(obs["achieved_goal"], obs["desired_goal"], info)
+assert terminated == env.unwrapped.compute_terminated(obs["achieved_goal"], obs["desired_goal"], info)
 
 # However goals can also be substituted:
 substitute_goal = obs["achieved_goal"].copy()
-substitute_reward = env.compute_reward(obs["achieved_goal"], substitute_goal, info)
-substitute_terminated = env.compute_terminated(obs["achieved_goal"], substitute_goal, info)
-substitute_truncated = env.compute_truncated(obs["achieved_goal"], substitute_goal, info)
+substitute_reward = env.unwrapped.compute_reward(obs["achieved_goal"], substitute_goal, info)
+substitute_terminated = env.unwrapped.compute_terminated(obs["achieved_goal"], substitute_goal, info)
+substitute_truncated = env.unwrapped.compute_truncated(obs["achieved_goal"], substitute_goal, info)
 ```
 
 The `GoalEnv` class can also be used for custom environments.
