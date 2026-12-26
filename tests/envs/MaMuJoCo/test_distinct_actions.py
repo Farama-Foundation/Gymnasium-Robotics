@@ -1,8 +1,11 @@
 import gymnasium as gym
 import numpy as np
+import pettingzoo
 import pytest
 
-from gymnasium_robotics import mamujoco_v1
+import gymnasium_robotics  # noqa: F401
+
+ENV_ID = "gymnasium_robotics/mamujoco-v1"
 
 
 @pytest.mark.parametrize("endpoint", ["low", "high"])
@@ -12,7 +15,9 @@ def test_unequal_bounds_route_distinct_actions(endpoint):
     base = gym.wrappers.RescaleAction(
         gym.make("Ant-v5"), min_action=low, max_action=high
     )
-    env = mamujoco_v1.parallel_env("Ant", "2x4", gym_env=base)
+    env = pettingzoo.make(
+        "parallel", ENV_ID, scenario="Ant", agent_conf="2x4", gym_env=base
+    )
     try:
         env.reset(seed=2)
         fractions = np.linspace(0.1, 0.8, 8, dtype=np.float32)
