@@ -40,7 +40,7 @@ def test_temp_xml_file_lifecycle(version):
     assert not temp_dir.exists()
 
 
-@pytest.mark.parametrize("version", ["v4", "v5"])
+@pytest.mark.parametrize("version", ["v3", "v4", "v5"])
 def test_render_fps(version):
     """Check that the declared frame rate matches the duration of an environment step."""
     env = gym.make(f"AntMaze_UMaze-{version}")
