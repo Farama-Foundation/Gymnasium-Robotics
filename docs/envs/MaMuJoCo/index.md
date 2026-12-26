@@ -22,6 +22,11 @@ Use `pettingzoo.make` in place of the versioned module's constructors. Pass
 `scenario` and `agent_conf` by keyword. Choose `"parallel"` for simultaneous
 actions or `"aec"` for one agent at a time.
 
+On Python 3.15, install the [pinned PettingZoo revision](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/main/requirements-pettingzoo.txt)
+with `pip install -r requirements-pettingzoo.txt` from the repository root
+until a compatible release is available on PyPI. Single-agent environments
+do not require this extra step.
+
 ```python
 import gymnasium_robotics
 import pettingzoo

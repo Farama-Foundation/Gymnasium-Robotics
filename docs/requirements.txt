@@ -1,3 +1,4 @@
+-r ../requirements-pettingzoo.txt
 sphinx>=9
 myst-parser
 celshast>=0.0.4

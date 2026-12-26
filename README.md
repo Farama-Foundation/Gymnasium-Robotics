@@ -86,6 +86,11 @@ The `GoalEnv` class can also be used for custom environments.
 
 For [MaMuJoCo](https://robotics.farama.org/envs/MaMuJoCo/), use PettingZoo 1.27 or later. Choose `"parallel"` for simultaneous actions or `"aec"` for one agent at a time.
 
+On Python 3.15, install the [pinned PettingZoo revision](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/main/requirements-pettingzoo.txt)
+with `pip install -r requirements-pettingzoo.txt` from the repository root
+until a compatible release is available on PyPI. Single-agent environments
+do not require this extra step.
+
 ```python
 import gymnasium_robotics
 import pettingzoo

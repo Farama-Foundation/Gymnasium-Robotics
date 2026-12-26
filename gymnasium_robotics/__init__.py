@@ -1,6 +1,5 @@
 # noqa: D104
 import gymnasium
-import pettingzoo
 from gymnasium import register
 
 from gymnasium_robotics.core import GoalEnv
@@ -9,16 +8,22 @@ from gymnasium_robotics.envs.maze import maps
 __version__ = "1.4.3"
 
 
-# Keep MaMuJoCo separate from the single-agent Gymnasium registry.
-_mamujoco = "gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi"
-pettingzoo.register(
-    "parallel",
-    "gymnasium_robotics/mamujoco-v1",
-    entry_point=f"{_mamujoco}:_MultiAgentMujocoEnv",
-)
-pettingzoo.register(
-    "aec", "gymnasium_robotics/mamujoco-v1", entry_point=f"{_mamujoco}:_make_aec"
-)
+# Keep single-agent environments available on Python versions for which
+# PettingZoo has not yet published a registry-compatible release.
+try:
+    from pettingzoo import register as _register_pettingzoo
+except ImportError:
+    pass
+else:
+    _mamujoco = "gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi"
+    _register_pettingzoo(
+        "parallel",
+        "gymnasium_robotics/mamujoco-v1",
+        entry_point=f"{_mamujoco}:_MultiAgentMujocoEnv",
+    )
+    _register_pettingzoo(
+        "aec", "gymnasium_robotics/mamujoco-v1", entry_point=f"{_mamujoco}:_make_aec"
+    )
 
 
 def register_robotics_envs():
