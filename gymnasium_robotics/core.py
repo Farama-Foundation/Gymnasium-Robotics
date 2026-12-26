@@ -59,7 +59,7 @@ class GoalEnv(gym.Env):
             goal. Note that the following should always hold true:
 
                 ob, reward, terminated, truncated, info = env.step()
-                assert reward == env.compute_reward(ob['achieved_goal'], ob['desired_goal'], info)
+                assert reward == env.unwrapped.compute_reward(ob['achieved_goal'], ob['desired_goal'], info)
         """
         raise NotImplementedError
 
@@ -85,7 +85,7 @@ class GoalEnv(gym.Env):
             goal. Note that the following should always hold true:
 
                 ob, reward, terminated, truncated, info = env.step()
-                assert terminated == env.compute_terminated(ob['achieved_goal'], ob['desired_goal'], info)
+                assert terminated == env.unwrapped.compute_terminated(ob['achieved_goal'], ob['desired_goal'], info)
         """
         raise NotImplementedError
 
@@ -106,9 +106,9 @@ class GoalEnv(gym.Env):
 
         Returns:
             bool: The truncated state that corresponds to the provided achieved goal w.r.t. to the desired
-            goal. Note that the following should always hold true:
+            goal. Note that the following should hold true until a wrapper such as `TimeLimit` truncates the episode:
 
                 ob, reward, terminated, truncated, info = env.step()
-                assert truncated == env.compute_truncated(ob['achieved_goal'], ob['desired_goal'], info)
+                assert truncated == env.unwrapped.compute_truncated(ob['achieved_goal'], ob['desired_goal'], info)
         """
         raise NotImplementedError
