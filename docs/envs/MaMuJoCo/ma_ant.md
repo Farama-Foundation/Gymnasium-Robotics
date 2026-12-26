@@ -15,7 +15,7 @@ This Environment is part of [MaMuJoCo](https://robotics.farama.org/envs/MaMuJoCo
 The task is [Gymansium's MuJoCo/Ant](https://gymnasium.farama.org/environments/mujoco/ant/).
 
 
-| Defaults		| `env = mamujoco_v1.parallel_env("Ant", None)`		|
+| Defaults		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf=None)`		|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0']`					|
 | Number of Agents	| 1							|
@@ -30,7 +30,7 @@ The shape of the action space depends on the partitioning. The partitioning has 
     :name: ant
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Ant", None)`		|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf=None)`		|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0']`					|
 | Number of Agents	| 1							|
@@ -56,7 +56,7 @@ If partitioning, is None then the environment contains a single agent with the s
     :name: ant_2x4
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Ant", "2x4")`		|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4")`		|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1']`					|
 | Number of Agents	| 2							|
@@ -86,7 +86,7 @@ The environment is partitioned in 2 parts, the front part (containing the front 
     :name: ant_2x4d
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Ant", "2x4d")`		|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4d")`		|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1']`					|
 | Number of Agents	| 2							|
@@ -114,7 +114,7 @@ The environment is partitioned in 2 parts, split diagonally.
     :name: ant_4x2
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Ant", "4x2")`		|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="4x2")`		|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1', 'agent_2', 'agent_3']`			|
 | Number of Agents	| 4							|

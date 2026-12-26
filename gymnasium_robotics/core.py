@@ -59,7 +59,7 @@ class GoalEnv(gym.Env):
             goal. Note that the following should always hold true:
 
                 ob, reward, terminated, truncated, info = env.step()
-                assert reward == env.compute_reward(ob['achieved_goal'], ob['desired_goal'], info)
+                assert reward == env.unwrapped.compute_reward(ob['achieved_goal'], ob['desired_goal'], info)
         """
         raise NotImplementedError
 
@@ -71,7 +71,7 @@ class GoalEnv(gym.Env):
         and compute it accordingly. The envirtonment reaches a termination state when this state leads to an episode ending in an episodic
         task thus breaking .
 
-        More information can be found in: https://farama.org/New-Step-API#theory
+        More information can be found in: https://farama.org/Gymnasium-Terminated-Truncated-Step-API
 
         Termination states are
 
@@ -85,7 +85,7 @@ class GoalEnv(gym.Env):
             goal. Note that the following should always hold true:
 
                 ob, reward, terminated, truncated, info = env.step()
-                assert terminated == env.compute_terminated(ob['achieved_goal'], ob['desired_goal'], info)
+                assert terminated == env.unwrapped.compute_terminated(ob['achieved_goal'], ob['desired_goal'], info)
         """
         raise NotImplementedError
 
@@ -97,7 +97,7 @@ class GoalEnv(gym.Env):
         and compute it accordingly. Truncated states are those that are out of the scope of the Markov Decision Process (MDP) such
         as time constraints in a continuing task.
 
-        More information can be found in: https://farama.org/New-Step-API#theory
+        More information can be found in: https://farama.org/Gymnasium-Terminated-Truncated-Step-API
 
         Args:
             achieved_goal (object): the goal that was achieved during execution
@@ -106,9 +106,9 @@ class GoalEnv(gym.Env):
 
         Returns:
             bool: The truncated state that corresponds to the provided achieved goal w.r.t. to the desired
-            goal. Note that the following should always hold true:
+            goal. Note that the following should hold true until a wrapper such as `TimeLimit` truncates the episode:
 
                 ob, reward, terminated, truncated, info = env.step()
-                assert truncated == env.compute_truncated(ob['achieved_goal'], ob['desired_goal'], info)
+                assert truncated == env.unwrapped.compute_truncated(ob['achieved_goal'], ob['desired_goal'], info)
         """
         raise NotImplementedError
