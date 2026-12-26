@@ -24,7 +24,7 @@ The shape of the action space depends on the partitioning. The partitioning has 
     :name: half_cheetah
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("HalfCheetah", None)`	|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="HalfCheetah", agent_conf=None)`	|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0']`					|
 | Number of Agents	| 1							|
@@ -47,7 +47,7 @@ If partitioning, is `None`, then the environment contains a single agent with th
     :name: half_cheetah_2x3
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("HalfCheetah", "2x3")`|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="HalfCheetah", agent_conf="2x3")`|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1']`					|
 | Number of Agents	| 2							|
@@ -75,7 +75,7 @@ The environment is partitioned in 2 parts, the front part (containing the front 
     :name: half_cheetah_6x1
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("HalfCheetah", "6x1")`|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="HalfCheetah", agent_conf="6x1")`|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1', 'agent_2', 'agent_3', 'agent_4', 'agent_5']`			|
 | Number of Agents	| 6							|
