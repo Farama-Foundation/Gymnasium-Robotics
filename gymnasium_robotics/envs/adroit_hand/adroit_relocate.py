@@ -257,6 +257,7 @@ class AdroitHandRelocateEnv(MujocoEnv, EzPickle):
         self.target_obj_site_id = self._model_names.site_name2id["target"]
         self.S_grasp_site_id = self._model_names.site_name2id["S_grasp"]
         self.obj_body_id = self._model_names.body_name2id["Object"]
+        self._initial_obj_z = self.model.body_pos[self.obj_body_id, 2]
         self.obj_translation_qpos_indices = np.array(
             [
                 self.model.jnt_qposadr[self._model_names.joint_name2id[joint_name]]
@@ -352,6 +353,8 @@ class AdroitHandRelocateEnv(MujocoEnv, EzPickle):
         return obs, info
 
     def reset_model(self):
+        # Restore the fixed coordinates that set_env_state can override.
+        self.model.body_pos[self.obj_body_id, 2] = self._initial_obj_z
         self.model.body_pos[self.obj_body_id, 0] = self.np_random.uniform(
             low=-0.15, high=0.15
         )
