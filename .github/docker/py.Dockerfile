@@ -37,6 +37,6 @@ RUN if python -c "import sys; sys.exit(sys.version_info >= (3, 13))"; then \
 COPY . /usr/local/gymnasium-robotics/
 WORKDIR /usr/local/gymnasium-robotics/
 
-RUN pip install .[testing] --no-cache-dir
+RUN pip install -r requirements-pettingzoo.txt .[testing] --no-cache-dir
 
 ENTRYPOINT ["/usr/local/gymnasium-robotics/.github/docker/entrypoint"]
