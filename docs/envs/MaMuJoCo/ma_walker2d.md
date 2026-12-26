@@ -24,7 +24,7 @@ The shape of the action space depends on the partitioning. The partitioning has 
     :name: walker2d
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Walker2D", None)`	|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Walker2d", agent_conf=None)`	|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0']`					|
 | Number of Agents	| 1							|
@@ -49,7 +49,7 @@ If partitioning, is `None` then the environment contains a single agent with the
     :name: walker2d_2x3
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Walker2d", "2x3")`|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Walker2d", agent_conf="2x3")`|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1']`			|
 | Number of Agents	| 2							|
