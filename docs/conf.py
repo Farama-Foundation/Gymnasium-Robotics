@@ -102,7 +102,7 @@ def setup(app):
 #
 html_theme = "celshast"
 html_title = "Gymnasium-Robotics Documentation"
-html_baseurl = "https://robotics.farama.org/"
+html_baseurl = "https://robotics.farama.org"
 html_copy_source = False
 html_favicon = "_static/img/robotics-favicon.svg"
 html_theme_options = {
@@ -113,7 +113,7 @@ html_theme_options = {
     "gtag": "G-M37ZN7PPMN",
     "versioning": True,
     "source_repository": "https://github.com/Farama-Foundation/Gymnasium-Robotics/",
-    "source_branch": "master",
+    "source_branch": "main",
     "source_directory": "docs/",
 }
 
