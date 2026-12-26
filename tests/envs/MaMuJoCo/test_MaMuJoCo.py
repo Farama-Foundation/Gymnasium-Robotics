@@ -6,14 +6,18 @@ import os
 import gymnasium
 import mujoco
 import numpy as np
+import pettingzoo
 import pytest
 from gymnasium.utils.env_checker import data_equivalence
 from gymnasium.utils.env_match import check_environments_match
 from packaging.version import Version
 from pettingzoo.test import parallel_api_test
 
+import gymnasium_robotics
 import gymnasium_robotics.envs.multiagent_mujoco.many_segment_swimmer as many_segment_swimmer
-from gymnasium_robotics import mamujoco_v1
+from gymnasium_robotics.envs import multiagent_mujoco
+
+ENV_ID = "gymnasium_robotics/mamujoco-v1"
 
 scenario_conf = collections.namedtuple("scenario_conf", "scenario, conf, kwargs")
 
@@ -109,6 +113,32 @@ if COUPLED_HALF_CHEETAH_SUPPORTED:
 observation_depths = [None, 0, 1, 2]
 
 
+def test_registry_only():
+    from gymnasium_robotics.envs.multiagent_mujoco import mujoco_multi
+
+    assert not hasattr(gymnasium_robotics, "mamujoco_v1")
+    assert not hasattr(multiagent_mujoco, "MultiAgentMujocoEnv")
+    for name in ("MultiAgentMujocoEnv", "env", "parallel_env", "raw_parallel_env"):
+        assert not hasattr(mujoco_multi, name)
+
+
+@pytest.mark.parametrize("api", ["aec", "parallel"])
+def test_registered_ant(api):
+    env = pettingzoo.make(api, ENV_ID, scenario="Ant", agent_conf="2x4")
+    try:
+        env.reset(seed=42)
+        assert len(env.agents) == 2
+        if api == "aec":
+            assert isinstance(env, pettingzoo.AECEnv)
+            env.step(env.action_space(env.agent_selection).sample())
+        else:
+            assert isinstance(env, pettingzoo.ParallelEnv)
+            env.step({a: env.action_space(a).sample() for a in env.agents})
+
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize(
     "agent_conf, action_indices",
     [(None, [list(range(8))]), ("2x4", [[2, 3, 4, 5], [6, 7, 0, 1]])],
@@ -120,7 +150,9 @@ def test_nonuniform_action_bounds(agent_conf, action_indices):
     gym_env = gymnasium.wrappers.RescaleAction(
         gymnasium.make("Ant-v5"), min_action=low, max_action=high
     )
-    env = mamujoco_v1.parallel_env("Ant", agent_conf, gym_env=gym_env)
+    env = pettingzoo.make(
+        "parallel", ENV_ID, scenario="Ant", agent_conf=agent_conf, gym_env=gym_env
+    )
     try:
         actions = {}
         for agent, indices in zip(env.possible_agents, action_indices):
@@ -141,9 +173,13 @@ def test_nonuniform_action_bounds(agent_conf, action_indices):
 def test_general(observation_depth, task) -> None:
     """Asserts that the environments are compliant with `pettingzoo.utils.env.ParallelEnv` API."""
     parallel_api_test(
-        # MultiAgentMujocoEnv(task.scenario, task.conf, agent_obsk=observation_depth),
-        mamujoco_v1.parallel_env(
-            task.scenario, task.conf, agent_obsk=observation_depth, **task.kwargs
+        pettingzoo.make(
+            "parallel",
+            ENV_ID,
+            scenario=task.scenario,
+            agent_conf=task.conf,
+            agent_obsk=observation_depth,
+            **task.kwargs,
         ),
         num_cycles=1_000_000,
     )
@@ -153,8 +189,13 @@ def test_general(observation_depth, task) -> None:
 @pytest.mark.parametrize("task", pre_defined_factorizations)
 def test_action_and_observation_mapping(observation_depth, task):
     """Assert that converting local <-> global <-> local observations/actions results in the same observation/actions."""
-    test_env = mamujoco_v1.parallel_env(
-        task.scenario, task.conf, agent_obsk=observation_depth, **task.kwargs
+    test_env = pettingzoo.make(
+        "parallel",
+        ENV_ID,
+        scenario=task.scenario,
+        agent_conf=task.conf,
+        agent_obsk=observation_depth,
+        **task.kwargs,
     )
 
     # assert action mapping
@@ -237,8 +278,12 @@ def test_k_dict(task):
     If this test fails it means either the factorization in `obsk.get_parts_and_edges()` is wrong or that `obsk.get_joints_at_kdist()` generates wrong k_dict
     """
     for k, k_dict in enumerate(task.list_k_dicts):
-        test_env = mamujoco_v1.parallel_env(
-            scenario=task.scenario, agent_conf=task.conf, agent_obsk=k
+        test_env = pettingzoo.make(
+            "parallel",
+            ENV_ID,
+            scenario=task.scenario,
+            agent_conf=task.conf,
+            agent_obsk=k,
         )
         assert str(test_env.k_dicts) == k_dict, str(test_env.k_dicts)
 

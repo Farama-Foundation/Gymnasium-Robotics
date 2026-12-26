@@ -1,4 +1,4 @@
-"""Main file for MaMuJoCo includes the MultiAgentMujocoEnv class.
+"""Multi-agent MuJoCo environments for PettingZoo.
 
 This file is originally from the `schroederdewitt/multiagent_mujoco` repository hosted on GitHub
 (https://github.com/schroederdewitt/multiagent_mujoco/blob/master/multiagent_mujoco/mujoco_multi.py)
@@ -54,10 +54,10 @@ _MUJOCO_GYM_ENVIROMENTS = [
 ]
 
 
-class MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
+class _MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
     """Class for multi agent factorizing mujoco environments.
 
-    Doc can be found at (https://robotics.farama.org/envs/mamujoco/)
+    Doc can be found at (https://robotics.farama.org/envs/MaMuJoCo/)
     """
 
     metadata = {
@@ -118,6 +118,7 @@ class MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
             )
         else:
             self.single_agent_env = gym_env
+        self.render_mode = self.single_agent_env.render_mode
 
         if agent_conf is None:
             self.agent_obsk = None
@@ -616,7 +617,4 @@ class MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
         return categories
 
 
-# These are the export functions (for `PettingZoo` style exportations)
-env = pettingzoo.utils.conversions.aec_wrapper_fn(MultiAgentMujocoEnv)
-parallel_env = MultiAgentMujocoEnv
-raw_parallel_env = MultiAgentMujocoEnv
+_make_aec = pettingzoo.utils.conversions.aec_wrapper_fn(_MultiAgentMujocoEnv)
