@@ -366,7 +366,7 @@ def point_quat2quat(quat):
     if len(_quat.shape) < 2:
         _quat = np.expand_dims(_quat, 0)
     assert _quat.shape[1] == 5
-    angle = np.arctan(_quat[:, [0]] / _quat[:, [1]])
+    angle = np.arctan2(_quat[:, [0]], _quat[:, [1]])
     qw = np.cos(angle / 2)
 
     qxyz = _quat[:, 2:]

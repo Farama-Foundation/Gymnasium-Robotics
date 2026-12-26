@@ -9,9 +9,9 @@ MaMuJoCo also supports single action [Gymansium/MuJoCo/](https://gymnasium.faram
 
 And can be instantiated (without a partition):
 
-`env = mamujoco_v0.parallel_env("InvertedDoublePendulum", None)`
+`env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="InvertedDoublePendulum", agent_conf=None)`
 
-`env = mamujoco_v0.parallel_env("InvertedPendulum", None)`
+`env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="InvertedPendulum", agent_conf=None)`
 
 In which case, they simply are the same environments with a single agent using the `PettingZoo` APIs.
 
