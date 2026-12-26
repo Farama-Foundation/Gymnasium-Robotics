@@ -10,9 +10,30 @@ Gymnasium-Robotics/MaMuJoCo Represents the first, easy to use Framework for rese
 
 ## API
 
+Import `gymnasium_robotics` to register MaMuJoCo with PettingZoo 1.27 or later.
+Use `pettingzoo.make` in place of the versioned module’s constructors. Pass
+`scenario` and `agent_conf` by keyword. Choose `"parallel"` for simultaneous
+actions or `"aec"` for one agent at a time.
+
+On Python 3.15, install the [pinned PettingZoo revision](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/main/requirements-pettingzoo.txt)
+with `pip install -r requirements-pettingzoo.txt` from the repository root
+until a compatible release is available on PyPI. Single-agent environments
+do not require this extra step.
+
+```python
+import gymnasium_robotics
+import pettingzoo
+
+env = pettingzoo.make(
+    "parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4"
+)
+observations, infos = env.reset(seed=42)
+env.close()
+```
+
 MaMuJoCo mainly uses the [PettingZoo.ParallelAPI](https://pettingzoo.farama.org/api/parallel/), but also supports a few extra functions:
 
-### gymnasium_robotics.mamujoco_v1.parallel_env.map_local_actions_to_global_action(self, actions: dict[str, ndarray]) → ndarray
+### gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_local_actions_to_global_action(self, actions: dict[str, ndarray]) → ndarray
 
 Maps multi agent actions into single agent action space.
 
@@ -23,7 +44,7 @@ Maps multi agent actions into single agent action space.
 * **Raises:**
   **AssertionError** – If the Agent action factorization is badly defined (if an action is double defined or not defined at all)
 
-### gymnasium_robotics.mamujoco_v1.parallel_env.map_global_action_to_local_actions(self, action: ndarray) → dict[str, ndarray]
+### gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_global_action_to_local_actions(self, action: ndarray) → dict[str, ndarray]
 
 Maps single agent action into multi agent action spaces.
 
@@ -34,7 +55,7 @@ Maps single agent action into multi agent action spaces.
 * **Raises:**
   **AssertionError** – If the Agent action factorization sizes are badly defined
 
-### gymnasium_robotics.mamujoco_v1.parallel_env.map_global_state_to_local_observations(self, global_state: ndarray[float64]) → dict[str, ndarray[float64]]
+### gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_global_state_to_local_observations(self, global_state: ndarray[float64]) → dict[str, ndarray[float64]]
 
 Maps single agent observation into multi agent observation spaces.
 
@@ -43,7 +64,7 @@ Maps single agent observation into multi agent observation spaces.
 * **Returns:**
   **A dictionary of states that would be observed by each agent given the ‘global_state’**
 
-### gymnasium_robotics.mamujoco_v1.parallel_env.map_local_observations_to_global_state(self, local_observation: ndarray[float64]) → ndarray[float64]
+### gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_local_observations_to_global_state(self, local_observation: ndarray[float64]) → ndarray[float64]
 
 Maps multi agent observations into single agent observation space.
 
@@ -52,7 +73,7 @@ Maps multi agent observations into single agent observation space.
 * **Returns:**
   **the global observations that correspond to a single agent** (*what you would get with MaMuJoCo.state()*)
 
-### gymnasium_robotics.mamujoco_v1.get_parts_and_edges(label: str, partitioning: str | None) → tuple[list[tuple[Node, ...]], list[HyperEdge], list[Node]]
+### gymnasium_robotics.envs.multiagent_mujoco.get_parts_and_edges(label: str, partitioning: str | None) → tuple[list[tuple[Node, ...]], list[HyperEdge], list[Node]]
 
 Gets the mujoco Graph (nodes & edges) given an optional partitioning,.
 
@@ -66,7 +87,7 @@ MaMuJoCo also supports the [PettingZoo.AECAPI](https://pettingzoo.farama.org/api
 
 ### Arguments
 
-### gymnasium_robotics.mamujoco_v1.parallel_env.\_\_init_\_(self, scenario: str, agent_conf: str | None, agent_obsk: int | None = 1, agent_factorization: dict[str, any] | None = None, local_categories: list[list[str]] | None = None, global_categories: tuple[str, ...] | None = None, render_mode: str | None = None, gym_env: MujocoEnv | None = None, \*\*kwargs)
+### gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.\_\_init_\_(self, scenario: str, agent_conf: str | None, agent_obsk: int | None = 1, agent_factorization: dict[str, any] | None = None, local_categories: list[list[str]] | None = None, global_categories: tuple[str, ...] | None = None, render_mode: str | None = None, gym_env: MujocoEnv | None = None, \*\*kwargs)
 
 Init.
 
@@ -111,8 +132,8 @@ In this example, we will create an agent factorization not present in Gymnasium-
 first we will load the graph of MaMuJoCo:
 
 ```python
->>> from gymnasium_robotics.mamujoco_v1 import get_parts_and_edges
->>> unpartioned_nodes, edges, global_nodes = get_parts_and_edges('Ant-v5', None)
+>>> from gymnasium_robotics.envs.multiagent_mujoco import get_parts_and_edges
+>>> unpartioned_nodes, edges, global_nodes = get_parts_and_edges('Ant', None)
 ```
 
 The `unpartioned_nodes` contain the nodes of the MaMuJoCo graph.
@@ -133,7 +154,8 @@ Finally package the partitions and create our environment:
 
 ```python
 >>> my_agent_factorization = {"partition": partioned_nodes, "edges": edges, "globals": global_nodes}
->>> gym_env = mamujoco_v1('Ant', '8x1', agent_factorization=my_agent_factorization)
+>>> import pettingzoo
+>>> gym_env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="8x1", agent_factorization=my_agent_factorization)
 ```
 
 ### example ‘boston dynamics spot arm’ with  custom ‘quadruped|arm’ factorization
@@ -143,7 +165,8 @@ We are using the robot model from [MuJoCo Menagerie](https://github.com/google-d
 
 ![image](envs/MaMuJoCo/figures/boston_dymanics_spot_arm.png)
 ```python
-from gymnasium_robotics import mamujoco_v1
+import gymnasium_robotics
+import pettingzoo
 from gymnasium_robotics.envs.multiagent_mujoco.obsk import Node, HyperEdge
 
 # Define the factorization graph
@@ -228,9 +251,11 @@ edges = [
 global_nodes = [freejoint]
 
 my_agent_factorization = {"partition": parts, "edges": edges, "globals": global_nodes}
-env = mamujoco_v1.parallel_env(
-    "Ant",
-    "quadruped|arm",
+env = pettingzoo.make(
+    "parallel",
+    "gymnasium_robotics/mamujoco-v1",
+    scenario="Ant",
+    agent_conf="quadruped|arm",
     agent_factorization=my_agent_factorization,
     xml_file="./mujoco_menagerie/boston_dynamics_spot/scene_arm.xml",
 )

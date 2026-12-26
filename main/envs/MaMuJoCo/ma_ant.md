@@ -9,12 +9,12 @@
 This Environment is part of [MaMuJoCo](https://robotics.farama.org/envs/MaMuJoCo/) environments. Please read that page first for general information.
 The task is [Gymansium’s MuJoCo/Ant](https://gymnasium.farama.org/environments/mujoco/ant/).
 
-| Defaults         | `env = mamujoco_v1.parallel_env("Ant", None)`                |
-|------------------|--------------------------------------------------------------|
-| Agents           | `agents= ['agent_0']`                                        |
-| Number of Agents | 1                                                            |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (8,), float32)}`                    |
-| Part partition   | `[(hip4, ankle4, hip1, ankle1, hip2, ankle2, hip3, ankle3)]` |
+| Defaults         | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf=None)`   |
+|------------------|----------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0']`                                                                                    |
+| Number of Agents | 1                                                                                                        |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (8,), float32)}`                                                                |
+| Part partition   | `[(hip4, ankle4, hip1, ankle1, hip2, ankle2, hip3, ankle3)]`                                             |
 
 ## Action Space
 
@@ -24,12 +24,12 @@ The shape of the action space depends on the partitioning. The partitioning has 
 
 ![image](envs/MaMuJoCo/figures/ant.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Ant", None)`                |
-|------------------|--------------------------------------------------------------|
-| Agents           | `agents= ['agent_0']`                                        |
-| Number of Agents | 1                                                            |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (8,), float32)}`                    |
-| Part partition   | `[(hip4, ankle4, hip1, ankle1, hip2, ankle2, hip3, ankle3)]` |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf=None)`   |
+|------------------|----------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0']`                                                                                    |
+| Number of Agents | 1                                                                                                        |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (8,), float32)}`                                                                |
+| Part partition   | `[(hip4, ankle4, hip1, ankle1, hip2, ankle2, hip3, ankle3)]`                                             |
 
 If partitioning, is None then the environment contains a single agent with the same action space as [Gymansium’s MuJoCo/Ant](https://gymnasium.farama.org/environments/mujoco/ant/).
 
@@ -48,12 +48,12 @@ If partitioning, is None then the environment contains a single agent with the s
 
 ![image](envs/MaMuJoCo/figures/ant_2x4.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Ant", "2x4")`                                   |
-|------------------|----------------------------------------------------------------------------------|
-| Agents           | `agents= ['agent_0', 'agent_1']`                                                 |
-| Number of Agents | 2                                                                                |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (4,), float32), 'agent_1' : Box(-1, 1, (4,), float32)}` |
-| Part partition   | `[(hip1, ankle1, hip2, ankle2), (hip3, ankle3, hip4, ankle4)]`                   |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4")`   |
+|------------------|-----------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0', 'agent_1']`                                                                          |
+| Number of Agents | 2                                                                                                         |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (4,), float32), 'agent_1' : Box(-1, 1, (4,), float32)}`                          |
+| Part partition   | `[(hip1, ankle1, hip2, ankle2), (hip3, ankle3, hip4, ankle4)]`                                            |
 
 The environment is partitioned in 2 parts, the front part (containing the front legs) and the back part (containing the back legs).
 
@@ -79,12 +79,12 @@ The environment is partitioned in 2 parts, the front part (containing the front 
 
 ![image](envs/MaMuJoCo/figures/ant_2x4d.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Ant", "2x4d")`                                  |
-|------------------|----------------------------------------------------------------------------------|
-| Agents           | `agents= ['agent_0', 'agent_1']`                                                 |
-| Number of Agents | 2                                                                                |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (4,), float32), 'agent_1' : Box(-1, 1, (4,), float32)}` |
-| Part partition   | `[(hip1, ankle1, hip4, ankle4), (hip2, ankle2, hip3, ankle3)]`                   |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4d")`   |
+|------------------|------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0', 'agent_1']`                                                                           |
+| Number of Agents | 2                                                                                                          |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (4,), float32), 'agent_1' : Box(-1, 1, (4,), float32)}`                           |
+| Part partition   | `[(hip1, ankle1, hip4, ankle4), (hip2, ankle2, hip3, ankle3)]`                                             |
 
 The environment is partitioned in 2 parts, split diagonally.
 
@@ -110,7 +110,7 @@ The environment is partitioned in 2 parts, split diagonally.
 
 ![image](envs/MaMuJoCo/figures/ant_4x2.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Ant", "4x2")`                                                                                                                   |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="4x2")`                                                          |
 |------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Agents           | `agents= ['agent_0', 'agent_1', 'agent_2', 'agent_3']`                                                                                                           |
 | Number of Agents | 4                                                                                                                                                                |

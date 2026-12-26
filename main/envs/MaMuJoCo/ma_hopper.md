@@ -17,12 +17,12 @@ The shape of the action space depends on the partitioning. The partitioning has 
 
 ![image](envs/MaMuJoCo/figures/hopper.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Hopper", None)`   |
-|------------------|----------------------------------------------------|
-| Agents           | `agents= ['agent_0']`                              |
-| Number of Agents | 1                                                  |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (3,), float32)}`          |
-| Part partition   | `[(thigh_joint, leg_joint, foot_joint,)]`          |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Hopper", agent_conf=None)`   |
+|------------------|-------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0']`                                                                                       |
+| Number of Agents | 1                                                                                                           |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (3,), float32)}`                                                                   |
+| Part partition   | `[(thigh_joint, leg_joint, foot_joint,)]`                                                                   |
 
 If partitioning, is `None`, then the environment contains a single agent with the same action space as [Gymansium’s MuJoCo/Half_Cheetah](https://gymnasium.farama.org/environments/mujoco/half_cheetah/).
 
@@ -36,12 +36,12 @@ If partitioning, is `None`, then the environment contains a single agent with th
 
 ![image](envs/MaMuJoCo/figures/hopper_3x1.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Hopper", "3x1")`   |
-|------------------|-----------------------------------------------------|
-| Agents           | `agents= ['agent_0', 'agent_1', 'agent_2']`         |
-| Number of Agents | 3                                                   |
-| Action Spaces    | `{Box(-1, 1, (1,), float32)}`                       |
-| Part partition   | `[(thigh_joint,), (leg_joint,), (foot_joint,)]`     |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Hopper", agent_conf="3x1")`   |
+|------------------|--------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0', 'agent_1', 'agent_2']`                                                                  |
+| Number of Agents | 3                                                                                                            |
+| Action Spaces    | `{Box(-1, 1, (1,), float32)}`                                                                                |
+| Part partition   | `[(thigh_joint,), (leg_joint,), (foot_joint,)]`                                                              |
 
 The environment is partitioned in 3 parts, each part corresponding to a single joint.
 

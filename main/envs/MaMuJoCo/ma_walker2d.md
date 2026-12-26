@@ -17,12 +17,12 @@ The shape of the action space depends on the partitioning. The partitioning has 
 
 ![image](envs/MaMuJoCo/figures/walker2d.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Walker2D", None)`                                          |
-|------------------|---------------------------------------------------------------------------------------------|
-| Agents           | `agents= ['agent_0']`                                                                       |
-| Number of Agents | 1                                                                                           |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (6,), float32)}`                                                   |
-| Part partition   | `(foot_joint, leg_joint, thigh_joint, foot_left_joint, leg_left_joint, thigh_left_joint,),` |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Walker2d", agent_conf=None)`   |
+|------------------|---------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0']`                                                                                         |
+| Number of Agents | 1                                                                                                             |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (6,), float32)}`                                                                     |
+| Part partition   | `(foot_joint, leg_joint, thigh_joint, foot_left_joint, leg_left_joint, thigh_left_joint,),`                   |
 
 If partitioning, is `None` then the environment contains a single agent with the same action space as [Gymansium’s MuJoCo/Walker2d](https://gymnasium.farama.org/environments/mujoco/walker2d/#action-space).
 
@@ -39,12 +39,12 @@ If partitioning, is `None` then the environment contains a single agent with the
 
 ![image](envs/MaMuJoCo/figures/walker2d_2x3.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Walker2d", "2x3")`                                             |
-|------------------|-------------------------------------------------------------------------------------------------|
-| Agents           | `agents= ['agent_0', 'agent_1']`                                                                |
-| Number of Agents | 2                                                                                               |
-| Action Spaces    | `{'agent_0': Box(-1, 1, (3,), float32), 'agent_1' : Box(-1, 1, (3,), float32)}`                 |
-| Part partition   | `[(foot_joint, leg_joint, thigh_joint), (foot_left_joint, leg_left_joint, thigh_left_joint,),]` |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Walker2d", agent_conf="2x3")`   |
+|------------------|----------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0', 'agent_1']`                                                                               |
+| Number of Agents | 2                                                                                                              |
+| Action Spaces    | `{'agent_0': Box(-1, 1, (3,), float32), 'agent_1' : Box(-1, 1, (3,), float32)}`                                |
+| Part partition   | `[(foot_joint, leg_joint, thigh_joint), (foot_left_joint, leg_left_joint, thigh_left_joint,),]`                |
 
 The environment is partitioned in 2 parts, one part corresponding to the right leg, and one part corresponding to the left leg.
 

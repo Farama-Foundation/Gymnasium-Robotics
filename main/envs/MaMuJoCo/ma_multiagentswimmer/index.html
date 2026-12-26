@@ -418,7 +418,7 @@ The task is variation of <a class="reference external" href="https://gymnasium.f
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Instantiate</p></th>
-<th class="head"><p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">=</span> <span class="pre">mamujoco_v1.parallel_env(&quot;ManySegmentSwimmer&quot;,</span> <span class="pre">${Number</span> <span class="pre">Of</span> <span class="pre">Agents}x${Number</span> <span class="pre">Of</span> <span class="pre">Segments</span> <span class="pre">per</span> <span class="pre">Agent})</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">=</span> <span class="pre">pettingzoo.make(&quot;parallel&quot;,</span> <span class="pre">&quot;gymnasium_robotics/mamujoco-v1&quot;,</span> <span class="pre">scenario=&quot;ManySegmentSwimmer&quot;,</span> <span class="pre">agent_conf=&quot;2x3&quot;)</span></code></p></th>
 </tr>
 </thead>
 <tbody>

@@ -407,8 +407,8 @@
 <h1>Single Action Environments<a class="headerlink" href="#single-action-environments" title="Link to this heading">¶</a></h1>
 <p>MaMuJoCo also supports single action <a class="reference external" href="https://gymnasium.farama.org/environments/mujoco/">Gymansium/MuJoCo/</a> environments such as <a class="reference external" href="https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/">Gymnasium/Mujoco/InvertedPendulum</a> and <a class="reference external" href="https://gymnasium.farama.org/environments/mujoco/inverted_double_pendulum/">Gymnasium/Mujoco/InvertedDoublePendulum</a>.</p>
 <p>And can be instantiated (without a partition):</p>
-<p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">=</span> <span class="pre">mamujoco_v0.parallel_env(&quot;InvertedDoublePendulum&quot;,</span> <span class="pre">None)</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">=</span> <span class="pre">mamujoco_v0.parallel_env(&quot;InvertedPendulum&quot;,</span> <span class="pre">None)</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">=</span> <span class="pre">pettingzoo.make(&quot;parallel&quot;,</span> <span class="pre">&quot;gymnasium_robotics/mamujoco-v1&quot;,</span> <span class="pre">scenario=&quot;InvertedDoublePendulum&quot;,</span> <span class="pre">agent_conf=None)</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">=</span> <span class="pre">pettingzoo.make(&quot;parallel&quot;,</span> <span class="pre">&quot;gymnasium_robotics/mamujoco-v1&quot;,</span> <span class="pre">scenario=&quot;InvertedPendulum&quot;,</span> <span class="pre">agent_conf=None)</span></code></p>
 <p>In which case, they simply are the same environments with a single agent using the <code class="docutils literal notranslate"><span class="pre">PettingZoo</span></code> APIs.</p>
 <p>The Purpose of these is to allow researchers to debug multi-agent learning algorithms.</p>
 <section id="action-space">

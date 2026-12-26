@@ -17,12 +17,12 @@ The shape of the action space depends on the partitioning. The partitioning has 
 
 ![image](envs/MaMuJoCo/figures/reacher.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Reacher", None)`   |
-|------------------|-----------------------------------------------------|
-| Agents           | `agents= ['agent_0']`                               |
-| Number of Agents | 1                                                   |
-| Action Spaces    | `{'agent_0' : Box(-1, 1, (2,), float32)}`           |
-| Part partition   | `[(joint0,), (joint1,),]`                           |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Reacher", agent_conf=None)`   |
+|------------------|--------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0']`                                                                                        |
+| Number of Agents | 1                                                                                                            |
+| Action Spaces    | `{'agent_0' : Box(-1, 1, (2,), float32)}`                                                                    |
+| Part partition   | `[(joint0,), (joint1,),]`                                                                                    |
 
 If partitioning, is `None`, then the environment contains a single agent with the same action space as [Gymansium’s MuJoCo/Reacher](https://gymnasium.farama.org/environments/mujoco/reacher/#action-space).
 
@@ -35,12 +35,12 @@ If partitioning, is `None`, then the environment contains a single agent with th
 
 ![image](envs/MaMuJoCo/figures/reacher_2x1.png)
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("Reacher", "2x1")`                              |
-|------------------|---------------------------------------------------------------------------------|
-| Agents           | `agents= ['agent_0', 'agent_1']`                                                |
-| Number of Agents | 2                                                                               |
-| Action Spaces    | `{'agent_0': Box(-1, 1, (1,), float32), 'agent_1' : Box(-1, 1, (1,), float32)}` |
-| Part partition   | `[(joint0,), (joint1,)]`                                                        |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Reacher", agent_conf="2x1")`   |
+|------------------|---------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0', 'agent_1']`                                                                              |
+| Number of Agents | 2                                                                                                             |
+| Action Spaces    | `{'agent_0': Box(-1, 1, (1,), float32), 'agent_1' : Box(-1, 1, (1,), float32)}`                               |
+| Part partition   | `[(joint0,), (joint1,)]`                                                                                      |
 
 The environment is partitioned in 2 parts, one part corresponding to the first joint, and one part corresponding to the second joint.
 

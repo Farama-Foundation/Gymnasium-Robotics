@@ -11,12 +11,12 @@ The task was first introduced by Christian A. Schroeder de Witt in [“FACMAC: F
 
 The shape of the action space depends on the partitioning. The partitioning has the following form: `${Number Of Agents}x${Number Of Segments per Agent}`
 
-| Instantiate      | `env = mamujoco_v1.parallel_env("ManySegmentSwimmer", ${Number Of Agents}x${Number Of Segments per Agent})`   |
-|------------------|---------------------------------------------------------------------------------------------------------------|
-| Agents           | `agents= ['agent_0', ..., 'agent_${Number Of Agents}']`                                                       |
-| Number of Agents | `${Number Of Agents}`                                                                                         |
-| Action Spaces    | `{${agents} : Box(-1, 1, (${Number Of Segments per Agent},), float32)}`                                       |
-| Part partition   | `(joint0, joint1,)`                                                                                           |
+| Instantiate      | `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="ManySegmentSwimmer", agent_conf="2x3")`   |
+|------------------|--------------------------------------------------------------------------------------------------------------------------|
+| Agents           | `agents= ['agent_0', ..., 'agent_${Number Of Agents}']`                                                                  |
+| Number of Agents | `${Number Of Agents}`                                                                                                    |
+| Action Spaces    | `{${agents} : Box(-1, 1, (${Number Of Segments per Agent},), float32)}`                                                  |
+| Part partition   | `(joint0, joint1,)`                                                                                                      |
 
 The environment is partitioned in `${Number Of Agents}` parts, with each part corresponding to `${Number Of Segments per Agent}` joints.
 
