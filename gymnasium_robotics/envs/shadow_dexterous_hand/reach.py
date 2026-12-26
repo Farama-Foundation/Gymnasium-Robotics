@@ -377,14 +377,18 @@ class MujocoHandReachEnv(get_base_hand_reach_env(MujocoHandEnv)):
 
     ## Arguments
 
-    To increase/decrease the maximum number of timesteps before the episode is `truncated` the `max_episode_steps` argument can be set at initialization. The default value is 50. For example,
-    to increase the total number of timesteps to 100 make the environment as follows:
+    This example enables relative control and sets a 100-step episode limit.
 
-    ```
+    ```python
     import gymnasium as gym
+    import gymnasium_robotics
 
-    env = gym.make('HandReach-v2', max_episode_steps=100)
+    gym.register_envs(gymnasium_robotics)
+
+    env = gym.make("HandReach-v3", relative_control=True, max_episode_steps=100)
     ```
+
+    The episode limit defaults to 50 steps. See the {ref}`Shadow Hand argument table <shadow-hand-arguments>` for details on `relative_control`.
 
     ## Version History
 

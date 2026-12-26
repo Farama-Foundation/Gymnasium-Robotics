@@ -7,7 +7,7 @@ lastpage:
 
 These environments are based on the [Shadow Dexterous Hand](https://www.shadowrobot.com/), 5 which is an anthropomorphic robotic hand with 24 degrees of freedom. Of those 24 joints, 20 can be controlled independently whereas the remaining ones are coupled joints.
 
-* `HandReach-v2`: ShadowHand has to reach with its thumb and a selected finger until they meet at a desired goal position above the palm.
+* `HandReach-v3`: ShadowHand has to reach with its thumb and a selected finger until they meet at a desired goal position above the palm.
 * `HandManipulateBlock-v1`: ShadowHand has to manipulate a block until it achieves a desired goal position and rotation.
 * `HandManipulateEgg-v1`: ShadowHand has to manipulate an egg until it achieves a desired goal position and rotation.
 * `HandManipulatePen-v1`: ShadowHand has to manipulate a pen until it achieves a desired goal position and rotation.
@@ -32,6 +32,31 @@ env = gym.make('HandManipulateEgg_BooleanTouchSensors-v1')
 ```{raw} html
     :file: list.html
 ```
+
+(shadow-hand-arguments)=
+## Arguments
+
+Pass these keyword arguments to `gym.make()`. `relative_control` applies to `HandReach-v3` and the `HandManipulate*-v1` environments. `initial_qpos` and `target_rotation` apply to `HandManipulate*-v1`, including the touch-sensor variants.
+
+```python
+import gymnasium as gym
+import gymnasium_robotics
+
+gym.register_envs(gymnasium_robotics)
+
+env = gym.make(
+    "HandManipulateBlock-v1",
+    relative_control=True,
+    initial_qpos={"robot0:WRJ1": 0.1},
+    target_rotation="fixed",
+)
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `relative_control` | bool | `False` | With `True`, actions specify offsets from the current joint positions. With `False`, actions map to absolute targets across each actuator's control range. |
+| `initial_qpos` | dict or None | `None` | Maps MuJoCo joint names to starting position values before reset randomization and settling. Hinge joint values are in radians. |
+| `target_rotation` | str | Depends on the environment ID | `"fixed"` uses the object's orientation at the start of the episode. `"ignore"` excludes orientation from the goal distance. `"xyz"` samples a rotation about a random axis, `"z"` samples about the z-axis, and `"parallel"` combines a random z rotation with axis-aligned x and y rotations. |
 
 ## References
 
