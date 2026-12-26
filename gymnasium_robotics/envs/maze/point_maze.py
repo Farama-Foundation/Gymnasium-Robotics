@@ -248,7 +248,7 @@ class PointMazeEnv(MazeEnv, EzPickle):
     ### Rewards
 
     The reward can be initialized as `sparse` or `dense`:
-    - *sparse*: the returned reward can have two values: `0` if the ball hasn't reached its final target position, and `1` if the ball is in the final target position (the ball is considered to have reached the goal if the Euclidean distance between both is lower than 0.5 m).
+    - *sparse*: the returned reward can have two values: `0` if the ball hasn't reached its final target position, and `1` if the ball is in the final target position (the ball is considered to have reached the goal if the Euclidean distance between both is at most 0.45 m).
     - *dense*: the returned reward is the exponential negative Euclidean distance between the achieved goal position and the desired goal.
 
     To initialize this environment with one of the mentioned reward functions the type of reward must be specified in the id string when the environment is initialized. For `sparse` reward the id is the default of the environment, `PointMaze_UMaze-v3`. However, for `dense`
@@ -279,13 +279,13 @@ class PointMazeEnv(MazeEnv, EzPickle):
 
     * `truncated` - The episode will be `truncated` when the duration reaches a total of `max_episode_steps`.
     * `terminated` - The task can be set to be continuing with the `continuing_task` argument. In this case the episode will never terminate, instead the goal location is randomly selected again. If the task is set not to be continuing the
-    episode will be terminated when the Euclidean distance to the goal is less or equal to 0.5.
+    episode will be terminated when the Euclidean distance to the goal is less or equal to 0.45.
 
     ### Arguments
 
     * `maze_map` - Optional argument to initialize the environment with a custom maze map.
     * `continuing_task` - If set to `True` the episode won't be terminated when reaching the goal, instead a new goal location will be generated. If `False` the environment is terminated when the ball reaches the final goal.
-    * `reset_target` - If set to `True` and the argument `continuing_task` is also `True`, when the ant reaches the target goal the location of the goal will be kept the same and no new goal location will be generated. If `False` a new goal will be generated when reached.
+    * `reset_target` - If set to `True` and the argument `continuing_task` is also `True`, a new goal location will be generated when the ball reaches the target goal, provided the maze has multiple goal locations. If `False`, the location of the goal will be kept the same.
 
     Note that, the maximum number of timesteps before the episode is `truncated` can be increased or decreased by specifying the `max_episode_steps` argument at initialization. For example,
     to increase the total number of timesteps to 100 make the environment as follows:

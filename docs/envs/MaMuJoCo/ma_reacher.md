@@ -24,7 +24,7 @@ The shape of the action space depends on the partitioning. The partitioning has 
     :name: reacher
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Reacher", None)`	|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Reacher", agent_conf=None)`	|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0']`					|
 | Number of Agents	| 1							|
@@ -45,7 +45,7 @@ If partitioning, is `None`, then the environment contains a single agent with th
     :name: reacher_2x1
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Reacher", "2x1")`|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Reacher", agent_conf="2x1")`|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1']`			|
 | Number of Agents	| 2							|
