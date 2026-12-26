@@ -32,7 +32,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
             "rgb_array",
             "depth_array",
         ],
-        "render_fps": 50,
+        "render_fps": 20,
     }
 
     def __init__(
