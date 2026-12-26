@@ -54,6 +54,57 @@ def test_desired_goal_is_not_reused():
         env.close()
 
 
+def test_compute_terminated_and_truncated():
+    env = gym.make("FrankaKitchen-v1", tasks_to_complete=TASKS).unwrapped
+    try:
+        obs, info = env.reset(seed=123)
+        assert (
+            env.compute_truncated(obs["achieved_goal"], obs["desired_goal"], info)
+            is False
+        )
+        assert (
+            env.compute_terminated(obs["achieved_goal"], obs["desired_goal"], {})
+            is False
+        )
+        assert (
+            env.compute_terminated(obs["desired_goal"], obs["desired_goal"], {}) is True
+        )
+        assert (
+            env.compute_terminated(
+                obs["achieved_goal"],
+                obs["desired_goal"],
+                {"episode_task_completions": list(TASKS)},
+            )
+            is True
+        )
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize(
+    "completed, task, expected",
+    [
+        (["microwave"], "kettle", False),
+        (["microwave"], "microwave", True),
+        (["microwave", "kettle"], "microwave", True),
+    ],
+)
+def test_compute_terminated_matches_requested_tasks(completed, task, expected):
+    env = gym.make("FrankaKitchen-v1", tasks_to_complete=TASKS).unwrapped
+    try:
+        obs, _ = env.reset(seed=123)
+        desired_goal = {task: obs["desired_goal"][task]}
+        info = {"episode_task_completions": completed}
+        assert (
+            env.compute_terminated(obs["achieved_goal"], desired_goal, info) is expected
+        )
+
+        env.terminate_on_tasks_completed = False
+        assert env.compute_terminated(obs["achieved_goal"], desired_goal, info) is False
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize(
     "remove_task_when_completed, terminate_on_tasks_completed",
     [[True, True], [False, False]],
