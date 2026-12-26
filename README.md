@@ -1,8 +1,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/gymnasium-robotics.svg)](https://pypi.org/project/gymnasium-robotics/)
-[![PyPI](https://badge.fury.io/py/gymnasium-robotics.svg)](https://badge.fury.io/py/gymnasium-robotics)
+[![PyPI version](https://img.shields.io/pypi/v/gymnasium-robotics.svg)](https://pypi.org/project/gymnasium-robotics/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Farama-Foundation/Gymnasium-Robotics/build.yml?branch=main&label=tests)](https://github.com/Farama-Foundation/Gymnasium-Robotics/actions/workflows/build.yml)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://pre-commit.com/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-
 
 <p align="center">
   <a href="https://robotics.farama.org/">
