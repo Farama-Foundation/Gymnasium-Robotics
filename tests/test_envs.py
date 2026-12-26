@@ -155,6 +155,42 @@ def test_render_modes(spec):
             new_env.close
 
 
+@pytest.mark.parametrize("render_mode", ["human", "rgb_array"])
+@pytest.mark.parametrize(
+    "env_id",
+    [
+        "FetchReach-v4",
+        "FetchPush-v4",
+        "FetchSlide-v4",
+        "FetchPickAndPlace-v4",
+        "HandReach-v3",
+        "HandManipulateBlock-v1",
+        "HandManipulateBlock_ContinuousTouchSensors-v1",
+    ],
+)
+def test_render_does_not_change_rollout(env_id, render_mode, monkeypatch):
+    """Check that a rendered and a non-rendered rollout are the same."""
+    env = gym.make(env_id)
+    rendered_env = gym.make(env_id, render_mode=render_mode, disable_env_checker=True)
+    # Skip the drawing, which needs a display in human mode. `_render_callback` still runs.
+    monkeypatch.setattr(
+        rendered_env.unwrapped.mujoco_renderer, "render", lambda render_mode: None
+    )
+
+    assert_equals(env.reset(seed=SEED), rendered_env.reset(seed=SEED))
+    env.action_space.seed(SEED)
+
+    for time_step in range(NUM_STEPS):
+        if render_mode != "human":  # In human mode `reset` and `step` call `render`
+            rendered_env.render()
+
+        action = env.action_space.sample()
+        assert_equals(env.step(action), rendered_env.step(action), f"[{time_step}] ")
+
+    env.close()
+    rendered_env.close()
+
+
 @pytest.mark.parametrize(
     "env_spec",
     non_mujoco_py_env_specs,

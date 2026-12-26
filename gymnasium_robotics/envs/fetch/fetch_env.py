@@ -370,7 +370,9 @@ class MujocoFetchEnv(get_base_fetch_env(MujocoRobotEnv)):
             self.model, self._mujoco.mjtObj.mjOBJ_SITE, "target0"
         )
         self.model.site_pos[site_id] = self.goal - sites_offset[0]
-        self._mujoco.mj_forward(self.model, self.data)
+        # Only move the marker. `mj_forward` would also update the body poses that the
+        # next action starts from, and rendering would change the simulation.
+        self.data.site_xpos[site_id] = self.goal
 
     def _reset_sim(self):
         # Reset buffers for joint states, actuators, warm-start, control buffers etc.
