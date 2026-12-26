@@ -267,6 +267,7 @@ class AdroitHandHammerEnv(MujocoEnv, EzPickle):
         self.tool_site_id = self._model_names.site_name2id["tool"]
         self.goal_site_id = self._model_names.site_name2id["nail_goal"]
         self.target_body_id = self._model_names.body_name2id["nail_board"]
+        self._initial_board_xy = self.model.body_pos[self.target_body_id, :2].copy()
         self.act_mean = np.mean(self.model.actuator_ctrlrange, axis=1)
         self.act_rng = 0.5 * (
             self.model.actuator_ctrlrange[:, 1] - self.model.actuator_ctrlrange[:, 0]
@@ -370,7 +371,8 @@ class AdroitHandHammerEnv(MujocoEnv, EzPickle):
         return obs, info
 
     def reset_model(self):
-
+        # Restore the fixed coordinates that set_env_state can override.
+        self.model.body_pos[self.target_body_id, :2] = self._initial_board_xy
         self.model.body_pos[self.target_body_id, 2] = self.np_random.uniform(
             low=0.1, high=0.25
         )
