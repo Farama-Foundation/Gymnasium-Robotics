@@ -15,9 +15,8 @@ from pettingzoo.test import parallel_api_test
 
 import gymnasium_robotics
 import gymnasium_robotics.envs.multiagent_mujoco.many_segment_swimmer as many_segment_swimmer
-from gymnasium_robotics import mamujoco_v1
-from gymnasium_robotics.envs.multiagent_mujoco.obsk import get_parts_and_edges
 from gymnasium_robotics.envs import multiagent_mujoco
+from gymnasium_robotics.envs.multiagent_mujoco.obsk import get_parts_and_edges
 
 ENV_ID = "gymnasium_robotics/mamujoco-v1"
 
@@ -290,7 +289,9 @@ def test_node_indices_match_model(scenario, assets, xml_file):
 
 def test_many_segment_ant_neighbors():
     """Asserts that each agent observes the hips of the adjacent segment and no joint of its own twice."""
-    env = mamujoco_v1.parallel_env("ManySegmentAnt", "2x2", agent_obsk=1)
+    env = pettingzoo.make(
+        "parallel", ENV_ID, scenario="ManySegmentAnt", agent_conf="2x2", agent_obsk=1
+    )
     assert str(env.k_dicts[0][1]) == "[hip1_2, hip2_2]"
     assert str(env.k_dicts[1][1]) == "[hip1_1, hip2_1]"
 
