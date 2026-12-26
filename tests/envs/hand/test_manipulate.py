@@ -1,6 +1,7 @@
 import pickle
 
 import gymnasium as gym
+import mujoco
 import numpy as np
 import pytest
 
@@ -61,3 +62,24 @@ def test_pen_batched_rewards_match_individual_rewards(batch_size, reward_type):
     np.testing.assert_allclose(batched_rewards, individual_rewards, atol=1e-7)
     np.testing.assert_array_equal(achieved_goal, achieved_before)
     np.testing.assert_array_equal(desired_goal, desired_before)
+
+
+@pytest.mark.parametrize("target_rotation", ["fixed", "ignore"])
+@pytest.mark.parametrize("environment_id", ENVIRONMENT_IDS)
+def test_unrandomized_target_rotation_is_the_object_rotation(
+    environment_id, target_rotation
+):
+    env = gym.make(environment_id, target_rotation=target_rotation)
+    obs, _ = env.reset(seed=0)
+
+    np.testing.assert_allclose(obs["desired_goal"][3:], obs["achieved_goal"][3:])
+    env.close()
+
+
+def test_initial_qpos_sets_the_reset_configuration():
+    env = gym.make("HandManipulateBlock-v1", initial_qpos={"robot0:WRJ1": 0.1})
+    model = env.unwrapped.model
+    joint_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "robot0:WRJ1")
+
+    assert env.unwrapped.initial_qpos[model.jnt_qposadr[joint_id]] == 0.1
+    env.close()
