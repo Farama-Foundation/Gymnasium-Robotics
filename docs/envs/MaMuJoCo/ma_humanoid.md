@@ -24,7 +24,7 @@ The shape of the action space depends on the partitioning. The partitioning has 
     :name: humanoid
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Humanoid", None)`	|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Humanoid", agent_conf=None)`	|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0']`					|
 | Number of Agents	| 1							|
@@ -60,7 +60,7 @@ If partitioning, is `None` then the environment contains a single agent with the
     :name: humanoid_9|8
 ```
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("Humanoid", "3x1")`|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Humanoid", agent_conf="9\|8")`|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', 'agent_1']`			|
 | Number of Agents	| 2							|
