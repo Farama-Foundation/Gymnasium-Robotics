@@ -7,7 +7,7 @@ Key points for using Gymnasium-Robotics:
 - Install with `pip install gymnasium-robotics`. Register the environments with Gymnasium before calling `make`: `import gymnasium as gym; import gymnasium_robotics; gym.register_envs(gymnasium_robotics)`.
 - Environment IDs carry a version suffix (e.g., `FetchReach-v4`, `HandManipulateBlock-v1`, `PointMaze_UMaze-v3`, `AntMaze_UMaze-v5`, `AdroitHandDoor-v2`, `FrankaKitchen-v1`); use the latest version. Most goal-based tasks also have a `Dense` reward variant (e.g., `FetchReachDense-v4`).
 - The goal-based environments follow the multi-goal API: observations are dictionaries with `observation`, `achieved_goal` and `desired_goal` keys, and `compute_reward`, `compute_terminated` and `compute_truncated` can recompute values for substituted goals (e.g., for Hindsight Experience Replay).
-- MaMuJoCo environments use the PettingZoo Parallel API rather than Gymnasium, e.g., `from gymnasium_robotics import mamujoco_v1; env = mamujoco_v1.parallel_env("Ant", "2x4")`.
+- Import `gymnasium_robotics` and `pettingzoo` to create MaMuJoCo environments with `pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4")`. Use `"aec"` for turn-based actions.
 
 Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://robotics.farama.org/content/multi-goal_api.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://robotics.farama.org/main/` and `https://robotics.farama.org/v<version>/`.
 
