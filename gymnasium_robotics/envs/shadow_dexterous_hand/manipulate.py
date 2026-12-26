@@ -104,7 +104,7 @@ def get_base_manipulate_env(HandEnvClass: Union[MujocoHandEnv, MujocoPyHandEnv])
                     # transform back into quaternions.
                     euler_a = rotations.quat2euler(quat_a)
                     euler_b = rotations.quat2euler(quat_b)
-                    euler_a[2] = euler_b[2]
+                    euler_a[..., 2] = euler_b[..., 2]
                     quat_a = rotations.euler2quat(euler_a)
 
                 # Subtract quaternions and extract angle between them.
@@ -117,12 +117,14 @@ def get_base_manipulate_env(HandEnvClass: Union[MujocoHandEnv, MujocoPyHandEnv])
         # GoalEnv methods
         # ----------------------------
 
-        def compute_reward(self, achieved_goal, goal, info):
+        def compute_reward(self, achieved_goal, desired_goal, info):
             if self.reward_type == "sparse":
-                success = self._is_success(achieved_goal, goal).astype(np.float32)
+                success = self._is_success(achieved_goal, desired_goal).astype(
+                    np.float32
+                )
                 return success - 1.0
             else:
-                d_pos, d_rot = self._goal_distance(achieved_goal, goal)
+                d_pos, d_rot = self._goal_distance(achieved_goal, desired_goal)
                 # We weigh the difference in position to avoid that `d_pos` (in meters) is completely
                 # dominated by `d_rot` (in radians).
                 return -(10.0 * d_pos + d_rot)
