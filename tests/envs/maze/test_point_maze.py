@@ -43,3 +43,10 @@ def test_goal_cell():
     obs = env.reset(options={"goal_cell": [2, 1]}, seed=42)[0]
     desired_goal = np.array([-0.36302198, -0.53056078])
     np.testing.assert_almost_equal(desired_goal, obs["desired_goal"], decimal=4)
+
+
+def test_render_fps():
+    """Check that the declared frame rate matches the duration of an environment step."""
+    env = gym.make("PointMaze_UMaze-v3")
+
+    assert env.metadata["render_fps"] == round(1 / env.unwrapped.point_env.dt)
