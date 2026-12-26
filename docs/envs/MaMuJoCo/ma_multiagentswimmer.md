@@ -19,7 +19,7 @@ The task was first introduced by Christian A. Schroeder de Witt in ["FACMAC: Fac
 ## Action Space
 The shape of the action space depends on the partitioning. The partitioning has the following form: `${Number Of Agents}x${Number Of Segments per Agent}`
 
-| Instantiate		| `env = mamujoco_v1.parallel_env("ManySegmentSwimmer", ${Number Of Agents}x${Number Of Segments per Agent})`	|
+| Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="ManySegmentSwimmer", agent_conf="2x3")`	|
 |-----------------------|------------------------------------------------------|
 | Agents		| `agents= ['agent_0', ..., 'agent_${Number Of Agents}']`					|
 | Number of Agents	| `${Number Of Agents}`						|
