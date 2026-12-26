@@ -61,3 +61,15 @@ def test_pen_batched_rewards_match_individual_rewards(batch_size, reward_type):
     np.testing.assert_allclose(batched_rewards, individual_rewards, atol=1e-7)
     np.testing.assert_array_equal(achieved_goal, achieved_before)
     np.testing.assert_array_equal(desired_goal, desired_before)
+
+
+def test_goal_distance_ignores_quaternion_sign():
+    env = gym.make("HandManipulateBlockRotateZ-v1").unwrapped
+    goal = np.array([0.0, 0, 0, 0, 0, 0, 1.0])  # 180 degree yaw
+    achieved = goal.copy()
+    achieved[3:] *= -1  # same orientation, opposite sign
+
+    _, d_rot = env._goal_distance(achieved, goal)
+
+    assert d_rot == pytest.approx(0.0, abs=1e-6)
+    assert env._is_success(achieved, goal) == 1.0
