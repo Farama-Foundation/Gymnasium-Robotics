@@ -28,7 +28,7 @@ dependencies = [
     "mujoco>=2.2.0",
     "numpy>=1.21.0",
     "gymnasium>=1.2.0",
-    "PettingZoo>=1.23.0",
+    "PettingZoo>=1.27.0",
     "Jinja2>=3.0.3",
     "imageio",
     "setuptools",
@@ -41,7 +41,7 @@ dynamic = ["version"]
 testing = [
 	"pytest==9.0.3",
 	"mujoco_py_cython3; python_version < '3.13'",
-	"PettingZoo>=1.23.0",
+	"PettingZoo>=1.27.0",
 	"Jinja2>=3.0.3",
 ]
 mujoco_py = ["mujoco_py_cython3"]

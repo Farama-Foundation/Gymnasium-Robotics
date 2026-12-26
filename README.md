@@ -84,6 +84,19 @@ substitute_truncated = env.unwrapped.compute_truncated(obs["achieved_goal"], sub
 
 The `GoalEnv` class can also be used for custom environments.
 
+For [MaMuJoCo](https://robotics.farama.org/envs/MaMuJoCo/), use PettingZoo 1.27 or later. Choose `"parallel"` for simultaneous actions or `"aec"` for one agent at a time.
+
+```python
+import gymnasium_robotics
+import pettingzoo
+
+env = pettingzoo.make(
+    "parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4"
+)
+observations, infos = env.reset(seed=42)
+env.close()
+```
+
 ## Project Maintainer
 [Kallinteris Andreas](https://github.com/Kallinteris-Andreas)
 

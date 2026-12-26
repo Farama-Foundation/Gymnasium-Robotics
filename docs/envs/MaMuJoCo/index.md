@@ -16,22 +16,39 @@ There are 2 types of Environments, included (1) multi-agent factorizations of [G
 Gymnasium-Robotics/MaMuJoCo Represents the first, easy to use Framework for research of agent factorization.
 
 ## API
+
+Import `gymnasium_robotics` to register MaMuJoCo with PettingZoo 1.27 or later.
+Use `pettingzoo.make` in place of the versioned module's constructors. Pass
+`scenario` and `agent_conf` by keyword. Choose `"parallel"` for simultaneous
+actions or `"aec"` for one agent at a time.
+
+```python
+import gymnasium_robotics
+import pettingzoo
+
+env = pettingzoo.make(
+    "parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="2x4"
+)
+observations, infos = env.reset(seed=42)
+env.close()
+```
+
 MaMuJoCo mainly uses the [PettingZoo.ParallelAPI](https://pettingzoo.farama.org/api/parallel/), but also supports a few extra functions:
 
 ```{eval-rst}
-.. autofunction:: gymnasium_robotics.mamujoco_v1.parallel_env.map_local_actions_to_global_action
+.. autofunction:: gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_local_actions_to_global_action
 ```
 ```{eval-rst}
-.. autofunction:: gymnasium_robotics.mamujoco_v1.parallel_env.map_global_action_to_local_actions
+.. autofunction:: gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_global_action_to_local_actions
 ```
 ```{eval-rst}
-.. autofunction:: gymnasium_robotics.mamujoco_v1.parallel_env.map_global_state_to_local_observations
+.. autofunction:: gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_global_state_to_local_observations
 ```
 ```{eval-rst}
-.. autofunction:: gymnasium_robotics.mamujoco_v1.parallel_env.map_local_observations_to_global_state
+.. autofunction:: gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.map_local_observations_to_global_state
 ```
 ```{eval-rst}
-.. autofunction:: gymnasium_robotics.mamujoco_v1.get_parts_and_edges
+.. autofunction:: gymnasium_robotics.envs.multiagent_mujoco.get_parts_and_edges
 ```
 
 MaMuJoCo also supports the [PettingZoo.AECAPI](https://pettingzoo.farama.org/api/aec/) but does not expose extra functions.
@@ -40,7 +57,7 @@ MaMuJoCo also supports the [PettingZoo.AECAPI](https://pettingzoo.farama.org/api
 
 ### Arguments
 ```{eval-rst}
-.. autofunction:: gymnasium_robotics.mamujoco_v1.parallel_env.__init__
+.. autofunction:: gymnasium_robotics.envs.multiagent_mujoco.mujoco_multi._MultiAgentMujocoEnv.__init__
 ```
 
 
@@ -56,8 +73,8 @@ In this example, we will create an agent factorization not present in Gymnasium-
 
 first we will load the graph of MaMuJoCo:
 ```python
->>> from gymnasium_robotics.mamujoco_v1 import get_parts_and_edges
->>> unpartioned_nodes, edges, global_nodes = get_parts_and_edges('Ant-v5', None)
+>>> from gymnasium_robotics.envs.multiagent_mujoco import get_parts_and_edges
+>>> unpartioned_nodes, edges, global_nodes = get_parts_and_edges('Ant', None)
 ```
 The `unpartioned_nodes` contain the nodes of the MaMuJoCo graph.
 The `edges` well, contain the edges of the graph.
@@ -74,7 +91,8 @@ To create our '8x1' partition we will need to partition the `unpartioned_nodes`:
 Finally package the partitions and create our environment:
 ```python
 >>> my_agent_factorization = {"partition": partioned_nodes, "edges": edges, "globals": global_nodes}
->>> gym_env = mamujoco_v1('Ant', '8x1', agent_factorization=my_agent_factorization)
+>>> import pettingzoo
+>>> gym_env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="Ant", agent_conf="8x1", agent_factorization=my_agent_factorization)
 ```
 
 
@@ -87,7 +105,8 @@ We are using the robot model from [MuJoCo Menagerie](https://github.com/google-d
 ```
 
 ```python
-from gymnasium_robotics import mamujoco_v1
+import gymnasium_robotics
+import pettingzoo
 from gymnasium_robotics.envs.multiagent_mujoco.obsk import Node, HyperEdge
 
 # Define the factorization graph
@@ -172,9 +191,11 @@ edges = [
 global_nodes = [freejoint]
 
 my_agent_factorization = {"partition": parts, "edges": edges, "globals": global_nodes}
-env = mamujoco_v1.parallel_env(
-    "Ant",
-    "quadruped|arm",
+env = pettingzoo.make(
+    "parallel",
+    "gymnasium_robotics/mamujoco-v1",
+    scenario="Ant",
+    agent_conf="quadruped|arm",
     agent_factorization=my_agent_factorization,
     xml_file="./mujoco_menagerie/boston_dynamics_spot/scene_arm.xml",
 )
