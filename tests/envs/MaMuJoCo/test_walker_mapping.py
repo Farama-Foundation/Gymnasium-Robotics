@@ -1,16 +1,21 @@
 """Walker2d's factored observations follow the single-agent velocity bounds."""
 
 import numpy as np
+import pettingzoo
 import pytest
 
-from gymnasium_robotics import mamujoco_v1
+import gymnasium_robotics  # noqa: F401 - Register MaMuJoCo with PettingZoo.
+
+ENV_ID = "gymnasium_robotics/mamujoco-v1"
 
 
 @pytest.mark.parametrize("depth", [0, 1, 2, None])
 @pytest.mark.parametrize("direction", ["state_to_local", "local_to_state"])
 def test_walker_mapping_after_step(depth, direction):
     """A real legal step must preserve both public observation mapping directions."""
-    env = mamujoco_v1.parallel_env("Walker2d", "2x3", agent_obsk=depth)
+    env = pettingzoo.make(
+        "parallel", ENV_ID, scenario="Walker2d", agent_conf="2x3", agent_obsk=depth
+    )
     try:
         env.reset(seed=123)
         action = np.random.default_rng(456).uniform(-1, 1, 6)
@@ -46,7 +51,13 @@ def test_custom_walker_keeps_its_observation_policy():
         def _get_obs(self):
             return np.concatenate((self.data.qpos[1:].copy(), self.data.qvel.copy()))
 
-    env = mamujoco_v1.parallel_env("Walker2d", "2x3", gym_env=RawVelocityWalker())
+    env = pettingzoo.make(
+        "parallel",
+        ENV_ID,
+        scenario="Walker2d",
+        agent_conf="2x3",
+        gym_env=RawVelocityWalker(),
+    )
     try:
         env.reset(seed=123)
         action = np.random.default_rng(456).uniform(-1, 1, 6)
