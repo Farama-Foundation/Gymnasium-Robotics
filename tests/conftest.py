@@ -1,4 +1,4 @@
-"""Keep frozen mujoco-py tests on interpreters supported by NumPy 1.x."""
+"""Run frozen mujoco-py tests on Python 3.11 and 3.12."""
 
 import sys
 
@@ -11,7 +11,7 @@ def pytest_collection_modifyitems(items):
     if sys.version_info < (3, 13):
         return
 
-    legacy = pytest.mark.skip(reason="mujoco-py requires NumPy 1.x and Python < 3.13")
+    legacy = pytest.mark.skip(reason="mujoco-py tests require Python < 3.13")
     for item in items:
         if "tests/envs/mujoco/" in item.path.as_posix():
             item.add_marker(legacy)
