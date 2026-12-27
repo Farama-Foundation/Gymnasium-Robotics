@@ -5,24 +5,23 @@ lastpage:
 
 
 # ManySegmentSwimmer
-```{figure} figures/many_segment_swimmer.png
-    :name: many_segment_swimmer
-```
-
-
-This Environment is part of [MaMuJoCo](https://robotics.farama.org/envs/MaMuJoCo/) environments. Please read that page first for general information.
-The task is variation of [Gymansium's MuJoCo/Swimmer](https://gymnasium.farama.org/environments/mujoco/swimmer/), which instead of having 2 segments, it has configurable amount of segments.
-
-The task was first introduced by Christian A. Schroeder de Witt in ["FACMAC: Factored Multi-Agent Centralised Policy Gradients"](https://arxiv.org/abs/2003.06709)
-
 ```{figure} ../../_static/videos/MaMuJoCo/many_segment_swimmer.gif
     :width: 200px
     :name: many_segment_swimmer_policy
     :alt: A swimmer trained with PPO moves forward as a wave travels along its body.
 ```
 
+This Environment is part of [MaMuJoCo](https://robotics.farama.org/envs/MaMuJoCo/) environments. Please read that page first for general information.
+The task is variation of [Gymansium's MuJoCo/Swimmer](https://gymnasium.farama.org/environments/mujoco/swimmer/), which instead of having 2 segments, it has configurable amount of segments.
+
+The task was first introduced by Christian A. Schroeder de Witt in ["FACMAC: Factored Multi-Agent Centralised Policy Gradients"](https://arxiv.org/abs/2003.06709)
+
 ## Action Space
 The shape of the action space depends on the partitioning. The partitioning has the following form: `${Number Of Agents}x${Number Of Segments per Agent}`
+
+```{figure} figures/many_segment_swimmer.png
+    :name: many_segment_swimmer
+```
 
 | Instantiate		| `env = pettingzoo.make("parallel", "gymnasium_robotics/mamujoco-v1", scenario="ManySegmentSwimmer", agent_conf="2x3")`	|
 |-----------------------|------------------------------------------------------|
