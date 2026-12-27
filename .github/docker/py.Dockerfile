@@ -23,11 +23,10 @@ ENV CFLAGS="-Wno-incompatible-pointer-types -Wno-implicit-function-declaration -
 # Thus generating the following error https://github.com/cython/cython/pull/4428
 # Legacy mujoco-py is tested on Python 3.11 and 3.12 only.
 # Newer interpreters use the maintained mujoco bindings.
-# NOTE: mujoco-py requires:
-#   - numpy<2.0 due to incompatible C API changes
-#   - setuptools for distutils (removed in Python 3.12)
+# Build the legacy extension against NumPy 2 headers. Setuptools provides
+# distutils on Python 3.12.
 RUN if python -c "import sys; sys.exit(sys.version_info >= (3, 13))"; then \
-    pip install "numpy<2.0" setuptools \
+    pip install "numpy>=2.0" setuptools \
     && git clone https://github.com/Kallinteris-Andreas/mujoco-py.git \
     && cd mujoco-py \
     && pip install -e . \
