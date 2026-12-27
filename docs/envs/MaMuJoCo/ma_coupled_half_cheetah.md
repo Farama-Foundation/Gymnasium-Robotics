@@ -8,7 +8,11 @@ lastpage:
 This Environment is one of the new environments introduced with MaMuJoCo.
 The environment consists of 2 half cheetahs coupled by an elastic tendon.
 
-
+```{figure} ../../_static/videos/MaMuJoCo/coupled_half_cheetah.gif
+    :width: 200px
+    :name: coupled_half_cheetah_policy
+    :alt: Two cheetahs connected by an elastic tendon run side by side using a shared PPO policy.
+```
 
 ## Action Space
 The shape of the action space depends on the partitioning. The partitioning has the following form:

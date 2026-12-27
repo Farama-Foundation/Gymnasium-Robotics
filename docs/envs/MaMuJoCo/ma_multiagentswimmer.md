@@ -15,6 +15,11 @@ The task is variation of [Gymansium's MuJoCo/Swimmer](https://gymnasium.farama.o
 
 The task was first introduced by Christian A. Schroeder de Witt in ["FACMAC: Factored Multi-Agent Centralised Policy Gradients"](https://arxiv.org/abs/2003.06709)
 
+```{figure} ../../_static/videos/MaMuJoCo/many_segment_swimmer.gif
+    :width: 200px
+    :name: many_segment_swimmer_policy
+    :alt: A swimmer trained with PPO moves forward as a wave travels along its body.
+```
 
 ## Action Space
 The shape of the action space depends on the partitioning. The partitioning has the following form: `${Number Of Agents}x${Number Of Segments per Agent}`
