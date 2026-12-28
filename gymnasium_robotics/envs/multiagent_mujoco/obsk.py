@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import itertools
 import typing
-from copy import deepcopy
 
 import numpy as np
 
@@ -482,8 +481,8 @@ def get_parts_and_edges(  # noqa: C901
         left_lower_arm = 13
 
         # define Mujoco-Graph
-        abdomen_y = Node("abdomen_y", -17, -17, 0, bodies=(torso, lwaist, pelvis))
-        abdomen_z = Node("abdomen_z", -16, -16, 1, bodies=(torso, lwaist, pelvis))
+        abdomen_y = Node("abdomen_y", -16, -16, 0, bodies=(torso, lwaist, pelvis))
+        abdomen_z = Node("abdomen_z", -17, -17, 1, bodies=(torso, lwaist, pelvis))
         abdomen_x = Node(
             "abdomen_x", -15, -15, 2, bodies=(pelvis, right_thigh, left_thigh)
         )
@@ -676,8 +675,8 @@ def get_parts_and_edges(  # noqa: C901
 
     elif label in ["Pusher"]:
         # define Mujoco-Graph
-        r_shoulder_pan_joint = Node("r_wrist_roll_joint", 0, 0, 0)
-        r_shoulder_lift_joint = Node("r_wrist_roll_joint", 1, 1, 1)
+        r_shoulder_pan_joint = Node("r_shoulder_pan_joint", 0, 0, 0)
+        r_shoulder_lift_joint = Node("r_shoulder_lift_joint", 1, 1, 1)
         r_upper_arm_roll_joint = Node("r_upper_arm_roll_joint", 2, 2, 2)
         r_elbow_flex_joint = Node("r_elbow_flex_joint", 3, 3, 3)
         r_forearm_roll_joint = Node("r_forearm_roll_joint", 4, 4, 4)
@@ -738,7 +737,7 @@ def get_parts_and_edges(  # noqa: C901
                     r_wrist_roll_joint,
                 )
             ]
-        if partitioning == "3p":
+        elif partitioning == "3p":
             parts = [
                 (
                     r_shoulder_pan_joint,
@@ -845,8 +844,8 @@ def get_parts_and_edges(  # noqa: C901
 
         bthigh0 = Node(
             "bthigh0",
-            -6,
-            -6,
+            -15,
+            -15,
             0,
             # tendons=(tendon),
             extra_obs={
@@ -857,11 +856,11 @@ def get_parts_and_edges(  # noqa: C901
                 "ten_velocity": lambda data: data.ten_velocity[tendon],
             },
         )
-        bshin0 = Node("bshin0", -5, -5, 1)
-        bfoot0 = Node("bfoot0", -4, -4, 2)
-        fthigh0 = Node("fthigh0", -3, -3, 3)
-        fshin0 = Node("fshin0", -2, -2, 4)
-        ffoot0 = Node("ffoot0", -1, -1, 5)
+        bshin0 = Node("bshin0", -14, -14, 1)
+        bfoot0 = Node("bfoot0", -13, -13, 2)
+        fthigh0 = Node("fthigh0", -12, -12, 3)
+        fshin0 = Node("fshin0", -11, -11, 4)
+        ffoot0 = Node("ffoot0", -10, -10, 5)
 
         bthigh1 = Node(
             "bthigh1",
@@ -1025,8 +1024,8 @@ def get_parts_and_edges(  # noqa: C901
             if segment:
                 edges += [HyperEdge(hip1m, hip2m, hip1n, hip2n)]
 
-            hip1m = deepcopy(hip1n)
-            hip2m = deepcopy(hip2n)
+            hip1m = hip1n
+            hip2m = hip2n
             joints.append([hip1n, ankle1n, hip2n, ankle2n])
 
         free_joint = Node(
