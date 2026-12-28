@@ -36,7 +36,7 @@ class PointMazeEnv(MazeEnv, EzPickle):
     can be initialized with different maze configurations and increasing levels of complexity. In the MuJoCo simulation the target goal can be visualized as a red static ball, while the actuated
     ball is green.
 
-    The control frequency of the ball is of `f = 10 Hz`.
+    The control frequency of the ball is of `f = 100 Hz`.
 
     ### Maze Variations
 
@@ -310,7 +310,7 @@ class PointMazeEnv(MazeEnv, EzPickle):
             "rgb_array",
             "depth_array",
         ],
-        "render_fps": 50,
+        "render_fps": 100,
     }
 
     def __init__(
