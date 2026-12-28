@@ -242,17 +242,23 @@ def get_site_xvelr(model, data, name):
     return xvelp
 
 
-def set_mocap_pos(model, data, name, value):
+def _get_mocap_id(model: MjModel, name: str) -> int:
     body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)
     assert body_id != -1, f"Body with name '{name}' is not part of the model!"
     mocap_id = model.body_mocapid[body_id]
+    # MuJoCo uses -1 for ordinary bodies, which would index the last mocap body.
+    if mocap_id == -1:
+        raise ValueError(f"Body '{name}' is not a mocap body.")
+    return mocap_id
+
+
+def set_mocap_pos(model, data, name, value):
+    mocap_id = _get_mocap_id(model, name)
     data.mocap_pos[mocap_id] = value
 
 
 def set_mocap_quat(model: MjModel, data: MjData, name: str, value):
-    body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)
-    assert body_id != -1, f"Body with name '{name}' is not part of the model!"
-    mocap_id = model.body_mocapid[body_id]
+    mocap_id = _get_mocap_id(model, name)
     data.mocap_quat[mocap_id] = value
 
 

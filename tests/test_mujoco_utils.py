@@ -37,6 +37,37 @@ def test_scalar_joint_state(joint_type, field):
     np.testing.assert_array_equal(getter(model, data, "target"), [0.75])
 
 
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("pos", [1.0, 2.0, 3.0]), ("quat", [0.0, 1.0, 0.0, 0.0])],
+)
+def test_mocap_setters_reject_non_mocap_body(field, value):
+    """An ordinary body must not redirect writes to the last mocap body."""
+    model = mujoco.MjModel.from_xml_string(
+        """
+        <mujoco>
+          <worldbody>
+            <body name="target" mocap="true"/>
+            <body name="arm"/>
+            <body name="other" mocap="true"/>
+          </worldbody>
+        </mujoco>
+        """
+    )
+    data = mujoco.MjData(model)
+    setter = getattr(mujoco_utils, f"set_mocap_{field}")
+    state = getattr(data, f"mocap_{field}")
+    original = state.copy()
+
+    with pytest.raises(ValueError, match="arm"):
+        setter(model, data, "arm", value)
+    np.testing.assert_array_equal(state, original)
+
+    setter(model, data, "target", value)
+    np.testing.assert_array_equal(state[0], value)
+    np.testing.assert_array_equal(state[1], original[1])
+
+
 def test_reset_mocap_welds_resets_relpose_without_changing_anchor():
     model = mujoco.MjModel.from_xml_string(
         """
