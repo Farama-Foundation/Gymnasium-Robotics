@@ -1,23 +1,28 @@
 """Check ManySegmentAnt node indices against its generated MuJoCo model."""
 
 import numpy as np
+import pettingzoo
 import pytest
 
-from gymnasium_robotics import mamujoco_v1
+import gymnasium_robotics  # noqa: F401 - register the MaMuJoCo environments
 
 
 @pytest.fixture(params=["1x1", "3x1", "2x3"])
 def ant_env(request):
     """Create factorizations with one and multiple segments per agent."""
-    env = mamujoco_v1.parallel_env(
-        "ManySegmentAnt",
-        request.param,
+    env = pettingzoo.make(
+        "parallel",
+        "gymnasium_robotics/mamujoco-v1",
+        scenario="ManySegmentAnt",
+        agent_conf=request.param,
         agent_obsk=0,
         local_categories=[["qpos", "qvel"]],
         global_categories=(),
     )
-    yield env
-    env.close()
+    try:
+        yield env.unwrapped
+    finally:
+        env.close()
 
 
 @pytest.mark.parametrize("coordinate", ["qpos", "qvel", "act"])
@@ -55,3 +60,21 @@ def test_local_observations_use_joint_coordinates(ant_env):
                 ]
             )
         np.testing.assert_allclose(observations[agent], expected)
+
+
+def test_step_routes_commands_to_named_joints(ant_env):
+    """Route distinct agent commands to the motors derived from joint names."""
+    ant_env.reset(seed=123)
+    base = ant_env.single_agent_env.unwrapped
+    commands = np.linspace(-0.8, 0.8, base.model.nu)
+    actions = {}
+    for agent, nodes in zip(ant_env.possible_agents, ant_env.agent_action_partitions):
+        motors = []
+        for node in nodes:
+            joint = base.model.joint(node.label)
+            (motor,) = np.flatnonzero(base.model.actuator_trnid[:, 0] == joint.id)
+            motors.append(motor)
+        actions[agent] = commands[motors]
+
+    ant_env.step(actions)
+    np.testing.assert_allclose(base.data.ctrl, commands)
