@@ -75,7 +75,7 @@ def get_base_fetch_env(RobotEnvClass: Union[MujocoPyRobotEnv, MujocoRobotEnv]):
             # Compute distance between goal and the achieved goal.
             d = goal_distance(achieved_goal, desired_goal)
             if self.reward_type == "sparse":
-                return -(d > self.distance_threshold).astype(np.float32)
+                return -(d >= self.distance_threshold).astype(np.float32)
             else:
                 return -d
 
