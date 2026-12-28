@@ -317,12 +317,13 @@ class MazeEnv(GoalEnv):
             reset_pos = self.generate_reset_pos()
         else:
             if "goal_cell" in options and options["goal_cell"] is not None:
-                # assert that goal cell is valid
-                assert self.maze.map_length > options["goal_cell"][0]
-                assert self.maze.map_width > options["goal_cell"][1]
+                row, col = options["goal_cell"]
+                if not (
+                    0 <= row < self.maze.map_length and 0 <= col < self.maze.map_width
+                ):
+                    raise ValueError(f"goal_cell {(row, col)} is outside the maze map")
                 assert (
-                    self.maze.maze_map[options["goal_cell"][0]][options["goal_cell"][1]]
-                    != 1
+                    self.maze.maze_map[row][col] != 1
                 ), f"Goal can't be placed in a wall cell, {options['goal_cell']}"
 
                 goal = self.maze.cell_rowcol_to_xy(options["goal_cell"])
@@ -334,14 +335,13 @@ class MazeEnv(GoalEnv):
             self.goal = self.add_xy_position_noise(goal)
 
             if "reset_cell" in options and options["reset_cell"] is not None:
-                # assert that goal cell is valid
-                assert self.maze.map_length > options["reset_cell"][0]
-                assert self.maze.map_width > options["reset_cell"][1]
+                row, col = options["reset_cell"]
+                if not (
+                    0 <= row < self.maze.map_length and 0 <= col < self.maze.map_width
+                ):
+                    raise ValueError(f"reset_cell {(row, col)} is outside the maze map")
                 assert (
-                    self.maze.maze_map[options["reset_cell"][0]][
-                        options["reset_cell"][1]
-                    ]
-                    != 1
+                    self.maze.maze_map[row][col] != 1
                 ), f"Reset can't be placed in a wall cell, {options['reset_cell']}"
 
                 reset_pos = self.maze.cell_rowcol_to_xy(options["reset_cell"])
