@@ -15,11 +15,13 @@ the Gymnasium and Multi-goal API's.
 This project is covered by the Apache 2.0 License.
 """
 
+from collections.abc import Mapping
 from typing import Any, Optional
 
 import numpy as np
 from gymnasium import spaces
 from gymnasium.utils.ezpickle import EzPickle
+from numpy.typing import ArrayLike
 
 from gymnasium_robotics.core import GoalEnv
 from gymnasium_robotics.envs.franka_kitchen.franka_env import FrankaRobot
@@ -43,6 +45,49 @@ OBS_ELEMENT_GOALS = {
     "kettle": np.array([-0.23, 0.75, 1.62, 0.99, 0.0, 0.0, -0.06]),
 }
 BONUS_THRESH = 0.3
+
+
+def _normalize_goal_tolerance(
+    goal_tolerance: Optional[Mapping[str, ArrayLike]],
+) -> Optional[dict[str, np.ndarray]]:
+    """Validate the opt-in `goal_tolerance` mapping and copy its arrays."""
+    if goal_tolerance is None:
+        return None
+    if not isinstance(goal_tolerance, Mapping):
+        raise TypeError(
+            "`goal_tolerance` must be a mapping from task names to 1D tolerance "
+            f"arrays or None, got {type(goal_tolerance).__name__}."
+        )
+
+    tolerances: dict[str, np.ndarray] = {}
+    for task, tolerance in goal_tolerance.items():
+        if task not in OBS_ELEMENT_GOALS:
+            raise ValueError(
+                f"Unknown task {task!r} in `goal_tolerance`. "
+                f"Expected one of {tuple(OBS_ELEMENT_GOALS)}."
+            )
+        if task == "kettle":
+            raise ValueError(
+                "Task 'kettle' is a free joint checked by a Euclidean distance and "
+                "does not accept a per-joint tolerance; omit it from `goal_tolerance`."
+            )
+
+        values = np.asarray(tolerance, dtype=np.float64)
+        goal_shape = OBS_ELEMENT_GOALS[task].shape
+        if values.ndim != 1 or values.shape != goal_shape:
+            raise ValueError(
+                f"The tolerance for task {task!r} must be a 1D array of shape "
+                f"{goal_shape} (one value per goal component, no scalar "
+                f"broadcasting), got shape {values.shape}."
+            )
+        if not np.all(values > 0):
+            raise ValueError(
+                f"All tolerances for task {task!r} must be strictly positive, "
+                f"got {values.tolist()}."
+            )
+        tolerances[task] = values.copy()
+
+    return tolerances
 
 
 class KitchenEnv(GoalEnv, EzPickle):
@@ -80,7 +125,7 @@ class KitchenEnv(GoalEnv, EzPickle):
     | "light switch"   | Turn on the light switch                                       | slide      | [-0.69, -0.05]                           |
     | "slide cabinet"  | Open the slide cabinet                                         | slide      | 0.37                                     |
     | "hinge cabinet"  | Open the left hinge cabinet                                    | hinge      | [0.0, 1.45]                              |
-    | "microwave"      | Open the microwave door                                        | hinge      | 0.37                                     |
+    | "microwave"      | Open the microwave door                                        | hinge      | -0.75                                    |
     | "kettle"         | Move the kettle to the top left burner                         | free       | [-0.23, 0.75, 1.62, 0.99, 0., 0., -0.06] |
 
 
@@ -190,7 +235,14 @@ class KitchenEnv(GoalEnv, EzPickle):
     ## Rewards
 
     The environment's reward is `sparse`. The reward in each Gymnasium step is equal to the number of task completed in the given step. If no task is completed the returned reward will be zero.
-    The tasks are considered completed when their joint configuration is within a norm threshold of `0.3` with respect to the goal configuration specified in the `Goal` section.
+    By default, the tasks are considered completed when their joint configuration is within a Euclidean norm threshold of `0.3` with respect to the goal configuration specified in the `Goal` section.
+    This default is kept unchanged for benchmark reproducibility. Because the norm mixes metres (slide joints) and radians (hinge joints), it can credit the slide cabinet after only 7 cm of its 37 cm goal and stop crediting the microwave or burners once they are opened past the goal.
+    For a unit-aware check, pass `goal_tolerance` as a mapping from task names to 1D arrays with one tolerance per goal component in that joint's physical units
+    (metres for slide joints, radians for hinge joints), for example `goal_tolerance={"slide cabinet": [0.03], "microwave": [np.deg2rad(10.0)], "bottom burner": [np.deg2rad(10.0), 0.006]}`.
+    Scalar tolerances are rejected because a task such as `bottom burner` mixes radians and metres. In that mode, each listed task is checked per joint, and once a joint reaches
+    its goal within tolerance, moving further in the opening/turning direction keeps the task completed. When a goal component is `0.0` (the left door of `hinge cabinet`, goal
+    `[0.0, 1.45]`), there is no opening direction and the check degrades to the symmetric band `abs(achieved) <= tolerance` around zero.
+    Tasks missing from the mapping (including `kettle`, a free joint checked by a Euclidean distance) keep the legacy `0.3` norm check.
 
     ## Starting State
 
@@ -214,6 +266,7 @@ class KitchenEnv(GoalEnv, EzPickle):
     | `object_noise_ratio`           | **float**       | `0.0005`                                    | Scaling factor applied to the uniform noise added to the kitchen object observations|
     | `robot_noise_ratio`            | **float**       | `0.01`                                      | Scaling factor applied to the uniform noise added to the robot joint observations   |
     | `max_episode_steps`            | **integer**     | `280`                                       | Maximum number of steps per episode                                                 |
+    | `goal_tolerance`               | **dict[str, array-like]** | `None`                        | Opt-in per-task tolerances in physical units. `None` keeps the legacy norm check (`BONUS_THRESH = 0.3`). Values must be 1D arrays matching each goal shape with entries > 0, e.g. `{"slide cabinet": [0.03]}`; unlisted tasks keep the legacy check |
 
     ## Version History
 
@@ -236,8 +289,10 @@ class KitchenEnv(GoalEnv, EzPickle):
         terminate_on_tasks_completed: bool = True,
         remove_task_when_completed: bool = True,
         object_noise_ratio: float = 0.0005,
+        goal_tolerance: Optional[dict[str, ArrayLike]] = None,
         **kwargs,
     ):
+        self.goal_tolerance = _normalize_goal_tolerance(goal_tolerance)
         self.robot_env = FrankaRobot(
             model_path="../assets/kitchen_franka/kitchen_assets/kitchen_env_model.xml",
             **kwargs,
@@ -350,8 +405,38 @@ class KitchenEnv(GoalEnv, EzPickle):
             terminate_on_tasks_completed,
             remove_task_when_completed,
             object_noise_ratio,
+            self.goal_tolerance,
             **kwargs,
         )
+
+    @staticmethod
+    def _within_goal_tolerance(achieved, desired, tolerance) -> bool:
+        """Check the one-sided per-joint tolerance for an articulated task.
+
+        Joints start at zero, so the sign of the goal gives the direction in
+        which a joint moves away from its initial configuration. Once a joint
+        reaches the goal within tolerance, moving further in that direction
+        stays complete instead of failing a symmetric distance check. When a
+        goal component is zero (for example the left door of `hinge cabinet`,
+        whose goal is `[0.0, 1.45]`), there is no opening direction and the
+        check degrades to the symmetric band `abs(achieved) <= tolerance`.
+        """
+        achieved = np.asarray(achieved, dtype=np.float64)
+        desired = np.asarray(desired, dtype=np.float64)
+        tolerance = np.asarray(tolerance, dtype=np.float64)
+
+        reached = np.empty(desired.shape, dtype=bool)
+        positive = desired > 0
+        negative = desired < 0
+        zero = desired == 0
+        reached[positive] = (
+            achieved[positive] >= desired[positive] - tolerance[positive]
+        )
+        reached[negative] = (
+            achieved[negative] <= desired[negative] + tolerance[negative]
+        )
+        reached[zero] = np.abs(achieved[zero]) <= tolerance[zero]
+        return bool(np.all(reached))
 
     def compute_reward(
         self,
@@ -361,8 +446,15 @@ class KitchenEnv(GoalEnv, EzPickle):
     ):
         self.step_task_completions.clear()
         for task in self.tasks_to_complete:
-            distance = np.linalg.norm(achieved_goal[task] - desired_goal[task])
-            complete = distance < BONUS_THRESH
+            if self.goal_tolerance is None or task not in self.goal_tolerance:
+                distance = np.linalg.norm(achieved_goal[task] - desired_goal[task])
+                complete = distance < BONUS_THRESH
+            else:
+                complete = self._within_goal_tolerance(
+                    achieved_goal[task],
+                    desired_goal[task],
+                    self.goal_tolerance[task],
+                )
             if complete:
                 self.step_task_completions.append(task)
 
