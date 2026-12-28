@@ -289,13 +289,16 @@ class MujocoManipulateEnv(get_base_manipulate_env(MujocoHandEnv)):
             # Move the object to the side since we do not care about it's position.
             goal[0] += 0.15
 
+        qpos = self.data.qpos.copy()
         self._utils.set_joint_qpos(self.model, self.data, "target:joint", goal)
-        self._utils.set_joint_qvel(self.model, self.data, "target:joint", np.zeros(6))
 
         if "object_hidden" in self._model_names.geom_names:
             hidden_id = self._model_names.geom_name2id["object_hidden"]
             self.model.geom_rgba[hidden_id, 3] = 1.0
-        self._mujoco.mj_forward(self.model, self.data)
+        # Only move the bodies to draw and restore the state. `mj_forward` would also
+        # update the touch sensors, and rendering would change the next observation.
+        self._mujoco.mj_kinematics(self.model, self.data)
+        self.data.qpos[:] = qpos
 
     def _get_obs(self):
         robot_qpos, robot_qvel = self._utils.robot_get_obs(

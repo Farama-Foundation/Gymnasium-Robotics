@@ -428,6 +428,9 @@ class MujocoHandReachEnv(get_base_hand_reach_env(MujocoHandEnv)):
         }
 
     def _render_callback(self):
+        # Only move the markers. `mj_forward` would also update the fingertip positions,
+        # and rendering would change the next observation.
+
         # Visualize targets.
         sites_offset = (self.data.site_xpos - self.model.site_pos).copy()
         goal = self.goal.reshape(5, 3)
@@ -435,6 +438,7 @@ class MujocoHandReachEnv(get_base_hand_reach_env(MujocoHandEnv)):
             site_name = f"target{finger_idx}"
             site_id = self._model_names.site_name2id[site_name]
             self.model.site_pos[site_id] = goal[finger_idx] - sites_offset[site_id]
+            self.data.site_xpos[site_id] = goal[finger_idx]
 
         # Visualize finger positions.
         achieved_goal = self._get_achieved_goal().reshape(5, 3)
@@ -444,7 +448,7 @@ class MujocoHandReachEnv(get_base_hand_reach_env(MujocoHandEnv)):
             self.model.site_pos[site_id] = (
                 achieved_goal[finger_idx] - sites_offset[site_id]
             )
-        self._mujoco.mj_forward(self.model, self.data)
+            self.data.site_xpos[site_id] = achieved_goal[finger_idx]
 
 
 class MujocoPyHandReachEnv(get_base_hand_reach_env(MujocoPyHandEnv)):
