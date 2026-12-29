@@ -133,26 +133,23 @@ def test_mujoco_reset_state_seeding(env_spec: EnvSpec):
     if env_spec.nondeterministic is True:
         return
 
-    env = env_spec.make(disable_env_checker=True)
-
-    check_mujoco_reset_state(env)
+    with env_spec.make(disable_env_checker=True) as env:
+        check_mujoco_reset_state(env)
 
 
 @pytest.mark.parametrize(
     "spec", non_mujoco_py_env_specs, ids=[spec.id for spec in non_mujoco_py_env_specs]
 )
 def test_render_modes(spec):
-    env = spec.make()
+    with spec.make() as env:
+        render_modes = env.metadata.get("render_modes", [])
 
-    for mode in env.metadata.get("render_modes", []):
+    for mode in render_modes:
         if mode != "human":
-            new_env = spec.make(render_mode=mode)
-
-            new_env.reset()
-            new_env.step(new_env.action_space.sample())
-            new_env.render()
-
-            new_env.close
+            with spec.make(render_mode=mode) as env:
+                env.reset()
+                env.step(env.action_space.sample())
+                env.render()
 
 
 @pytest.mark.parametrize(
@@ -226,7 +223,6 @@ def test_robot_env_reset(spec):
         assert np.all(diag_dict["qvel"] == diag_dict["init_qvel"])
         return diag_dict
 
-    cur_env: gym.Env = spec.make()
-
-    _test_initial_states(cur_env, seed=24)
-    _test_initial_states(cur_env, seed=10)
+    with spec.make() as cur_env:
+        _test_initial_states(cur_env, seed=24)
+        _test_initial_states(cur_env, seed=10)
