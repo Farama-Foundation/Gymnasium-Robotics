@@ -137,6 +137,34 @@ def test_registered_ant(api):
         env.close()
 
 
+@pytest.mark.parametrize("scenario,conf", [("Ant", "2x4"), ("ManySegmentAnt", "1x1")])
+@pytest.mark.parametrize("force_range", [(-0.25, 0.5), (-3.0, 4.0)])
+def test_ant_contact_force_range(scenario, conf, force_range):
+    """Local forces must match the values in the single-agent observation."""
+    env = pettingzoo.make(
+        "parallel",
+        ENV_ID,
+        scenario=scenario,
+        agent_conf=conf,
+        contact_force_range=force_range,
+    )
+    try:
+        env.reset(seed=42)
+        forces = env.single_agent_env.unwrapped.data.cfrc_ext
+        forces[:] = [-5, 5, -2, 2, 0, 0]
+        state = env.state()
+        local = env.unwrapped._get_obs()
+        assert data_equivalence(
+            env.map_global_state_to_local_observations(state), local
+        )
+        if scenario == "Ant":
+            assert data_equivalence(
+                env.map_local_observations_to_global_state(local), state
+            )
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize("observation_depth", observation_depths)
 @pytest.mark.parametrize("task", pre_defined_factorizations)
 def test_general(observation_depth, task) -> None:

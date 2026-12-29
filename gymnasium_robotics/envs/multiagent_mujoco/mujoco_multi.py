@@ -132,7 +132,15 @@ class _MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
                     self.agent_action_partitions,
                     mujoco_edges,
                     self.mujoco_globals,
-                ) = get_parts_and_edges(scenario, agent_conf)
+                ) = get_parts_and_edges(
+                    scenario,
+                    agent_conf,
+                    contact_force_range=getattr(
+                        self.single_agent_env.unwrapped,
+                        "_contact_force_range",
+                        (-1.0, 1.0),
+                    ),
+                )
             else:
                 self.agent_action_partitions = agent_factorization["partition"]
                 mujoco_edges = agent_factorization["edges"]

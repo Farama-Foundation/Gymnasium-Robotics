@@ -230,17 +230,25 @@ def build_obs(
 
 
 def get_parts_and_edges(  # noqa: C901
-    label: str, partitioning: str | None
+    label: str,
+    partitioning: str | None,
+    *,
+    contact_force_range: tuple[float, float] = (-1.0, 1.0),
 ) -> tuple[list[tuple[Node, ...]], list[HyperEdge], list[Node]]:
     """Gets the mujoco Graph (nodes & edges) given an optional partitioning,.
 
     Args:
         label: the mujoco task to partition
         partitioning: the partioneing scheme
+        contact_force_range: Clipping bounds for Ant and ManySegmentAnt contact forces.
 
     Returns:
         the partition of the mujoco graph nodes, the graph edges, and global nodes
     """
+
+    def clip_contact_forces(_id, values):
+        return np.clip(values, *contact_force_range).tolist()
+
     if label in ["HalfCheetah"]:
         # define Mujoco graph
         bthigh = Node("bthigh", -6, -6, 0)
@@ -298,7 +306,7 @@ def get_parts_and_edges(  # noqa: C901
             -8,
             2,
             bodies=(torso, front_left_leg),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         ankle1 = Node(
             "ankle1",
@@ -306,7 +314,7 @@ def get_parts_and_edges(  # noqa: C901
             -7,
             3,
             bodies=(front_left_leg, aux_1, ankle_1),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         hip2 = Node(  # front right leg
             "hip2",
@@ -314,7 +322,7 @@ def get_parts_and_edges(  # noqa: C901
             -6,
             4,
             bodies=(torso, front_right_leg),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         ankle2 = Node(
             "ankle2",
@@ -322,7 +330,7 @@ def get_parts_and_edges(  # noqa: C901
             -5,
             5,
             bodies=(front_right_leg, aux_2, ankle_2),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         hip3 = Node(  # back left leg
             "hip3",
@@ -330,7 +338,7 @@ def get_parts_and_edges(  # noqa: C901
             -4,
             6,
             bodies=(torso, back_leg),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         ankle3 = Node(
             "ankle3",
@@ -338,7 +346,7 @@ def get_parts_and_edges(  # noqa: C901
             -3,
             7,
             bodies=(back_leg, aux_3, ankle_3),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         hip4 = Node(  # back right leg
             "hip4",
@@ -346,7 +354,7 @@ def get_parts_and_edges(  # noqa: C901
             -2,
             0,
             bodies=(torso, right_back_leg),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
         ankle4 = Node(
             "ankle4",
@@ -354,7 +362,7 @@ def get_parts_and_edges(  # noqa: C901
             -1,
             1,
             bodies=(right_back_leg, aux_4, ankle_4),
-            body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+            body_fn=clip_contact_forces,
         )
 
         edges = [
@@ -990,7 +998,7 @@ def get_parts_and_edges(  # noqa: C901
                 -4 - off,
                 2 + 4 * segment,
                 bodies=(torso, front_right_leg),
-                body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+                body_fn=clip_contact_forces,
             )
             ankle1n = Node(
                 f"ankle1_{segment:d}",
@@ -998,7 +1006,7 @@ def get_parts_and_edges(  # noqa: C901
                 -3 - off,
                 3 + 4 * segment,
                 bodies=(front_right_leg, aux1, ankle1),
-                body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+                body_fn=clip_contact_forces,
             )
             hip2n = Node(
                 f"hip2_{segment:d}",
@@ -1006,7 +1014,7 @@ def get_parts_and_edges(  # noqa: C901
                 -2 - off,
                 0 + 4 * segment,
                 bodies=(torso, back_leg),
-                body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+                body_fn=clip_contact_forces,
             )
             ankle2n = Node(
                 f"ankle2_{segment:d}",
@@ -1014,7 +1022,7 @@ def get_parts_and_edges(  # noqa: C901
                 -1 - off,
                 1 + 4 * segment,
                 bodies=(back_leg, aux2, ankle2),
-                body_fn=lambda _id, x: np.clip(x, -1, 1).tolist(),
+                body_fn=clip_contact_forces,
             )
 
             edges += [
@@ -1037,7 +1045,9 @@ def get_parts_and_edges(  # noqa: C901
             extra_obs={
                 "qpos": lambda data: data.qpos[2:7],
                 "qvel": lambda data: data.qvel[:6],
-                "cfrc_ext": lambda data: np.clip(data.cfrc_ext[0:1], -1, 1),
+                "cfrc_ext": lambda data: np.clip(
+                    data.cfrc_ext[0:1], *contact_force_range
+                ),
             },
         )
         globals = [free_joint]
