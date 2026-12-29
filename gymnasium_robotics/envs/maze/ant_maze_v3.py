@@ -28,7 +28,6 @@ class AntMazeEnv(MazeEnv, EzPickle):
         maze_map: List[List[Union[str, int]]] = U_MAZE,
         reward_type: str = "sparse",
         continuing_task: bool = True,
-        position_noise_range: float = 0.25,
         **kwargs,
     ):
         # Get the ant.xml path from the Gymnasium package
@@ -42,7 +41,6 @@ class AntMazeEnv(MazeEnv, EzPickle):
             maze_height=0.5,
             reward_type=reward_type,
             continuing_task=continuing_task,
-            position_noise_range=position_noise_range,
             **kwargs,
         )
         # Create the MuJoCo environment, include position observation of the Ant for GoalEnv
@@ -51,7 +49,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
             exclude_current_positions_from_observation=False,
             render_mode=render_mode,
             reset_noise_scale=0.0,
-            **kwargs,
+            **{k: v for k, v in kwargs.items() if k != "position_noise_range"},
         )
         self._model_names = MujocoModelNames(self.ant_env.model)
         self.target_site_id = self._model_names.site_name2id["target"]
@@ -76,7 +74,6 @@ class AntMazeEnv(MazeEnv, EzPickle):
             maze_map,
             reward_type,
             continuing_task,
-            position_noise_range=position_noise_range,
             **kwargs,
         )
 

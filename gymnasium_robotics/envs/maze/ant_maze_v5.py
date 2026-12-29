@@ -227,7 +227,6 @@ class AntMazeEnv(MazeEnv, EzPickle):
         continuing_task: bool = True,
         reset_target: bool = False,
         xml_file: Union[str, None] = None,
-        position_noise_range: float = 0.25,
         **kwargs,
     ):
         if xml_file is None:
@@ -245,7 +244,6 @@ class AntMazeEnv(MazeEnv, EzPickle):
             reward_type=reward_type,
             continuing_task=continuing_task,
             reset_target=reset_target,
-            position_noise_range=position_noise_range,
             **kwargs,
         )
         # Create the MuJoCo environment, include position observation of the Ant for GoalEnv
@@ -254,7 +252,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
             exclude_current_positions_from_observation=False,
             render_mode=render_mode,
             reset_noise_scale=0.0,
-            **kwargs,
+            **{k: v for k, v in kwargs.items() if k != "position_noise_range"},
         )
         self._model_names = MujocoModelNames(self.ant_env.model)
         self.target_site_id = self._model_names.site_name2id["target"]
@@ -279,7 +277,6 @@ class AntMazeEnv(MazeEnv, EzPickle):
             reward_type,
             continuing_task,
             reset_target,
-            position_noise_range=position_noise_range,
             **kwargs,
         )
 

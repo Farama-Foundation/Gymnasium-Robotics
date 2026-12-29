@@ -321,7 +321,6 @@ class PointMazeEnv(MazeEnv, EzPickle):
         reward_type: str = "sparse",
         continuing_task: bool = True,
         reset_target: bool = False,
-        position_noise_range: float = 0.25,
         **kwargs,
     ):
         point_xml_file_path = path.join(
@@ -335,7 +334,6 @@ class PointMazeEnv(MazeEnv, EzPickle):
             reward_type=reward_type,
             continuing_task=continuing_task,
             reset_target=reset_target,
-            position_noise_range=position_noise_range,
             **kwargs,
         )
 
@@ -346,7 +344,7 @@ class PointMazeEnv(MazeEnv, EzPickle):
             xml_file=self.tmp_xml_file_path,
             render_mode=render_mode,
             default_camera_config=default_camera_config,
-            **kwargs,
+            **{k: v for k, v in kwargs.items() if k != "position_noise_range"},
         )
         self._model_names = MujocoModelNames(self.point_env.model)
         self.target_site_id = self._model_names.site_name2id["target"]
@@ -372,7 +370,6 @@ class PointMazeEnv(MazeEnv, EzPickle):
             reward_type,
             continuing_task,
             reset_target,
-            position_noise_range=position_noise_range,
             **kwargs,
         )
 
