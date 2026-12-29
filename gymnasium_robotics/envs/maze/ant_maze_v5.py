@@ -169,8 +169,8 @@ class AntMazeEnv(MazeEnv, EzPickle):
 
     ### Starting State
     The goal and initial placement of the ant in the maze follows the same structure for all environments. A discrete cell `(i,j)` is selected for the goal and agent's initial position as previously menitoned in the **Maze** section.
-    Then this cell index is converted to its cell center as an `(x,y)` continuous Cartesian coordinates in the MuJoCo simulation. Finally, a sampled noise from a uniform distribution with range `[-0.25,0.25]m` is added to the
-    cell's center x and y coordinates. This allows to create a richer goal distribution.
+    Each cell index is converted to the center of the cell in MuJoCo coordinates.
+    Independent uniform noise is added to the x and y coordinates of both the goal and the starting position.
 
     The goal and initial position of the agent can also be specified by the user when the episode is reset. This is done by passing the dictionary argument `options` to the gymnasium reset() function. This dictionary expects one or both of
     the following keys:
@@ -185,6 +185,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
 
     ### Arguments
     * `maze_map` - Optional argument to initialize the environment with a custom maze map.
+    * `position_noise_range` - Maximum absolute offset along each axis as a fraction of the cell size. The default is `0.25` (±1 m). Set it to `0.0` to use the exact cell centers.
     * `continuing_task` - If set to `True` the episode won't be terminated when reaching the goal, instead a new goal location will be generated (unless `reset_target` argument is `False`). If `False` the environment is terminated when the ant reaches the final goal.
     * `reset_target` - If set to `True` and the argument `continuing_task` is also `True`, a new goal location will be generated when the ant reaches the target goal, provided the maze has multiple goal locations. If `False`, the location of the goal will be kept the same.
     * `xml_file` - Optional argument to Path of robot model.
@@ -251,7 +252,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
             exclude_current_positions_from_observation=False,
             render_mode=render_mode,
             reset_noise_scale=0.0,
-            **kwargs,
+            **{k: v for k, v in kwargs.items() if k != "position_noise_range"},
         )
         self._model_names = MujocoModelNames(self.ant_env.model)
         self.target_site_id = self._model_names.site_name2id["target"]

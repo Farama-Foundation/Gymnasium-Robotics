@@ -64,7 +64,7 @@ class AntMazeEnv(MazeEnv, EzPickle):
             exclude_current_positions_from_observation=False,
             render_mode=render_mode,
             reset_noise_scale=0.0,
-            **kwargs,
+            **{k: v for k, v in kwargs.items() if k != "position_noise_range"},
         )
         self._model_names = MujocoModelNames(self.ant_env.model)
         self.target_site_id = self._model_names.site_name2id["target"]
