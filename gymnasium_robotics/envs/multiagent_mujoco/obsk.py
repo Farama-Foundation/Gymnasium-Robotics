@@ -29,6 +29,10 @@ from copy import deepcopy
 
 import numpy as np
 
+from gymnasium_robotics.envs.multiagent_mujoco.coupled_half_cheetah import (
+    _get_tendon_jacobian,
+)
+
 
 class Node:
     """A node of the mujoco graph representing a single body part and it's corresponding single action & observetions."""
@@ -850,9 +854,7 @@ def get_parts_and_edges(  # noqa: C901
             0,
             # tendons=(tendon),
             extra_obs={
-                "ten_J": lambda data: np.concatenate(
-                    [data.ten_J[tendon][:2], data.ten_J[tendon][9:11]]
-                ),
+                "ten_J": _get_tendon_jacobian,
                 "ten_length": lambda data: data.ten_length[tendon],
                 "ten_velocity": lambda data: data.ten_velocity[tendon],
             },
@@ -870,9 +872,7 @@ def get_parts_and_edges(  # noqa: C901
             6,
             # tendons=(tendon),
             extra_obs={
-                "ten_J": lambda data: np.concatenate(
-                    [data.ten_J[tendon][:2], data.ten_J[tendon][9:11]]
-                ),
+                "ten_J": _get_tendon_jacobian,
                 "ten_length": lambda data: data.ten_length[tendon],
                 "ten_velocity": lambda data: data.ten_velocity[tendon],
             },

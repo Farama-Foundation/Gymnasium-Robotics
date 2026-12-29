@@ -19,11 +19,27 @@ import mujoco
 import numpy as np
 from gymnasium.envs.mujoco import mujoco_env
 from gymnasium.utils.ezpickle import EzPickle
-from packaging.version import Version
 
 DEFAULT_CAMERA_CONFIG = {
     "distance": 4.0,
 }
+
+
+def _get_tendon_jacobian(data: mujoco.MjData) -> np.ndarray:
+    """Return the tendon length derivatives for rootx and rootz of both cheetahs."""
+    jacobian = data.ten_J
+    if jacobian.ndim == 1:
+        # Since MuJoCo 3.6 the tendon Jacobian is sparse, with indices on the model.
+        model = data.model
+        jacobian = np.empty((model.ntendon, model.nv), dtype=data.ten_J.dtype)
+        mujoco.mju_sparse2dense(
+            jacobian,
+            data.ten_J,
+            model.ten_J_rownnz,
+            model.ten_J_rowadr,
+            model.ten_J_colind,
+        )
+    return jacobian[0, [0, 1, 9, 10]]
 
 
 class CoupledHalfCheetahEnv(mujoco_env.MujocoEnv, EzPickle):
@@ -150,12 +166,6 @@ class CoupledHalfCheetahEnv(mujoco_env.MujocoEnv, EzPickle):
         Args:
             render_mode: see [Gymnasium/MuJoCo](https://gymnasium.farama.org/environments/mujoco/)
         """
-        if Version(mujoco.__version__) > Version("3.5.0"):
-            raise ImportError(
-                "`CoupledHalfCheetah` is only supported on `mujoco<=3.5.0` because "
-                "MuJoCo 3.6.0 changed the tendon Jacobian API."
-            )
-
         self._forward_reward_weight = 1
         self._ctrl_cost_weight = 0.1
         self._reset_noise_scale = 0.1
@@ -220,14 +230,12 @@ class CoupledHalfCheetahEnv(mujoco_env.MujocoEnv, EzPickle):
         return observation, reward, terminal, truncated, info
 
     def _get_obs(self) -> np.ndarray:
-        # NOTE: does not return tendon data
         return np.concatenate(
             [
                 self.data.qpos.flat[1:9],  # exclude rootx0
                 self.data.qpos.flat[10:18],  # exclude rootx1
                 self.data.qvel.flat,
-                self.data.ten_J[0][:2],
-                self.data.ten_J[0][9:11],
+                _get_tendon_jacobian(self.data),
                 self.data.ten_length,
                 self.data.ten_velocity,
             ]
