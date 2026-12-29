@@ -375,7 +375,7 @@ class KitchenEnv(GoalEnv, EzPickle):
         # Simulate observation noise
         obj_qpos += (
             self.object_noise_ratio
-            * self.robot_env.robot_pos_noise_amp[8:]
+            * self.robot_env.robot_pos_noise_amp[9:]
             * self.robot_env.np_random.uniform(low=-1.0, high=1.0, size=obj_qpos.shape)
         )
         obj_qvel += (

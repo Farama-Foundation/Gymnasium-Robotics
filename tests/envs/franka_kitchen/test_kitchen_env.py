@@ -15,6 +15,31 @@ gym.register_envs(gymnasium_robotics)
 TASKS = ["microwave", "kettle"]
 
 
+def test_object_position_noise_uses_qpos_indices():
+    """The last finger's noise must not leak into the first burner knob."""
+    env = gym.make("FrankaKitchen-v1", object_noise_ratio=1.0).unwrapped
+    try:
+        robot = env.robot_env
+        robot.robot_pos_noise_amp[:] = 0.0
+        robot.robot_pos_noise_amp[8] = 1.0
+        obs, _ = env.reset(seed=11)
+        object_qpos = env.data.qpos[9:]
+        np.testing.assert_array_equal(
+            obs["observation"][18 : 18 + object_qpos.size], object_qpos
+        )
+
+        # The kettle's free joint has seven positions but six velocities.
+        assert robot.robot_pos_noise_amp.shape == env.data.qpos.shape
+        assert robot.robot_vel_noise_amp.shape == env.data.qvel.shape
+        robot.robot_pos_noise_amp[-1] = 1.0
+        obs, _ = env.reset(seed=11)
+        observed = obs["observation"][18 : 18 + object_qpos.size]
+        np.testing.assert_array_equal(observed[:-1], object_qpos[:-1])
+        assert observed[-1] != object_qpos[-1]
+    finally:
+        env.close()
+
+
 def test_desired_goal_is_not_reused():
     """Returned goals must be independent of internal goals and other observations."""
     env = gym.make("FrankaKitchen-v1", tasks_to_complete=TASKS).unwrapped
