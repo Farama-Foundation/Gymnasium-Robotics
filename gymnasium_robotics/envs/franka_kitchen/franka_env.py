@@ -182,21 +182,24 @@ class FrankaRobot(MujocoEnv):
         """
         root, root_name = get_config_root_node(config_file_name=robot_configs)
         self.robot_name = root_name[0]
-        self.robot_pos_bound = np.zeros([self.model.nv, 2], dtype=float)
+        # A free joint (the kettle) has seven qpos entries and six qvel entries.
+        self.robot_pos_bound = np.zeros([self.model.nq, 2], dtype=float)
         self.robot_vel_bound = np.zeros([self.model.nv, 2], dtype=float)
-        self.robot_pos_noise_amp = np.zeros(self.model.nv, dtype=float)
+        self.robot_pos_noise_amp = np.zeros(self.model.nq, dtype=float)
         self.robot_vel_noise_amp = np.zeros(self.model.nv, dtype=float)
 
-        for i in range(self.model.nv):
+        for i in range(self.model.nq):
             self.robot_pos_bound[i] = read_config_from_node(
                 root, "qpos" + str(i), "pos_bound", float
-            )
-            self.robot_vel_bound[i] = read_config_from_node(
-                root, "qpos" + str(i), "vel_bound", float
             )
             self.robot_pos_noise_amp[i] = read_config_from_node(
                 root, "qpos" + str(i), "pos_noise_amp", float
             )[0]
+
+        for i in range(self.model.nv):
+            self.robot_vel_bound[i] = read_config_from_node(
+                root, "qpos" + str(i), "vel_bound", float
+            )
             self.robot_vel_noise_amp[i] = read_config_from_node(
                 root, "qpos" + str(i), "vel_noise_amp", float
             )[0]
