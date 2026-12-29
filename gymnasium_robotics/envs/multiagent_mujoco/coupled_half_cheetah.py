@@ -69,9 +69,9 @@ class CoupledHalfCheetahEnv(mujoco_env.MujocoEnv, EzPickle):
 
 
     ## Observation Space
-    Observations consist of positional values of different body parts of the cheetahs, followed by the velocities of those individual parts (their derivatives) with all the positions ordered before all the velocities, followed by the jacobian of the tendon, the length of the tendon, and it's velocity (it's derivative).
+    The observation contains 16 positions, 18 velocities, four entries of the tendon Jacobian, the tendon length and its rate of change.
 
-    The observation space is a `Box(-1, 1, (40,), float64)`.
+    The observation space is a `Box(-inf, inf, (40,), float64)`.
 
     | Num | Observation                          | Min  | Max | Name (in corresponding XML file) | Joint  | Unit                     |
     | --- | ------------------------------------ | ---- | --- | -------------------------------- | ------ | ------------------------ |
@@ -109,12 +109,12 @@ class CoupledHalfCheetahEnv(mujoco_env.MujocoEnv, EzPickle):
     | 31  | velocity of the tip along the y-axis of the second cheetah | -Inf | Inf | fthigh1                          | hinge  | angular velocity (rad/s) |
     | 32  | angular velocity of front tip of the second cheetah        | -Inf | Inf | fshin1                           | hinge  | angular velocity (rad/s) |
     | 33  | angular velocity of second rotor of the second cheetah     | -Inf | Inf | ffoot1                           | hinge  | angular velocity (rad/s) |
-    | 34  | jacobian of tendon                                         | -Inf | Inf | ten_J[0] (tendon0)               | tendon | |
-    | 35  | jacobian of tendon                                         | -Inf | Inf | ten_J[1] (tendon0)               | tendon | |
-    | 36  | jacobian of tendon                                         | -Inf | Inf | ten_J[9] (tendon0)               | tendon | |
-    | 37  | jacobian of tendon                                         | -Inf | Inf | ten_J[10] (tendon0)              | tendon | |
-    | 38  | length of tendon                                           | -Inf | Inf | ten_lenght (tendon0)             | tendon | distance (m)             |
-    | 39  | tendon veloocity                                           | -Inf | Inf | ten_velocity (tendon0)           | tendon | rate of expansion (m/s)  |
+    | 34  | tendon length derivative with respect to rootx0           | -Inf | Inf | rootx0                           | slide  | dimensionless            |
+    | 35  | tendon length derivative with respect to rootz0           | -Inf | Inf | rootz0                           | slide  | dimensionless            |
+    | 36  | tendon length derivative with respect to rootx1           | -Inf | Inf | rootx1                           | slide  | dimensionless            |
+    | 37  | tendon length derivative with respect to rootz1           | -Inf | Inf | rootz1                           | slide  | dimensionless            |
+    | 38  | tendon length                                             | -Inf | Inf | tendon0                          | tendon | distance (m)             |
+    | 39  | rate of change of tendon length                           | -Inf | Inf | tendon0                          | tendon | velocity (m/s)           |
 
     ## Rewards
     The reward uses the same structure as the (single) HalfCheetah

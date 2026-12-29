@@ -82,13 +82,18 @@ The environment is partitioned in 2 parts, one part corresponding to the first c
 
 ## Observation Space
 
-| Observation Categories ||
-|-----------------------|------------------------------------------------------|
-| Default `local_categories` | `[["qpos", "qvel", "ten_J", "ten_length,ten_velocity"], ["qpos"]]` |
-| Default `global_categories` | `("qpos", "qvel")` |
-| Supported observation categories | `"qpos", "qvel", "ten_J", "ten_length,ten_velocity"` |
+With `agent_conf="1p1"` and the default settings, each agent receives 28 values, including the root height, pitch and velocities of both cheetahs.
 
-Besides the local observation of each agent (which depend on their parts of the agent, the observation categories and the observation depth), each agent also observes the position and velocity items in each cheetah's top.
+| Observation categories | Value |
+|-----------------------|------------------------------------------------------|
+| Default `local_categories` | `[["qpos", "qvel", "ten_J", "ten_length", "ten_velocity"], ["qpos"]]` |
+| Default `global_categories` | `("qpos", "qvel")` |
+| Supported observation categories | `"qpos", "qvel", "ten_J", "ten_length", "ten_velocity"` |
+
+`ten_J` gives the derivatives of tendon length with respect to `rootx0`, `rootz0`, `rootx1` and `rootz1`, in that order.
+These four values also appear in `env.state()[34:38]`. Their order is the same for dense and sparse Jacobians.
+
+To reproduce a trajectory, use the same MuJoCo version. Even with identical seeds and actions, trajectories can differ across engine versions.
 
 
 
