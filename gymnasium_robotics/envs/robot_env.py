@@ -7,11 +7,14 @@ from gymnasium import error, logger, spaces
 
 from gymnasium_robotics.core import GoalEnv
 
+# mujoco_py raises a plain Exception, not an ImportError, when it is installed
+# without the MuJoCo 2.1 binaries. Catch it so that the environments based on
+# the mujoco bindings still work.
 try:
     import mujoco_py
 
     from gymnasium_robotics.utils import mujoco_py_utils
-except ImportError as e:
+except Exception as e:
     MUJOCO_PY_IMPORT_ERROR = e
 else:
     MUJOCO_PY_IMPORT_ERROR = None
