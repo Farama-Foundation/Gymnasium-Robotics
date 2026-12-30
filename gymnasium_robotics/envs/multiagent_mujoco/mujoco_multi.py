@@ -236,7 +236,10 @@ class _MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
             os.remove(asset_path)
             return single_agent_env
         elif scenario in ["CoupledHalfCheetah"]:
-            return TimeLimit(CoupledHalfCheetahEnv(render_mode), max_episode_steps=1000)
+            max_episode_steps = kwargs.pop("max_episode_steps", 1000)
+            return TimeLimit(
+                CoupledHalfCheetahEnv(render_mode, **kwargs), max_episode_steps
+            )
         else:
             raise NotImplementedError("Custom env not implemented!")
 
