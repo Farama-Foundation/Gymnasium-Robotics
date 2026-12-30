@@ -74,3 +74,28 @@ def test_reset_mocap_welds_resets_relpose_without_changing_anchor():
     np.testing.assert_array_equal(model.eq_data[connect_id], connect_data)
     # The first six constraint rows belong to the weld between the aligned bodies.
     np.testing.assert_allclose(data.efc_pos[:6], 0.0, atol=1e-12)
+
+
+def test_ball_joint_velocity_excludes_next_joint():
+    model = mujoco.MjModel.from_xml_string(
+        """
+        <mujoco>
+          <worldbody>
+            <body>
+              <joint name="ball" type="ball"/>
+              <geom size="0.1"/>
+            </body>
+            <body>
+              <joint name="neighbor" type="hinge"/>
+              <geom size="0.1"/>
+            </body>
+          </worldbody>
+        </mujoco>
+        """
+    )
+    data = mujoco.MjData(model)
+    data.qvel[:] = [1.0, 2.0, 3.0, 4.0]
+
+    np.testing.assert_array_equal(
+        mujoco_utils.get_joint_qvel(model, data, "ball"), [1.0, 2.0, 3.0]
+    )
