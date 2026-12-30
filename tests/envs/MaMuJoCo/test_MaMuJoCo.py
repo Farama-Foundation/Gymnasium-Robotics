@@ -267,3 +267,18 @@ def test_swimmer_gen():
     os.remove(asset_path)
 
     check_environments_match(env, c_env, num_steps=2000)
+
+
+@pytest.mark.skipif(not COUPLED_HALF_CHEETAH_SUPPORTED, reason="Requires mujoco<=3.5.0")
+def test_coupled_half_cheetah_kwargs():
+    """Assert that `CoupledHalfCheetah` does not ignore additional arguments."""
+    kwargs = {"scenario": "CoupledHalfCheetah", "agent_conf": "1p1"}
+    env = pettingzoo.make("parallel", ENV_ID, **kwargs, max_episode_steps=1)
+    env.reset()
+    _, _, _, truncations, _ = env.step(
+        {agent: env.action_space(agent).sample() for agent in env.agents}
+    )
+    assert all(truncations.values())
+
+    with pytest.raises(TypeError):
+        pettingzoo.make("parallel", ENV_ID, **kwargs, unknown=1)
