@@ -1,4 +1,7 @@
+import os
 import pickle
+import subprocess
+import sys
 import warnings
 
 import gymnasium as gym
@@ -230,3 +233,49 @@ def test_robot_env_reset(spec):
 
     _test_initial_states(cur_env, seed=24)
     _test_initial_states(cur_env, seed=10)
+
+
+BROKEN_MUJOCO_PY_SCRIPT = """
+import gymnasium as gym
+import pytest
+from gymnasium.error import DependencyNotInstalled
+
+import gymnasium_robotics
+
+gym.register_envs(gymnasium_robotics)
+
+for env_id in ["FetchReach-v4", "HandReach-v3"]:
+    env = gym.make(env_id)
+    env.reset(seed=0)
+    env.step(env.action_space.sample())
+    env.close()
+
+for env_id in ["FetchReach-v1", "Ant-v3"]:
+    with pytest.raises(DependencyNotInstalled, match="missing MuJoCo"):
+        gym.make(env_id)
+"""
+
+
+def test_envs_with_broken_mujoco_py(tmp_path):
+    """mujoco_py raises a plain Exception when the MuJoCo 2.1 binaries are missing.
+
+    The environments based on the mujoco bindings must still work, and the ones
+    based on mujoco_py must raise DependencyNotInstalled.
+    """
+    fake_mujoco_py = tmp_path / "mujoco_py"
+    fake_mujoco_py.mkdir()
+    (fake_mujoco_py / "__init__.py").write_text(
+        'raise Exception("You appear to be missing MuJoCo.")\n'
+    )
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(tmp_path), env.get("PYTHONPATH", "")]
+    ).rstrip(os.pathsep)
+
+    result = subprocess.run(
+        [sys.executable, "-c", BROKEN_MUJOCO_PY_SCRIPT],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr

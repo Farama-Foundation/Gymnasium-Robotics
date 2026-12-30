@@ -7,9 +7,11 @@ from gymnasium import error, logger, spaces
 from gymnasium.spaces import Space
 from numpy.typing import NDArray
 
+# mujoco_py raises a plain Exception, not an ImportError, when it is installed
+# without the MuJoCo 2.1 binaries.
 try:
     import mujoco_py
-except ImportError as e:
+except Exception as e:
     MUJOCO_PY_IMPORT_ERROR = e
 else:
     MUJOCO_PY_IMPORT_ERROR = None
