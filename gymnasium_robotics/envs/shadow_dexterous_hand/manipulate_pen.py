@@ -194,6 +194,8 @@ class MujocoHandPenEnv(MujocoManipulateEnv, EzPickle):
 
     ## Arguments
 
+    See the {ref}`Shadow Hand argument table <shadow-hand-arguments>` for `relative_control`, `initial_qpos`, and `target_rotation`.
+
     To increase/decrease the maximum number of timesteps before the episode is `truncated` the `max_episode_steps` argument can be set at initialization. The default value is 50. For example, to increase the total number of timesteps to 100 make the environment as follows:
 
     ```python
