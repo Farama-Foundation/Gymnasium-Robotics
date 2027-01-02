@@ -296,6 +296,22 @@ class MazeEnv(GoalEnv):
 
         return reset_pos
 
+    def _keep_goal_away_from(self, reset_pos: np.ndarray) -> None:
+        """Draw another goal if the current one is as close to `reset_pos` as `generate_reset_pos` forbids."""
+        min_distance = 0.5 * self.maze.maze_size_scaling
+        if np.linalg.norm(self.goal - reset_pos) > min_distance:
+            return
+
+        goal_locations = [
+            location
+            for location in self.maze.unique_goal_locations
+            if np.linalg.norm(location - reset_pos) > min_distance
+        ]
+        # Keep the goal if the maze has no goal location in another cell
+        if goal_locations:
+            goal_index = self.np_random.integers(low=0, high=len(goal_locations))
+            self.goal = self.add_xy_position_noise(goal_locations[goal_index].copy())
+
     def reset(
         self,
         *,
@@ -345,6 +361,9 @@ class MazeEnv(GoalEnv):
                 ), f"Reset can't be placed in a wall cell, {options['reset_cell']}"
 
                 reset_pos = self.maze.cell_rowcol_to_xy(options["reset_cell"])
+
+                if options.get("goal_cell") is None:
+                    self._keep_goal_away_from(reset_pos)
 
             else:
                 reset_pos = self.generate_reset_pos()
